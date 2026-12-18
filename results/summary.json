@@ -1,0 +1,15 @@
+{
+  "model": "analytic axisymmetric force-free spherical field",
+  "equations": [
+    "div(B) = 0",
+    "curl(B) = lambda B",
+    "J cross B = 0"
+  ],
+  "radius": 1.0,
+  "central_field": 1.0,
+  "lambda": 4.493409457909064,
+  "first_positive_zero_of_spherical_j1": 4.493409457909064,
+  "boundary_condition": "B dot n = 0 at r = radius",
+  "interpretation": "verification benchmark; not a plasma transport or stability simulation",
+  "samples": "results/field_samples.csv"
+}

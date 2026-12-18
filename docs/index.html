@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Visor interactivo de un modelo magnético esférico y simulación clásica de partículas de prueba.">
+<title>Confinamiento Magnético — laboratorio computacional</title>
+<style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#101d30;--muted:#a9b8cb;--ink:#edf5ff;--cyan:#51d9ef;--gold:#ffbf69;--line:#263851}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#18304d 0,transparent 45%),var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--cyan)}.wrap{width:min(1100px,calc(100% - 32px));margin:auto}header{padding:26px 0;border-bottom:1px solid var(--line)}.brand{font-weight:750;letter-spacing:.03em}.hero{padding:68px 0 46px;display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}h1{font-size:clamp(2.2rem,6vw,4.6rem);line-height:1.04;margin:0 0 20px;letter-spacing:-.04em}h2{font-size:1.6rem;line-height:1.2;margin:0 0 15px}h3{margin:0 0 8px}p{margin:0 0 13px}.muted{color:var(--muted)}.badge{display:inline-block;border:1px solid #3a617f;border-radius:20px;padding:4px 11px;color:var(--cyan);font-size:.82rem;margin:0 6px 12px 0}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.button{display:inline-block;padding:12px 18px;border-radius:8px;text-decoration:none;background:#164362;color:white;font-weight:700;border:1px solid #347198;cursor:pointer;font:inherit}.button.primary{background:#087f9b;border-color:#1eb0ce}.button:hover{filter:brightness(1.16)}.sphere{min-height:290px;border-radius:50%;aspect-ratio:1;max-width:330px;margin:auto;background:radial-gradient(circle at 34% 30%,#65d9ee55,transparent 16%),radial-gradient(circle at 50% 50%,#143c5c 0 42%,#51d9ef55 43%,#244b71 45%,transparent 68%);position:relative;filter:drop-shadow(0 0 35px #0ab3db44)}.sphere:before,.sphere:after{content:"";position:absolute;inset:15% 2%;border:1px solid #56d8ef80;border-radius:50%;transform:rotate(-30deg)}.sphere:after{transform:rotate(55deg);inset:3% 27%}
+section{padding:36px 0;border-top:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:linear-gradient(145deg,#13243a,#0d192a);border:1px solid var(--line);border-radius:12px;padding:19px}.card p:last-child{margin-bottom:0}.timeline{display:grid;grid-template-columns:130px 1fr;gap:10px 18px}.timeline strong{color:var(--cyan)}ul{padding-left:22px;margin:8px 0 0}.notice{padding:16px;border-radius:8px;background:#332818;border-left:3px solid var(--gold);color:#ffe0b0}.share-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.share-status{font-size:.9rem;color:var(--muted)}footer{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-size:.9rem}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:44px 0 34px;gap:12px}.sphere{max-width:230px;min-height:230px}.grid{grid-template-columns:1fr}.timeline{grid-template-columns:1fr;gap:0}.timeline strong{margin-top:12px}.wrap{width:min(100% - 24px,620px)}}
+</style>
+</head>
+<body>
+<header><div class="wrap brand">LABORATORIO COMPUTACIONAL <span class="badge">Investigación en curso</span></div></header>
+<main class="wrap">
+<div class="hero">
+<div><span class="badge">Física · simulación · visualización</span><h1>Confinamiento Magnético</h1>
+<p class="muted">Exploramos modelos computacionales de campos magnéticos compactos y el movimiento de partículas de prueba. Este proyecto de investigación prioriza configuraciones que no atraviesen el centro del plasma con estructuras sólidas.</p>
+<div class="actions"><a class="button primary" href="simulator/">Abrir simulador interactivo</a><button class="button" id="share">Compartir enlace</button></div><p id="shareStatus" class="share-status" aria-live="polite"></p></div>
+<div class="sphere" role="img" aria-label="Ilustración esquemática de una esfera con líneas magnéticas"></div>
+</div>
+<section><h2>Qué permite hacer hoy</h2><div class="grid">
+<article class="card"><h3>Ver el campo 3D</h3><p class="muted">Gira y acerca el modelo, alterna superficie, líneas y flechas, y guarda una imagen PNG.</p></article>
+<article class="card"><h3>Probar partículas</h3><p class="muted">Integra partículas de prueba de carga positiva y negativa con el algoritmo Boris; cambia velocidad, carga/masa y paso temporal.</p></article>
+<article class="card"><h3>Reproducir y aprender</h3><p class="muted">El visor funciona en el navegador y no necesita descargar herramientas ni servicios externos. La página puede compartirse con un enlace.</p></article>
+</div></section>
+<section><h2>Modelo y límites científicos</h2><div class="notice"><b>Este modelo no demuestra que un reactor de fusión sea viable.</b> El campo es un benchmark analítico force-free dentro de una esfera. Las trayectorias corresponden a partículas individuales sometidas a la fuerza de Lorentz en un campo estático, con unidades normalizadas.</div>
+<p class="muted" style="margin-top:16px">No se modelan el plasma colectivo, colisiones, campos auto-consistentes, presión térmica, turbulencia, rotación diferencial, estabilidad MHD, transporte de energía, materiales ni economía del reactor. Una partícula de prueba confinada tampoco implica que el plasma como conjunto esté confinado.</p></section>
+<section><h2>Avances del proyecto</h2><div class="timeline">
+<strong>Fase inicial</strong><span>Revisión de solvers científicos abiertos y definición de una ruta de investigación gradual.</span>
+<strong>Modelo de campo</strong><span>Campo esférico force-free con comprobaciones de divergencia, rotacional y frontera de flujo.</span>
+<strong>Visor web</strong><span>Representación 3D interactiva con modos orbital, trackball y eje restringido; exportación de imágenes.</span>
+<strong>Partículas</strong><span>Integración de prueba Boris, controles de animación, parámetros y detección de salida del dominio.</span>
+<strong>Validación</strong><span>Pruebas analíticas en campo uniforme y medición de errores numéricos; aún no hay validación experimental.</span>
+</div></section>
+<section><h2>Próximos objetivos</h2><ul class="muted">
+<li>Contrastar equilibrios con un solver independiente y casos publicados.</li>
+<li>Documentar convergencia temporal, sensibilidad a parámetros y límites del integrador.</li>
+<li>Incorporar progresivamente física colectiva, colisiones y modelos MHD verificados.</li>
+<li>Comparar más geometrías magnéticas y, más adelante, explorar optimización automatizada.</li>
+</ul></section>
+<section><h2>Compartir</h2><div class="share-row"><a class="button primary" href="simulator/">Enlace directo al simulador</a><button class="button" id="shareAgain">Copiar enlace del simulador</button><span class="share-status" id="shareStatus2" aria-live="polite"></span></div></section>
+</main>
+<footer><div class="wrap">Investigación exploratoria y educativa. Resultados numéricos no equivalen a evidencia experimental ni a una propuesta de construcción. El código de este proyecto no declara aún una licencia de reutilización.</div></footer>
+<script>
+async function shareSimulator(statusId){const status=document.getElementById(statusId),url=new URL("simulator/",location.href).href;try{if(navigator.share){await navigator.share({title:"Confinamiento Magnético — simulador",url});status.textContent="Enlace compartido."}else if(navigator.clipboard&&isSecureContext){await navigator.clipboard.writeText(url);status.textContent="Enlace del simulador copiado."}else{const input=document.createElement("textarea");input.value=url;input.style.position="fixed";input.style.opacity="0";document.body.appendChild(input);input.select();const ok=document.execCommand("copy");input.remove();status.textContent=ok?"Enlace del simulador copiado.":"Copia este enlace: "+url}}catch(error){status.textContent=error.name==="AbortError"?"Compartir cancelado.":"No se pudo copiar. Usa el enlace directo al simulador."}}
+document.getElementById("share").addEventListener("click",()=>shareSimulator("shareStatus"));
+document.getElementById("shareAgain").addEventListener("click",()=>shareSimulator("shareStatus2"));
+</script>
+</body>
+</html>
