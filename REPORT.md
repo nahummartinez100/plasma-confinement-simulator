@@ -179,7 +179,8 @@ paso Δt y número de pasos por imagen.
 
 ### Validación disponible
 
-Pasaron 15 pruebas automatizadas al añadir la comprobación de la plantilla:
+Pasaron 18 pruebas automatizadas al completar el comparador y el esquema de
+experimentación:
 equilibrio magnético, divergencia y rotacional numéricos, generación HTML,
 líneas dentro del dominio, carga positiva/negativa, conservación de energía
 en el caso uniforme, convergencia temporal de segundo orden, detección de
@@ -205,3 +206,30 @@ seleccionarse una vez en **Settings → Pages → Deploy from a branch**, rama
 misma dirección del sitio y del simulador. La disponibilidad pública en una
 cuenta gratuita exige que el repositorio sea público. No se creó todavía un
 repositorio ni se publicó información.
+
+## Comparador de configuraciones y métricas
+
+Se ampliaron la interfaz y el modelo con dos configuraciones compatibles:
+
+- El campo esférico force-free ya validado por divergencia y rotacional.
+- Un campo uniforme constante, alineado con el eje z, usado como referencia
+  analítica y como caso simple de contraste.
+
+El visitante puede elegir el modelo, ajustar intensidad relativa, radio
+normalizado y parámetros iniciales de partículas. El visor registra
+porcentaje retenido y salido, paso máximo, tiempo normalizado, salida media
+y deriva máxima aproximada de energía cinética.
+
+La retención se define dentro de una esfera de radio normalizado elegido por
+el usuario. Un punto se considera salido al cruzar ese límite. La comparación
+no mide confinamiento colectivo, estabilidad, pérdidas térmicas, transporte
+ni ganancia neta. Las métricas permiten solo comparar trayectorias individuales
+en condiciones declaradas.
+
+La arquitectura preparatoria incorpora configuraciones y métricas en módulos
+Python (`FieldConfiguration`, `ParticleConfiguration`,
+`ExperimentMetrics`, `summarize_experiment`). Un evaluador futuro podrá
+proponer parámetros y geometrías, ejecutar simulaciones reproducibles,
+rechazar entradas inválidas y comparar resultados normalizados. La optimización
+debe conservar validadores independientes y no debe identificar una
+configuración como prometedora solo por una tasa de retención.

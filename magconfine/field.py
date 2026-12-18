@@ -95,3 +95,29 @@ class SpheromakField:
         by = br * sin_theta * sin_phi + btheta * cos_theta * sin_phi + bphi * cos_phi
         bz = br * cos_theta - btheta * sin_theta
         return (bx, by, bz)
+
+
+@dataclass(frozen=True)
+class UniformField:
+    """Uniform reference field aligned with the z axis."""
+
+    radius: float = 1.0
+    central_field: float = 1.0
+
+    def __post_init__(self) -> None:
+        if not isfinite(self.radius) or self.radius <= 0.0:
+            raise ValueError("radius must be finite and positive")
+        if not isfinite(self.central_field) or self.central_field <= 0.0:
+            raise ValueError("central_field must be finite and positive")
+
+    @property
+    def lam(self) -> float:
+        return 0.0
+
+    def cartesian(self, x: float, y: float, z: float) -> tuple[float, float, float]:
+        if not all(isfinite(coordinate) for coordinate in (x, y, z)):
+            raise ValueError("coordinates must be finite")
+        r = sqrt(x * x + y * y + z * z)
+        if r > self.radius:
+            raise ValueError("evaluation point must lie inside the study volume")
+        return (0.0, 0.0, self.central_field)

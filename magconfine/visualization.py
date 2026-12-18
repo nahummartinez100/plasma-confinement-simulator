@@ -6,7 +6,7 @@ import json
 import math
 from pathlib import Path
 
-from .field import SpheromakField
+from .field import SpheromakField, UniformField
 
 
 def _unit_field(
@@ -92,38 +92,62 @@ def trace_field_line(
     return [[component / field.radius for component in point] for point in displayed]
 
 
-def build_visualization_data(field: SpheromakField) -> dict:
+def build_visualization_data(field: SpheromakField | UniformField) -> dict:
     """Create streamlines and vector samples, all evaluated from ``field``."""
     lines: list[list[list[float]]] = []
-    for theta in (0.45, 0.9, 1.35, 1.8, 2.25, 2.7):
-        for phi in (0.0, math.pi / 4.0, math.pi / 2.0, 3.0 * math.pi / 4.0):
-            radius = 0.54 * field.radius
-            start = (
-                radius * math.sin(theta) * math.cos(phi),
-                radius * math.sin(theta) * math.sin(phi),
-                radius * math.cos(theta),
-            )
-            lines.append(trace_field_line(field, start))
-
     vectors: list[dict[str, list[float]]] = []
-    for radial_fraction in (0.18, 0.42, 0.68, 0.88):
-        for theta in (0.45, 0.95, 1.55, 2.2, 2.7):
-            for phi in (0.0, math.pi / 2.0, math.pi, 3.0 * math.pi / 2.0):
-                radius = radial_fraction * field.radius
-                position = (
+    if isinstance(field, UniformField):
+        for x in (-0.55, -0.18, 0.18, 0.55):
+            for y in (-0.55, -0.18, 0.18, 0.55):
+                if math.sqrt(x * x + y * y) < 0.95:
+                    lines.append([[x, y, -0.85], [x, y, 0.85]])
+        for radial_fraction in (0.18, 0.42, 0.68, 0.88):
+            for theta in (0.45, 0.95, 1.55, 2.2, 2.7):
+                for phi in (0.0, math.pi / 2.0, math.pi, 3.0 * math.pi / 2.0):
+                    radius = radial_fraction * field.radius
+                    position = (
+                        radius * math.sin(theta) * math.cos(phi),
+                        radius * math.sin(theta) * math.sin(phi),
+                        radius * math.cos(theta),
+                    )
+                    vectors.append({
+                        "position": [value / field.radius for value in position],
+                        "direction": [0.0, 0.0, 1.0],
+                    })
+    else:
+        for theta in (0.45, 0.9, 1.35, 1.8, 2.25, 2.7):
+            for phi in (0.0, math.pi / 4.0, math.pi / 2.0, 3.0 * math.pi / 4.0):
+                radius = 0.54 * field.radius
+                start = (
                     radius * math.sin(theta) * math.cos(phi),
                     radius * math.sin(theta) * math.sin(phi),
                     radius * math.cos(theta),
                 )
-                vectors.append(
-                    {
-                        "position": [value / field.radius for value in position],
-                        "direction": list(_unit_field(field, position)),
-                    }
-                )
+                lines.append(trace_field_line(field, start))
+
+        for radial_fraction in (0.18, 0.42, 0.68, 0.88):
+            for theta in (0.45, 0.95, 1.55, 2.2, 2.7):
+                for phi in (0.0, math.pi / 2.0, math.pi, 3.0 * math.pi / 2.0):
+                    radius = radial_fraction * field.radius
+                    position = (
+                        radius * math.sin(theta) * math.cos(phi),
+                        radius * math.sin(theta) * math.sin(phi),
+                        radius * math.cos(theta),
+                    )
+                    vectors.append(
+                        {
+                            "position": [value / field.radius for value in position],
+                            "direction": list(_unit_field(field, position)),
+                        }
+                    )
 
     return {
-        "model": "analytic force-free axisymmetric spherical magnetic field",
+        "model": (
+            "uniform z-directed reference magnetic field"
+            if isinstance(field, UniformField)
+            else "analytic force-free axisymmetric spherical magnetic field"
+        ),
+        "kind": "uniform" if isinstance(field, UniformField) else "spheromak",
         "radius": field.radius,
         "central_field": field.central_field,
         "lambda": field.lam,

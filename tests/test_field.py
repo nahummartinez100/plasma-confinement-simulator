@@ -3,13 +3,18 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from magconfine.field import SpheromakField
+from magconfine.field import SpheromakField, UniformField
 from magconfine.visualization import (
     build_visualization_data,
     trace_field_line,
     write_visualization,
 )
 from magconfine.particles import Particle, boris_step, simulate_particle, speed
+from magconfine.experiment import (
+    FieldConfiguration,
+    ParticleConfiguration,
+    summarize_experiment,
+)
 
 
 def divergence(field, point, h):
@@ -159,6 +164,9 @@ class SpheromakFieldTests(unittest.TestCase):
             "particleDt",
             "particleSteps",
             "showParticles",
+            "fieldConfig",
+            "fieldStrength",
+            "domainRadius",
         ):
             self.assertIn(f'id="{identifier}"', html)
         self.assertIn("Rotación orbital", html)
@@ -169,6 +177,11 @@ class SpheromakFieldTests(unittest.TestCase):
 
 
 class ChargedParticleTests(unittest.TestCase):
+    def test_uniform_field_is_defined_and_divergence_free(self):
+        field = UniformField(radius=1.0, central_field=2.0)
+        self.assertEqual(field.cartesian(0.2, -0.3, 0.4), (0.0, 0.0, 2.0))
+        self.assertEqual(divergence(field, (0.2, -0.3, 0.4), 1.0e-4), 0.0)
+
     def test_uniform_b_boris_motion_is_circular_and_energy_is_conserved(self):
         uniform_b = lambda x, y, z: (0.0, 0.0, 1.0)
         initial = Particle(
@@ -250,6 +263,39 @@ class ChargedParticleTests(unittest.TestCase):
             )
             errors.append(math.dist(result.trajectory[-1], exact))
         self.assertGreater(errors[0] / errors[1], 3.5)
+
+
+class ExperimentSchemaTests(unittest.TestCase):
+    def test_experiment_metrics_are_normalized_and_reproducible(self):
+        inside = Particle(
+            position=(0.0, 0.0, 0.0),
+            velocity=(0.0, 0.1, 0.0),
+            charge_to_mass=1.0,
+        )
+        outside = Particle(
+            position=(0.95, 0.0, 0.0),
+            velocity=(1.0, 0.0, 0.0),
+            charge_to_mass=0.0,
+        )
+        uniform = lambda x, y, z: (0.0, 0.0, 1.0)
+        results = (
+            simulate_particle(inside, uniform, 0.01, 100, radius=1.0),
+            simulate_particle(outside, uniform, 0.01, 100, radius=1.0),
+        )
+        metrics = summarize_experiment(results, 0.01)
+        self.assertEqual(metrics.particle_count, 2)
+        self.assertEqual(metrics.retained_fraction, 0.5)
+        self.assertEqual(metrics.escaped_fraction, 0.5)
+        self.assertIsNotNone(metrics.mean_exit_time)
+        self.assertGreaterEqual(metrics.maximum_relative_energy_drift, 0.0)
+
+    def test_experiment_parameters_reject_invalid_values(self):
+        with self.assertRaises(ValueError):
+            FieldConfiguration("dipole", 1.0, 1.0)
+        with self.assertRaises(ValueError):
+            FieldConfiguration("spheromak", 0.0, 1.0)
+        with self.assertRaises(ValueError):
+            ParticleConfiguration(0.35, 2.0, 0.0, 100, 4)
 
 
 if __name__ == "__main__":

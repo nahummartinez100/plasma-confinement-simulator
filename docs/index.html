@@ -24,8 +24,9 @@ section{padding:36px 0;border-top:1px solid var(--line)}.grid{display:grid;grid-
 </div>
 <section><h2>Qué permite hacer hoy</h2><div class="grid">
 <article class="card"><h3>Ver el campo 3D</h3><p class="muted">Gira y acerca el modelo, alterna superficie, líneas y flechas, y guarda una imagen PNG.</p></article>
-<article class="card"><h3>Probar partículas</h3><p class="muted">Integra partículas de prueba de carga positiva y negativa con el algoritmo Boris; cambia velocidad, carga/masa y paso temporal.</p></article>
-<article class="card"><h3>Reproducir y aprender</h3><p class="muted">El visor funciona en el navegador y no necesita descargar herramientas ni servicios externos. La página puede compartirse con un enlace.</p></article>
+<article class="card"><h3>Comparar campos</h3><p class="muted">Elige el campo esférico force-free o un campo uniforme de referencia; ajusta intensidad y radio normalizado.</p></article>
+<article class="card"><h3>Medir partículas</h3><p class="muted">Simula cargas positivas y negativas con Boris y consulta retención, salida, tiempo hasta el límite y deriva aproximada de energía.</p></article>
+<article class="card"><h3>Reproducir y aprender</h3><p class="muted">El visor funciona sin herramientas externas. Las trayectorias son de partículas individuales, no movimiento colectivo de plasma.</p></article>
 </div></section>
 <section><h2>Modelo y límites científicos</h2><div class="notice"><b>Este modelo no demuestra que un reactor de fusión sea viable.</b> El campo es un benchmark analítico force-free dentro de una esfera. Las trayectorias corresponden a partículas individuales sometidas a la fuerza de Lorentz en un campo estático, con unidades normalizadas.</div>
 <p class="muted" style="margin-top:16px">No se modelan el plasma colectivo, colisiones, campos auto-consistentes, presión térmica, turbulencia, rotación diferencial, estabilidad MHD, transporte de energía, materiales ni economía del reactor. Una partícula de prueba confinada tampoco implica que el plasma como conjunto esté confinado.</p></section>
@@ -35,10 +36,13 @@ section{padding:36px 0;border-top:1px solid var(--line)}.grid{display:grid;grid-
 <strong>Visor web</strong><span>Representación 3D interactiva con modos orbital, trackball y eje restringido; exportación de imágenes.</span>
 <strong>Partículas</strong><span>Integración de prueba Boris, controles de animación, parámetros y detección de salida del dominio.</span>
 <strong>Validación</strong><span>Pruebas analíticas en campo uniforme y medición de errores numéricos; aún no hay validación experimental.</span>
+<strong>Comparador</strong><span>Configuraciones esférica force-free y uniforme, parámetros ajustables y métricas normalizadas de partículas de prueba.</span>
 </div></section>
 <section><h2>Próximos objetivos</h2><ul class="muted">
 <li>Contrastar equilibrios con un solver independiente y casos publicados.</li>
-<li>Documentar convergencia temporal, sensibilidad a parámetros y límites del integrador.</li>
+<li>Ampliar el registro de convergencia temporal y reproducibilidad de experimentos.</li>
+<li>Diseñar un evaluador automático que rechace parámetros inválidos y compare resultados normalizados.</li>
+<li>Incorporar más adelante propuestas de una IA, conservando validadores científicos independientes.</li>
 <li>Incorporar progresivamente física colectiva, colisiones y modelos MHD verificados.</li>
 <li>Comparar más geometrías magnéticas y, más adelante, explorar optimización automatizada.</li>
 </ul></section>
