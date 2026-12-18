@@ -233,3 +233,45 @@ proponer parámetros y geometrías, ejecutar simulaciones reproducibles,
 rechazar entradas inválidas y comparar resultados normalizados. La optimización
 debe conservar validadores independientes y no debe identificar una
 configuración como prometedora solo por una tasa de retención.
+
+## Primera búsqueda automática
+
+Se implementó una evolución diferencial reproducible con semilla fija 2026,
+12 individuos y 8 generaciones. Se evaluaron 108 configuraciones bajo el mismo
+protocolo de cuatro partículas, velocidad 0.35, carga/masa relativa ±2,
+dt 0.004 y 1000 pasos. Las familias permitidas son:
+
+- campo esférico force-free;
+- campo uniforme axial, usado como referencia;
+- cuadrupolo lineal de vacío, usado como modelo local de campo con div(B)=0
+  y curl(B)=0.
+
+En la búsqueda publicada, la mejor candidata fue el esférico con radio
+1.2160 y campo central 1.1564. Retuvo 75% de las partículas, frente al 50%
+del esférico base y 25% del cuadrupolo base. El campo uniforme base retuvo
+100% bajo su semilla original, así que el esférico no domina la búsqueda
+prueba-por-prueba.
+
+Se repitió la mejor candidata con condiciones iniciales nuevas y pasos
+0.002 y 0.001 durante el mismo tiempo normalizado 4.0. Las dos repeticiones
+retuvieron 100% de las partículas nuevas. Esto es consistencia numérica de
+partículas individuales, no prueba independiente de un plasma colectivo.
+
+El score penaliza intensidad magnética, complejidad de la geometría y deriva
+numérica aproximada. No convierte una mejor tasa de retención en viabilidad
+de reactor. La búsqueda no incluye presión térmica, colisiones, campos
+auto-consistentes, estabilidad MHD, radiación, materiales, bobinas o balance
+energético. Los resultados deben repetir el hallazgo antes de considerarse
+prometedores.
+
+## Siguiente integración científica
+
+Antes de ampliar la búsqueda conviene:
+
+1. ejecutar más semillas independientes y condiciones iniciales nuevas;
+2. comparar las mismas partículas con integración RK de menor escala;
+3. añadir una familia de equilibrio Grad-Shafranov verificable;
+4. validar campos contra solver independiente y mediciones electromagnéticas;
+5. incorporar distribución de velocidades, colisiones y campo eléctrico;
+6. medir estabilidad MHD y confinamiento energético antes de optimizar
+   estructura o intensidad.

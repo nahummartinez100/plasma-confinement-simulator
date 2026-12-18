@@ -192,3 +192,24 @@ branch**, elige `main` y `/docs` y pulsa **Save**. Los cambios en `docs/` se
 publicarán automáticamente en la misma URL. GitHub Pages está disponible
 gratuitamente para repositorios públicos bajo GitHub Free; la configuración
 inicial de Pages necesita permisos de administración del repositorio.
+
+## Primera búsqueda automática
+
+Ejecuta una evolución diferencial reproducible desde la raíz del proyecto:
+
+```text
+python scripts/run_optimizer.py --seed 2026 --population 12 --generations 8
+python scripts/build_site.py
+python -m unittest discover -s tests -v
+```
+
+El resultado detallado queda en `results/optimization.json` y
+`docs/optimization.json`. La búsqueda admite campos esférico force-free,
+uniforme axial y cuadrupolo lineal de vacío. El cuadrupolo es una
+aproximación local analítica, no un diseño de bobinas. Los parámetros,
+límites, métrica y semillas quedan registrados en el JSON.
+
+No confundir el resultado de partículas con confinamiento colectivo ni con
+viabilidad de un reactor. Los candidatos se pueden cargar o exportar desde el
+visualizador web, pero esa función muestra datos calculados y no ejecuta una
+optimización compleja dentro del navegador.

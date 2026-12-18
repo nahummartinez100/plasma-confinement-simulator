@@ -121,3 +121,34 @@ class UniformField:
         if r > self.radius:
             raise ValueError("evaluation point must lie inside the study volume")
         return (0.0, 0.0, self.central_field)
+
+
+@dataclass(frozen=True)
+class QuadrupoleField:
+    """Local axisymmetric vacuum quadrupole-field approximation.
+
+    B = (gradient*x, gradient*y, -2*gradient*z).
+    This linear vacuum solution has div(B)=0 and curl(B)=0. It is a local
+    analytic model, not a coil design or MHD equilibrium.
+    """
+
+    radius: float = 1.0
+    gradient: float = 1.0
+
+    def __post_init__(self) -> None:
+        if not isfinite(self.radius) or self.radius <= 0.0:
+            raise ValueError("radius must be finite and positive")
+        if not isfinite(self.gradient) or self.gradient <= 0.0:
+            raise ValueError("gradient must be finite and positive")
+
+    @property
+    def lam(self) -> float:
+        return 0.0
+
+    def cartesian(self, x: float, y: float, z: float) -> tuple[float, float, float]:
+        if not all(isfinite(coordinate) for coordinate in (x, y, z)):
+            raise ValueError("coordinates must be finite")
+        r = sqrt(x * x + y * y + z * z)
+        if r > self.radius:
+            raise ValueError("evaluation point must lie inside the study volume")
+        return (self.gradient * x, self.gradient * y, -2.0 * self.gradient * z)

@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from magconfine.field import SpheromakField, UniformField
+from magconfine.field import SpheromakField, UniformField, QuadrupoleField
 from magconfine.visualization import (
     build_visualization_data,
     trace_field_line,
@@ -14,6 +14,12 @@ from magconfine.experiment import (
     FieldConfiguration,
     ParticleConfiguration,
     summarize_experiment,
+)
+from magconfine.optimizer import (
+    Candidate,
+    differential_evolution,
+    evaluate_candidate,
+    independent_validation,
 )
 
 
@@ -167,6 +173,9 @@ class SpheromakFieldTests(unittest.TestCase):
             "fieldConfig",
             "fieldStrength",
             "domainRadius",
+            "loadBest",
+            "exportOptimization",
+            "optimizationFile",
         ):
             self.assertIn(f'id="{identifier}"', html)
         self.assertIn("Rotación orbital", html)
@@ -181,6 +190,13 @@ class ChargedParticleTests(unittest.TestCase):
         field = UniformField(radius=1.0, central_field=2.0)
         self.assertEqual(field.cartesian(0.2, -0.3, 0.4), (0.0, 0.0, 2.0))
         self.assertEqual(divergence(field, (0.2, -0.3, 0.4), 1.0e-4), 0.0)
+
+    def test_quadrupole_is_divergence_free_and_curl_free(self):
+        field = QuadrupoleField(radius=1.0, gradient=1.2)
+        point = (0.2, -0.3, 0.4)
+        self.assertLess(abs(divergence(field, point, 1.0e-4)), 2.0e-7)
+        numerical_curl = curl(field, point, 1.0e-4)
+        self.assertLess(math.sqrt(sum(v * v for v in numerical_curl)), 2.0e-7)
 
     def test_uniform_b_boris_motion_is_circular_and_energy_is_conserved(self):
         uniform_b = lambda x, y, z: (0.0, 0.0, 1.0)
@@ -296,6 +312,36 @@ class ExperimentSchemaTests(unittest.TestCase):
             FieldConfiguration("spheromak", 0.0, 1.0)
         with self.assertRaises(ValueError):
             ParticleConfiguration(0.35, 2.0, 0.0, 100, 4)
+
+    def test_candidate_evaluation_and_optimizer_are_reproducible(self):
+        candidate = Candidate("uniform", 1.0, 1.0)
+        first = evaluate_candidate(candidate)
+        second = evaluate_candidate(candidate)
+        self.assertEqual(first.score, second.score)
+        self.assertEqual(first.metrics.retained_fraction, second.metrics.retained_fraction)
+
+        search_one = differential_evolution(
+            seed=2026,
+            population_size=4,
+            generations=2,
+        )
+        search_two = differential_evolution(
+            seed=2026,
+            population_size=4,
+            generations=2,
+        )
+        self.assertEqual(search_one["best"], search_two["best"])
+        self.assertEqual(len(search_one["history"]), 2)
+        self.assertGreater(len(search_one["best"]), 0)
+
+    def test_independent_validation_uses_finer_steps_and_new_seeds(self):
+        validation = independent_validation(
+            Candidate("uniform", 1.0, 1.0),
+            dt_values=(0.002, 0.001),
+        )
+        self.assertTrue(validation["alternate_initial_conditions"])
+        self.assertEqual(len(validation["runs"]), 2)
+        self.assertEqual(validation["runs"][0]["metrics"]["particle_count"], 4)
 
 
 if __name__ == "__main__":

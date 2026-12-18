@@ -10,6 +10,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from magconfine.field import SpheromakField
+from magconfine.optimizer import differential_evolution
 from magconfine.particle_viewer_template import HTML_TEMPLATE
 from magconfine.visualization import build_visualization_data
 
@@ -22,7 +23,13 @@ def main() -> None:
         separators=(",", ":"),
     )
     target.write_text(
-        HTML_TEMPLATE.replace("__FIELD_DATA__", data),
+        HTML_TEMPLATE.replace("__FIELD_DATA__", data).replace(
+            "__OPTIMIZATION_DATA__",
+            json.dumps(
+                differential_evolution(seed=2026, population_size=12, generations=8),
+                separators=(",", ":"),
+            ),
+        ),
         encoding="utf-8",
     )
     print(f"Generated {target.relative_to(PROJECT_ROOT)}")

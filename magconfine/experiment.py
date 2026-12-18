@@ -16,7 +16,7 @@ class FieldConfiguration:
     field_strength: float
 
     def __post_init__(self) -> None:
-        if self.kind not in {"spheromak", "uniform"}:
+        if self.kind not in {"spheromak", "uniform", "quadrupole"}:
             raise ValueError("unsupported field configuration")
         if not isfinite(self.radius) or self.radius <= 0.0:
             raise ValueError("radius must be finite and positive")
