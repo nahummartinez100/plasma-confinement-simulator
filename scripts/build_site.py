@@ -22,13 +22,16 @@ def main() -> None:
         build_visualization_data(SpheromakField()),
         separators=(",", ":"),
     )
+    saved_results = PROJECT_ROOT / "docs" / "optimization.json"
+    optimization = (
+        json.loads(saved_results.read_text(encoding="utf-8"))
+        if saved_results.exists()
+        else differential_evolution(seed=2026, population_size=12, generations=8)
+    )
     target.write_text(
         HTML_TEMPLATE.replace("__FIELD_DATA__", data).replace(
             "__OPTIMIZATION_DATA__",
-            json.dumps(
-                differential_evolution(seed=2026, population_size=12, generations=8),
-                separators=(",", ":"),
-            ),
+            json.dumps(optimization, separators=(",", ":")),
         ),
         encoding="utf-8",
     )

@@ -8,16 +8,16 @@
         "radius": 1.0
       },
       "metrics": {
-        "escaped_fraction": 0.5,
+        "escaped_fraction": 0.3333333333333333,
         "max_steps_executed": 1000,
-        "maximum_relative_energy_drift": 2.018495567701753e-15,
-        "mean_energy_drift": 1.1101725622359643e-15,
-        "mean_exit_time": 3.098,
+        "maximum_relative_energy_drift": 4.078370294541392e-15,
+        "mean_energy_drift": 4.295505750037808e-16,
+        "mean_exit_time": 2.084731974882454,
         "normalized_simulation_time": 4.0,
-        "particle_count": 4,
-        "retained_fraction": 0.5
+        "particle_count": 24,
+        "retained_fraction": 0.6666666666666666
       },
-      "score": 0.48362499999999997
+      "score": 0.5622319161433844
     },
     {
       "candidate": {
@@ -27,16 +27,16 @@
         "radius": 1.0
       },
       "metrics": {
-        "escaped_fraction": 0.0,
+        "escaped_fraction": 0.2916666666666667,
         "max_steps_executed": 1000,
-        "maximum_relative_energy_drift": 6.055486703105259e-15,
-        "mean_energy_drift": -6.055486703105259e-15,
-        "mean_exit_time": null,
+        "maximum_relative_energy_drift": 5.437827059388522e-15,
+        "mean_energy_drift": 5.050759508286215e-16,
+        "mean_exit_time": 2.165074680962556,
         "normalized_simulation_time": 4.0,
-        "particle_count": 4,
-        "retained_fraction": 1.0
+        "particle_count": 24,
+        "retained_fraction": 0.7083333333333334
       },
-      "score": 0.6449999999999999
+      "score": 0.6257675072050466
     },
     {
       "candidate": {
@@ -46,311 +46,311 @@
         "radius": 1.0
       },
       "metrics": {
-        "escaped_fraction": 0.75,
+        "escaped_fraction": 0.4166666666666667,
         "max_steps_executed": 1000,
-        "maximum_relative_energy_drift": 2.624044238012279e-15,
-        "mean_energy_drift": -1.3120221190061396e-15,
-        "mean_exit_time": 2.644,
+        "maximum_relative_energy_drift": 5.664403186863045e-15,
+        "mean_energy_drift": 1.8881343956210216e-17,
+        "mean_exit_time": 3.500031049777474,
         "normalized_simulation_time": 4.0,
-        "particle_count": 4,
-        "retained_fraction": 0.25
+        "particle_count": 24,
+        "retained_fraction": 0.5833333333333334
       },
-      "score": 0.30874999999999997
+      "score": 0.5509466419212883
     }
   ],
   "best": [
     {
       "candidate": {
-        "field_strength": 1.1563862515702064,
-        "gradient": 0.0,
-        "kind": "spheromak",
-        "radius": 1.2160269559673635
-      },
-      "metrics": {
-        "escaped_fraction": 0.25,
-        "max_steps_executed": 1000,
-        "maximum_relative_energy_drift": 1.2110973406210518e-15,
-        "mean_energy_drift": -5.046238919254382e-17,
-        "mean_exit_time": 3.936,
-        "normalized_simulation_time": 4.0,
-        "particle_count": 4,
-        "retained_fraction": 0.75
-      },
-      "score": 0.6914772047771082
-    },
-    {
-      "candidate": {
-        "field_strength": 1.1594285614142052,
-        "gradient": 0.0,
-        "kind": "spheromak",
-        "radius": 1.1115816161754772
-      },
-      "metrics": {
-        "escaped_fraction": 0.25,
-        "max_steps_executed": 1000,
-        "maximum_relative_energy_drift": 3.835141578633331e-15,
-        "mean_energy_drift": -9.083230054657888e-16,
-        "mean_exit_time": 3.8320000000000003,
-        "normalized_simulation_time": 4.0,
-        "particle_count": 4,
-        "retained_fraction": 0.75
-      },
-      "score": 0.6877682919761908
-    },
-    {
-      "candidate": {
-        "field_strength": 1.2062137647680047,
-        "gradient": 0.0,
-        "kind": "spheromak",
-        "radius": 1.0542866736887604
-      },
-      "metrics": {
-        "escaped_fraction": 0.25,
-        "max_steps_executed": 1000,
-        "maximum_relative_energy_drift": 3.835141578633331e-15,
-        "mean_energy_drift": 1.0092477838508759e-16,
-        "mean_exit_time": 3.672,
-        "normalized_simulation_time": 4.0,
-        "particle_count": 4,
-        "retained_fraction": 0.75
-      },
-      "score": 0.6784749935615618
-    },
-    {
-      "candidate": {
-        "field_strength": 0.9601676878926869,
+        "field_strength": 1.0,
         "gradient": 0.0,
         "kind": "uniform",
-        "radius": 0.8610627827601217
+        "radius": 1.2410854100735893
       },
       "metrics": {
-        "escaped_fraction": 0.0,
+        "escaped_fraction": 0.08333333333333333,
         "max_steps_executed": 1000,
-        "maximum_relative_energy_drift": 2.018495567701753e-15,
-        "mean_energy_drift": -2.018495567701753e-15,
-        "mean_exit_time": null,
+        "maximum_relative_energy_drift": 5.437827059388522e-15,
+        "mean_energy_drift": 6.514063664892502e-16,
+        "mean_exit_time": 2.791864809697762,
         "normalized_simulation_time": 4.0,
-        "particle_count": 4,
-        "retained_fraction": 1.0
+        "particle_count": 24,
+        "retained_fraction": 0.9166666666666666
       },
-      "score": 0.6470571465664786
+      "score": 0.7416652421816595
     },
     {
       "candidate": {
-        "field_strength": 0.7237997949333883,
+        "field_strength": 1.0,
         "gradient": 0.0,
         "kind": "uniform",
-        "radius": 1.165522241078605
+        "radius": 1.2496198353015184
       },
       "metrics": {
-        "escaped_fraction": 0.0,
+        "escaped_fraction": 0.08333333333333333,
         "max_steps_executed": 1000,
-        "maximum_relative_energy_drift": 1.816646010931578e-15,
-        "mean_energy_drift": -1.816646010931578e-15,
-        "mean_exit_time": null,
+        "maximum_relative_energy_drift": 5.437827059388522e-15,
+        "mean_energy_drift": 6.514063664892502e-16,
+        "mean_exit_time": 2.810873639039545,
         "normalized_simulation_time": 4.0,
-        "particle_count": 4,
-        "retained_fraction": 1.0
+        "particle_count": 24,
+        "retained_fraction": 0.9166666666666666
       },
-      "score": 0.6458526698219824
+      "score": 0.7397311786516083
+    },
+    {
+      "candidate": {
+        "field_strength": 1.0,
+        "gradient": 0.0,
+        "kind": "uniform",
+        "radius": 1.15978126903843
+      },
+      "metrics": {
+        "escaped_fraction": 0.125,
+        "max_steps_executed": 1000,
+        "maximum_relative_energy_drift": 5.437827059388522e-15,
+        "mean_energy_drift": 5.475589747300944e-16,
+        "mean_exit_time": 2.274492641979116,
+        "normalized_simulation_time": 4.0,
+        "particle_count": 24,
+        "retained_fraction": 0.875
+      },
+      "score": 0.7253967982665398
+    },
+    {
+      "candidate": {
+        "field_strength": 1.0,
+        "gradient": 1.0,
+        "kind": "quadrupole",
+        "radius": 1.1528708609554257
+      },
+      "metrics": {
+        "escaped_fraction": 0.125,
+        "max_steps_executed": 1000,
+        "maximum_relative_energy_drift": 5.664403186863045e-15,
+        "mean_energy_drift": 5.617199826972518e-16,
+        "mean_exit_time": 3.75626514419868,
+        "normalized_simulation_time": 4.0,
+        "particle_count": 24,
+        "retained_fraction": 0.875
+      },
+      "score": 0.7243923891774767
+    },
+    {
+      "candidate": {
+        "field_strength": 1.0,
+        "gradient": 0.0,
+        "kind": "uniform",
+        "radius": 1.1726284085526064
+      },
+      "metrics": {
+        "escaped_fraction": 0.125,
+        "max_steps_executed": 1000,
+        "maximum_relative_energy_drift": 5.437827059388522e-15,
+        "mean_energy_drift": 5.333979667629367e-16,
+        "mean_exit_time": 2.302553897858263,
+        "normalized_simulation_time": 4.0,
+        "particle_count": 24,
+        "retained_fraction": 0.875
+      },
+      "score": 0.7229322170786558
     }
   ],
   "history": [
     {
-      "best_score": 0.6816026212328965,
+      "best_score": 0.7208380363849136,
       "candidate": {
-        "field_strength": 1.2011694714320136,
-        "gradient": 0.0,
-        "kind": "spheromak",
-        "radius": 1.1295750638125086
+        "field_strength": 1.0,
+        "gradient": 1.0,
+        "kind": "quadrupole",
+        "radius": 1.1712008667384795
       },
       "generation": 1,
       "metrics": {
-        "escaped_fraction": 0.25,
+        "escaped_fraction": 0.125,
         "max_steps_executed": 1000,
-        "maximum_relative_energy_drift": 3.835141578633331e-15,
-        "mean_energy_drift": -1.463409286583771e-15,
-        "mean_exit_time": 3.7520000000000002,
+        "maximum_relative_energy_drift": 6.004267378074825e-15,
+        "mean_energy_drift": -6.750080464345126e-16,
+        "mean_exit_time": 3.787952527858387,
         "normalized_simulation_time": 4.0,
-        "particle_count": 4,
-        "retained_fraction": 0.75
+        "particle_count": 24,
+        "retained_fraction": 0.875
       }
     },
     {
-      "best_score": 0.6816026212328965,
+      "best_score": 0.7208380363849136,
       "candidate": {
-        "field_strength": 1.2011694714320136,
-        "gradient": 0.0,
-        "kind": "spheromak",
-        "radius": 1.1295750638125086
+        "field_strength": 1.0,
+        "gradient": 1.0,
+        "kind": "quadrupole",
+        "radius": 1.1712008667384795
       },
       "generation": 2,
       "metrics": {
-        "escaped_fraction": 0.25,
+        "escaped_fraction": 0.125,
         "max_steps_executed": 1000,
-        "maximum_relative_energy_drift": 3.835141578633331e-15,
-        "mean_energy_drift": -1.463409286583771e-15,
-        "mean_exit_time": 3.7520000000000002,
+        "maximum_relative_energy_drift": 6.004267378074825e-15,
+        "mean_energy_drift": -6.750080464345126e-16,
+        "mean_exit_time": 3.787952527858387,
         "normalized_simulation_time": 4.0,
-        "particle_count": 4,
-        "retained_fraction": 0.75
+        "particle_count": 24,
+        "retained_fraction": 0.875
       }
     },
     {
-      "best_score": 0.6816026212328965,
+      "best_score": 0.7210960265572227,
       "candidate": {
-        "field_strength": 1.2011694714320136,
-        "gradient": 0.0,
-        "kind": "spheromak",
-        "radius": 1.1295750638125086
+        "field_strength": 1.0,
+        "gradient": 1.0,
+        "kind": "quadrupole",
+        "radius": 1.1698909531466382
       },
       "generation": 3,
       "metrics": {
-        "escaped_fraction": 0.25,
+        "escaped_fraction": 0.125,
         "max_steps_executed": 1000,
-        "maximum_relative_energy_drift": 3.835141578633331e-15,
-        "mean_energy_drift": -1.463409286583771e-15,
-        "mean_exit_time": 3.7520000000000002,
+        "maximum_relative_energy_drift": 6.683995760498395e-15,
+        "mean_energy_drift": -8.827028299528244e-16,
+        "mean_exit_time": 3.785687778721332,
         "normalized_simulation_time": 4.0,
-        "particle_count": 4,
-        "retained_fraction": 0.75
+        "particle_count": 24,
+        "retained_fraction": 0.875
       }
     },
     {
-      "best_score": 0.6914772047771082,
+      "best_score": 0.7215724185827317,
       "candidate": {
-        "field_strength": 1.1563862515702064,
+        "field_strength": 1.0,
         "gradient": 0.0,
-        "kind": "spheromak",
-        "radius": 1.2160269559673635
+        "kind": "uniform",
+        "radius": 1.1796026830784458
       },
       "generation": 4,
       "metrics": {
-        "escaped_fraction": 0.25,
+        "escaped_fraction": 0.125,
         "max_steps_executed": 1000,
-        "maximum_relative_energy_drift": 1.2110973406210518e-15,
-        "mean_energy_drift": -5.046238919254382e-17,
-        "mean_exit_time": 3.936,
+        "maximum_relative_energy_drift": 5.437827059388522e-15,
+        "mean_energy_drift": 5.333979667629367e-16,
+        "mean_exit_time": 2.3181709276843017,
         "normalized_simulation_time": 4.0,
-        "particle_count": 4,
-        "retained_fraction": 0.75
+        "particle_count": 24,
+        "retained_fraction": 0.875
       }
     },
     {
-      "best_score": 0.6914772047771082,
+      "best_score": 0.7397311786516083,
       "candidate": {
-        "field_strength": 1.1563862515702064,
+        "field_strength": 1.0,
         "gradient": 0.0,
-        "kind": "spheromak",
-        "radius": 1.2160269559673635
+        "kind": "uniform",
+        "radius": 1.2496198353015184
       },
       "generation": 5,
       "metrics": {
-        "escaped_fraction": 0.25,
+        "escaped_fraction": 0.08333333333333333,
         "max_steps_executed": 1000,
-        "maximum_relative_energy_drift": 1.2110973406210518e-15,
-        "mean_energy_drift": -5.046238919254382e-17,
-        "mean_exit_time": 3.936,
+        "maximum_relative_energy_drift": 5.437827059388522e-15,
+        "mean_energy_drift": 6.514063664892502e-16,
+        "mean_exit_time": 2.810873639039545,
         "normalized_simulation_time": 4.0,
-        "particle_count": 4,
-        "retained_fraction": 0.75
+        "particle_count": 24,
+        "retained_fraction": 0.9166666666666666
       }
     },
     {
-      "best_score": 0.6914772047771082,
+      "best_score": 0.7397311786516083,
       "candidate": {
-        "field_strength": 1.1563862515702064,
+        "field_strength": 1.0,
         "gradient": 0.0,
-        "kind": "spheromak",
-        "radius": 1.2160269559673635
+        "kind": "uniform",
+        "radius": 1.2496198353015184
       },
       "generation": 6,
       "metrics": {
-        "escaped_fraction": 0.25,
+        "escaped_fraction": 0.08333333333333333,
         "max_steps_executed": 1000,
-        "maximum_relative_energy_drift": 1.2110973406210518e-15,
-        "mean_energy_drift": -5.046238919254382e-17,
-        "mean_exit_time": 3.936,
+        "maximum_relative_energy_drift": 5.437827059388522e-15,
+        "mean_energy_drift": 6.514063664892502e-16,
+        "mean_exit_time": 2.810873639039545,
         "normalized_simulation_time": 4.0,
-        "particle_count": 4,
-        "retained_fraction": 0.75
+        "particle_count": 24,
+        "retained_fraction": 0.9166666666666666
       }
     },
     {
-      "best_score": 0.6914772047771082,
+      "best_score": 0.7416652421816595,
       "candidate": {
-        "field_strength": 1.1563862515702064,
+        "field_strength": 1.0,
         "gradient": 0.0,
-        "kind": "spheromak",
-        "radius": 1.2160269559673635
+        "kind": "uniform",
+        "radius": 1.2410854100735893
       },
       "generation": 7,
       "metrics": {
-        "escaped_fraction": 0.25,
+        "escaped_fraction": 0.08333333333333333,
         "max_steps_executed": 1000,
-        "maximum_relative_energy_drift": 1.2110973406210518e-15,
-        "mean_energy_drift": -5.046238919254382e-17,
-        "mean_exit_time": 3.936,
+        "maximum_relative_energy_drift": 5.437827059388522e-15,
+        "mean_energy_drift": 6.514063664892502e-16,
+        "mean_exit_time": 2.791864809697762,
         "normalized_simulation_time": 4.0,
-        "particle_count": 4,
-        "retained_fraction": 0.75
+        "particle_count": 24,
+        "retained_fraction": 0.9166666666666666
       }
     },
     {
-      "best_score": 0.6914772047771082,
+      "best_score": 0.7416652421816595,
       "candidate": {
-        "field_strength": 1.1563862515702064,
+        "field_strength": 1.0,
         "gradient": 0.0,
-        "kind": "spheromak",
-        "radius": 1.2160269559673635
+        "kind": "uniform",
+        "radius": 1.2410854100735893
       },
       "generation": 8,
       "metrics": {
-        "escaped_fraction": 0.25,
+        "escaped_fraction": 0.08333333333333333,
         "max_steps_executed": 1000,
-        "maximum_relative_energy_drift": 1.2110973406210518e-15,
-        "mean_energy_drift": -5.046238919254382e-17,
-        "mean_exit_time": 3.936,
+        "maximum_relative_energy_drift": 5.437827059388522e-15,
+        "mean_energy_drift": 6.514063664892502e-16,
+        "mean_exit_time": 2.791864809697762,
         "normalized_simulation_time": 4.0,
-        "particle_count": 4,
-        "retained_fraction": 0.75
+        "particle_count": 24,
+        "retained_fraction": 0.9166666666666666
       }
     }
   ],
   "independent_validation": {
     "alternate_initial_conditions": true,
     "candidate": {
-      "field_strength": 1.1563862515702064,
+      "field_strength": 1.0,
       "gradient": 0.0,
-      "kind": "spheromak",
-      "radius": 1.2160269559673635
+      "kind": "uniform",
+      "radius": 1.2410854100735893
     },
     "caution": "Agreement here is only numerical consistency for test particles; it is not a collective-plasma or reactor validation.",
     "runs": [
       {
         "dt": 0.002,
         "metrics": {
-          "escaped_fraction": 0.0,
+          "escaped_fraction": 0.4166666666666667,
           "max_steps_executed": 2000,
-          "maximum_relative_energy_drift": 2.3438041630975527e-15,
-          "mean_energy_drift": -4.934324553889585e-16,
-          "mean_exit_time": null,
+          "maximum_relative_energy_drift": 6.004267378074827e-15,
+          "mean_energy_drift": -2.8794049533220477e-16,
+          "mean_exit_time": 3.1491330080818236,
           "normalized_simulation_time": 4.0,
-          "particle_count": 4,
-          "retained_fraction": 1.0
+          "particle_count": 24,
+          "retained_fraction": 0.5833333333333334
         }
       },
       {
         "dt": 0.001,
         "metrics": {
-          "escaped_fraction": 0.0,
+          "escaped_fraction": 0.4166666666666667,
           "max_steps_executed": 4000,
-          "maximum_relative_energy_drift": 1.258252761241844e-14,
-          "mean_energy_drift": 1.0793834961633465e-15,
-          "mean_exit_time": null,
+          "maximum_relative_energy_drift": 1.7446361815538177e-14,
+          "mean_energy_drift": -9.393468618214547e-16,
+          "mean_exit_time": 3.1491319436422627,
           "normalized_simulation_time": 4.0,
-          "particle_count": 4,
-          "retained_fraction": 1.0
+          "particle_count": 24,
+          "retained_fraction": 0.5833333333333334
         }
       }
     ]
@@ -360,19 +360,17 @@
     "This search uses analytic fields and test particles only.",
     "The spheromak is a force-free benchmark, not a complete reactor equilibrium.",
     "The quadrupole is a local vacuum-field model, not a coil design or MHD equilibrium.",
+    "Search varies analytic field family and radius only; there are no continuous shape variables or coil-current variables.",
     "The score normalizes only the declared particle protocol; it does not include reactor power, radiation, materials, stability, or coils."
   ],
   "protocol": {
     "charge_to_mass": 2.0,
     "dt": 0.004,
-    "field_strength_bounds": [
-      0.5,
-      2.5
-    ],
+    "field_budget": "equal volume-averaged RMS |B| = 1",
     "generations": 8,
     "max_steps": 1000,
-    "objective": "0.65*retained_fraction + 0.25*normalized_mean_exit_time - 0.05*magnetic_energy_proxy_penalty - 0.04*complexity_penalty - 0.01*numeric_drift_penalty",
-    "particle_count": 4,
+    "objective": "0.65*retained_fraction + 0.25*censored_mean_residence_fraction - 0.10*relative_magnetic_energy_proxy - 0.04*complexity_penalty - 0.01*numeric_drift_penalty",
+    "particle_count": 24,
     "population_size": 12,
     "radius_bounds": [
       0.75,

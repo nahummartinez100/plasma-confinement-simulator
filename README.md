@@ -213,3 +213,21 @@ No confundir el resultado de partículas con confinamiento colectivo ni con
 viabilidad de un reactor. Los candidatos se pueden cargar o exportar desde el
 visualizador web, pero esa función muestra datos calculados y no ejecuta una
 optimización compleja dentro del navegador.
+
+## Comparación científica controlada
+
+Para repetir el primer ensayo comparativo y regenerar su informe:
+
+```text
+python scripts/run_comparison.py
+python scripts/build_experiment_report.py
+python -m unittest discover -s tests -v
+```
+
+La comparación usa tres semillas, 24 partículas por semilla, volumen
+esférico común, energía cinética inicial común, `|q/m|` común, campo RMS
+volumétrico normalizado y dos pasos temporales. Los datos se guardan en
+`results/equal_budget_comparison.json`; el informe está en `EXPERIMENTS.md`
+y en `docs/experiments/`. El optimizador mantiene el campo RMS fijo y cambia
+la familia analítica y el radio solamente. Estos resultados describen
+trayectorias de partículas individuales en modelos estáticos.

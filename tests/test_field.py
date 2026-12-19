@@ -11,15 +11,24 @@ from magconfine.visualization import (
 )
 from magconfine.particles import Particle, boris_step, simulate_particle, speed
 from magconfine.experiment import (
+    ExperimentMetrics,
     FieldConfiguration,
     ParticleConfiguration,
     summarize_experiment,
 )
 from magconfine.optimizer import (
     Candidate,
+    candidate_score,
     differential_evolution,
     evaluate_candidate,
     independent_validation,
+)
+from magconfine.particles import ParticleResult
+from magconfine.comparison import (
+    comparison_particles,
+    field_equation_checks,
+    field_rms,
+    normalized_field,
 )
 
 
@@ -198,6 +207,29 @@ class ChargedParticleTests(unittest.TestCase):
         numerical_curl = curl(field, point, 1.0e-4)
         self.assertLess(math.sqrt(sum(v * v for v in numerical_curl)), 2.0e-7)
 
+    def test_equal_budget_field_families_and_shared_particle_protocol(self):
+        rms = [
+            field_rms(normalized_field(kind), resolution=20)
+            for kind in ("uniform", "spheromak", "quadrupole")
+        ]
+        for value in rms:
+            self.assertAlmostEqual(value, 1.0, delta=0.015)
+        starts = comparison_particles(11)
+        self.assertEqual(len(starts), 24)
+        self.assertEqual({round(speed(item.velocity), 12) for item in starts}, {0.35})
+        self.assertEqual(
+            [item.position for item in starts],
+            [item.position for item in comparison_particles(11)],
+        )
+        self.assertEqual(
+            field_equation_checks("spheromak")["expected_curl_relation"],
+            "curl(B)=lambda*B",
+        )
+        for kind in ("uniform", "spheromak", "quadrupole"):
+            checks = field_equation_checks(kind)
+            self.assertLess(checks["max_abs_divergence"], 2.0e-8)
+            self.assertLess(checks["max_curl_relation_residual"], 2.0e-7)
+
     def test_uniform_b_boris_motion_is_circular_and_energy_is_conserved(self):
         uniform_b = lambda x, y, z: (0.0, 0.0, 1.0)
         initial = Particle(
@@ -247,6 +279,7 @@ class ChargedParticleTests(unittest.TestCase):
         result = simulate_particle(particle, uniform_b, 0.01, 100, radius=1.0)
         self.assertTrue(result.departed)
         self.assertIsNotNone(result.departure_step)
+        self.assertAlmostEqual(result.departure_time, 0.05, places=12)
         self.assertAlmostEqual(math.sqrt(sum(v * v for v in result.trajectory[-1])), 1.0)
 
     def test_particle_simulation_rejects_nonpositive_dt_and_boundary_seed(self):
@@ -282,6 +315,32 @@ class ChargedParticleTests(unittest.TestCase):
 
 
 class ExperimentSchemaTests(unittest.TestCase):
+    def test_full_retention_is_scored_as_full_censored_residence(self):
+        particle = Particle((0.0, 0.0, 0.0), (0.0, 0.35, 0.0), 1.0)
+        retained = ParticleResult(
+            particle, ((0.0, 0.0, 0.0),), False, None, None, 0.06125, 0.06125
+        )
+        exited = ParticleResult(
+            particle,
+            ((0.0, 0.0, 0.0), (1.0, 0.0, 0.0)),
+            True,
+            1,
+            0.004,
+            0.06125,
+            0.06125,
+        )
+        candidate = Candidate("uniform", 1.0, 1.0)
+        retained_metrics = ExperimentMetrics(1, 1.0, 0.0, None, 0.0, 0.0, 0, 0.0)
+        escaped_metrics = ExperimentMetrics(1, 0.0, 1.0, 0.004, 0.0, 0.0, 1, 0.004)
+        retained_score = candidate_score(
+            candidate, (retained,), retained_metrics, dt=0.004, max_steps=1
+        )
+        escaped_score = candidate_score(
+            candidate, (exited,), escaped_metrics, dt=0.004, max_steps=1
+        )
+        self.assertAlmostEqual(retained_score, 0.8488)
+        self.assertGreater(retained_score, escaped_score)
+
     def test_experiment_metrics_are_normalized_and_reproducible(self):
         inside = Particle(
             position=(0.0, 0.0, 0.0),
@@ -312,6 +371,8 @@ class ExperimentSchemaTests(unittest.TestCase):
             FieldConfiguration("spheromak", 0.0, 1.0)
         with self.assertRaises(ValueError):
             ParticleConfiguration(0.35, 2.0, 0.0, 100, 4)
+        with self.assertRaises(ValueError):
+            Candidate("uniform", 1.0, 2.0)
 
     def test_candidate_evaluation_and_optimizer_are_reproducible(self):
         candidate = Candidate("uniform", 1.0, 1.0)
@@ -333,6 +394,10 @@ class ExperimentSchemaTests(unittest.TestCase):
         self.assertEqual(search_one["best"], search_two["best"])
         self.assertEqual(len(search_one["history"]), 2)
         self.assertGreater(len(search_one["best"]), 0)
+        self.assertEqual(
+            {item["candidate"]["field_strength"] for item in search_one["best"]},
+            {1.0},
+        )
 
     def test_independent_validation_uses_finer_steps_and_new_seeds(self):
         validation = independent_validation(
@@ -341,7 +406,7 @@ class ExperimentSchemaTests(unittest.TestCase):
         )
         self.assertTrue(validation["alternate_initial_conditions"])
         self.assertEqual(len(validation["runs"]), 2)
-        self.assertEqual(validation["runs"][0]["metrics"]["particle_count"], 4)
+        self.assertEqual(validation["runs"][0]["metrics"]["particle_count"], 24)
 
 
 if __name__ == "__main__":

@@ -71,7 +71,9 @@ def summarize_experiment(
     escaped = tuple(item for item in items if item.departed)
     retained = len(items) - len(escaped)
     exit_times = tuple(
-        item.departure_step * dt
+        item.departure_time
+        if item.departure_time is not None
+        else item.departure_step * dt
         for item in escaped
         if item.departure_step is not None
     )

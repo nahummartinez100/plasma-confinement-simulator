@@ -25,6 +25,7 @@ class ParticleResult:
     trajectory: tuple[Vector3, ...]
     departed: bool
     departure_step: int | None
+    departure_time: float | None
     kinetic_energy_initial: float
     kinetic_energy_final: float
 
@@ -113,6 +114,7 @@ def simulate_particle(
         raise ValueError("particle must start strictly inside the study volume")
     trajectory = [position]
     departure_step = None
+    departure_time = None
     speed_initial = speed(velocity)
 
     for step in range(1, max_steps + 1):
@@ -139,6 +141,7 @@ def simulate_particle(
             position = _add_scaled(previous_position, displacement, fraction)
             trajectory.append(position)
             departure_step = step
+            departure_time = (step - 1 + fraction) * dt
             break
         trajectory.append(position)
 
@@ -147,6 +150,7 @@ def simulate_particle(
         trajectory=tuple(trajectory),
         departed=departure_step is not None,
         departure_step=departure_step,
+        departure_time=departure_time,
         kinetic_energy_initial=0.5 * speed_initial * speed_initial,
         kinetic_energy_final=0.5 * speed(velocity) * speed(velocity),
     )

@@ -41,12 +41,20 @@ section{padding:36px 0;border-top:1px solid var(--line)}.grid{display:grid;grid-
 </div></section>
 <section><h2>Próximos objetivos</h2><ul class="muted">
 <li>Contrastar equilibrios con un solver independiente y casos publicados.</li>
-<li>Ampliar el registro de convergencia temporal y reproducibilidad de experimentos.</li>
-<li>Diseñar un evaluador automático que rechace parámetros inválidos y compare resultados normalizados.</li>
-<li>Incorporar más adelante propuestas de una IA, conservando validadores científicos independientes.</li>
+<li>Ampliar la muestra de partículas y repetir con más semillas independientes.</li>
+<li>Contrastar trayectorias con otro integrador y medir sensibilidad a resolución.</li>
+<li>Incorporar equilibrio MHD con presión y análisis de estabilidad antes de evaluar conceptos de reactor.</li>
 <li>Incorporar progresivamente física colectiva, colisiones y modelos MHD verificados.</li>
-<li>Comparar más geometrías magnéticas y, más adelante, explorar optimización automatizada.</li>
 </ul></section>
+<!-- EXPERIMENTS_SECTION_START -->
+<section id="experimentos-cientificos"><h2>Experimentos científicos</h2>
+<p>Comparación reproducible del 2026-12-19: misma esfera de radio 1.0, campo RMS 1.0, energía y velocidad iniciales iguales, 72 partículas y horizonte 4.0.</p>
+<div class="notice"><b>Resultado preliminar:</b> el optimizador eligió uniform (radio 1.241, mayor que la referencia), pero al llevarla al volumen y presupuesto comunes coincide con el campo uniforme de referencia. No se encontró una mejora ni una configuración más compacta; la esfera inicial retuvo más partículas en esta muestra.</div>
+<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;margin:16px 0"><thead><tr><th style="padding:8px;border:1px solid #38506a">Configuración</th><th style="padding:8px;border:1px solid #38506a">Retenidas</th><th style="padding:8px;border:1px solid #38506a">Porcentaje</th><th style="padding:8px;border:1px solid #38506a">IC 95% Wilson</th></tr></thead><tbody><tr><td>Uniforme</td><td>38/72</td><td>52.8%</td><td>41.4%–63.9%</td></tr><tr><td>Esférico inicial</td><td>46/72</td><td>63.9%</td><td>52.4%–74.0%</td></tr><tr><td>Mejor del optimizador (igualado)</td><td>38/72</td><td>52.8%</td><td>41.4%–63.9%</td></tr></tbody></table></div>
+<img src="experiments-retention.svg" alt="Retención por campo y resolución temporal" style="max-width:100%;height:auto">
+<p class="muted">Reducir el paso temporal a la mitad mantuvo los conteos; deriva máxima de energía del orden de 10⁻¹⁴. Esto solo mide partículas de prueba en campos estáticos: no equivale a confinamiento colectivo ni a viabilidad de reactor.</p>
+<p><a class="button" href="experiments/">Ver informe, método, validación y limitaciones</a> <a href="equal_budget_comparison.json">Datos JSON reproducibles</a></p></section>
+<!-- EXPERIMENTS_SECTION_END -->
 <section><h2>Compartir</h2><div class="share-row"><a class="button primary" href="simulator/">Enlace directo al simulador</a><button class="button" id="shareAgain">Copiar enlace del simulador</button><span class="share-status" id="shareStatus2" aria-live="polite"></span></div></section>
 </main>
 <footer><div class="wrap">Investigación exploratoria y educativa. Resultados numéricos no equivalen a evidencia experimental ni a una propuesta de construcción. El código de este proyecto no declara aún una licencia de reutilización.</div></footer>

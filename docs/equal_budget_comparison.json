@@ -1,0 +1,449 @@
+{
+  "budget_checks": {
+    "quadrupole": {
+      "rms_resolution_24": 0.9986203718424853,
+      "rms_resolution_36": 1.0004694636378368
+    },
+    "spheromak": {
+      "rms_resolution_24": 1.0026005207172428,
+      "rms_resolution_36": 1.0007302840954817
+    },
+    "uniform": {
+      "rms_resolution_24": 1.0,
+      "rms_resolution_36": 1.0
+    }
+  },
+  "date_utc": "2026-12-19T23:29:16+00:00",
+  "field_equation_checks": {
+    "quadrupole": {
+      "expected_curl_relation": "curl(B)=0",
+      "finite_difference_step": 1e-05,
+      "max_abs_divergence": 1.3877787807814457e-12,
+      "max_curl_relation_residual": 0.0
+    },
+    "spheromak": {
+      "expected_curl_relation": "curl(B)=lambda*B",
+      "finite_difference_step": 1e-05,
+      "max_abs_divergence": 4.44088099627038e-11,
+      "max_curl_relation_residual": 1.6917102620113586e-09
+    },
+    "uniform": {
+      "expected_curl_relation": "curl(B)=0",
+      "finite_difference_step": 1e-05,
+      "max_abs_divergence": 0.0,
+      "max_curl_relation_residual": 0.0
+    }
+  },
+  "interpretation": {
+    "caveat": "Test-particle retention is not collective-plasma energy confinement or reactor viability.",
+    "optimizer_candidate_geometry": "The saved best candidate is a uniform. Its radius is mapped to the common study volume and its RMS field is set to the common budget. If the selected family is spheromak or uniform it is the same normalized geometry as that reference family, not a new topology.",
+    "quadrupole": "The quadrupole is included in validation and budget checks as a local vacuum field; it is not an optimized reactor geometry.",
+    "uniform_reference": "The uniform field is a useful exact reference but its spherical boundary is an observation boundary, not a closed magnetic flux surface."
+  },
+  "optimized_candidate_original": {
+    "field_strength": 1.0,
+    "gradient": 0.0,
+    "kind": "uniform",
+    "radius": 1.2410854100735893
+  },
+  "optimized_candidate_unconstrained_metrics": {
+    "escaped_fraction": 0.08333333333333333,
+    "max_steps_executed": 1000,
+    "maximum_relative_energy_drift": 5.437827059388522e-15,
+    "mean_energy_drift": 6.514063664892502e-16,
+    "mean_exit_time": 2.791864809697762,
+    "normalized_simulation_time": 4.0,
+    "particle_count": 24,
+    "retained_fraction": 0.9166666666666666
+  },
+  "protocol": {
+    "charge_to_mass_magnitude": 2.0,
+    "domain_radius": 1.0,
+    "kinetic_energy_each": 0.06124999999999999,
+    "normalization": "volume-averaged RMS |B| in the same spherical domain; midpoint Cartesian cubature",
+    "particle_speed": 0.35,
+    "particles_per_seed": 24,
+    "seeds": [
+      11,
+      22,
+      33
+    ],
+    "target_volume_rms_field": 1.0,
+    "time_horizon": 4.0,
+    "time_steps": [
+      0.004,
+      0.002
+    ]
+  },
+  "runs": [
+    {
+      "configuration": "uniform",
+      "dt": 0.004,
+      "metrics": {
+        "escaped_fraction": 0.375,
+        "max_steps_executed": 1000,
+        "maximum_relative_energy_drift": 4.758098676964957e-15,
+        "mean_energy_drift": -1.699320956058913e-16,
+        "mean_exit_time": 2.3482098504091966,
+        "normalized_simulation_time": 4.0,
+        "particle_count": 24,
+        "retained_fraction": 0.625
+      },
+      "particle_count": 24,
+      "seed": 11,
+      "wall_seconds": 0.13450320200001897
+    },
+    {
+      "configuration": "spheromak_initial",
+      "dt": 0.004,
+      "metrics": {
+        "escaped_fraction": 0.3333333333333333,
+        "max_steps_executed": 1000,
+        "maximum_relative_energy_drift": 4.758098676964957e-15,
+        "mean_energy_drift": -2.832201593431522e-16,
+        "mean_exit_time": 2.081647034823941,
+        "normalized_simulation_time": 4.0,
+        "particle_count": 24,
+        "retained_fraction": 0.6666666666666666
+      },
+      "particle_count": 24,
+      "seed": 11,
+      "wall_seconds": 0.161477509000008
+    },
+    {
+      "configuration": "optimizer_best_equal_budget",
+      "dt": 0.004,
+      "metrics": {
+        "escaped_fraction": 0.375,
+        "max_steps_executed": 1000,
+        "maximum_relative_energy_drift": 4.758098676964957e-15,
+        "mean_energy_drift": -1.699320956058913e-16,
+        "mean_exit_time": 2.3482098504091966,
+        "normalized_simulation_time": 4.0,
+        "particle_count": 24,
+        "retained_fraction": 0.625
+      },
+      "particle_count": 24,
+      "seed": 11,
+      "wall_seconds": 0.1354172110000036
+    },
+    {
+      "configuration": "uniform",
+      "dt": 0.004,
+      "metrics": {
+        "escaped_fraction": 0.5833333333333334,
+        "max_steps_executed": 1000,
+        "maximum_relative_energy_drift": 4.4182344857531744e-15,
+        "mean_energy_drift": 1.6521175961683878e-16,
+        "mean_exit_time": 2.694584311252858,
+        "normalized_simulation_time": 4.0,
+        "particle_count": 24,
+        "retained_fraction": 0.4166666666666667
+      },
+      "particle_count": 24,
+      "seed": 22,
+      "wall_seconds": 0.13036305999997921
+    },
+    {
+      "configuration": "spheromak_initial",
+      "dt": 0.004,
+      "metrics": {
+        "escaped_fraction": 0.2916666666666667,
+        "max_steps_executed": 1000,
+        "maximum_relative_energy_drift": 8.609892844031828e-15,
+        "mean_energy_drift": 2.690591513759946e-16,
+        "mean_exit_time": 1.273788199792919,
+        "normalized_simulation_time": 4.0,
+        "particle_count": 24,
+        "retained_fraction": 0.7083333333333334
+      },
+      "particle_count": 24,
+      "seed": 22,
+      "wall_seconds": 0.15566682399997944
+    },
+    {
+      "configuration": "optimizer_best_equal_budget",
+      "dt": 0.004,
+      "metrics": {
+        "escaped_fraction": 0.5833333333333334,
+        "max_steps_executed": 1000,
+        "maximum_relative_energy_drift": 4.4182344857531744e-15,
+        "mean_energy_drift": 1.6521175961683878e-16,
+        "mean_exit_time": 2.694584311252858,
+        "normalized_simulation_time": 4.0,
+        "particle_count": 24,
+        "retained_fraction": 0.4166666666666667
+      },
+      "particle_count": 24,
+      "seed": 22,
+      "wall_seconds": 0.13451173499998959
+    },
+    {
+      "configuration": "uniform",
+      "dt": 0.004,
+      "metrics": {
+        "escaped_fraction": 0.4583333333333333,
+        "max_steps_executed": 1000,
+        "maximum_relative_energy_drift": 4.418234485753173e-15,
+        "mean_energy_drift": -2.64338815386942e-16,
+        "mean_exit_time": 2.2545789310327113,
+        "normalized_simulation_time": 4.0,
+        "particle_count": 24,
+        "retained_fraction": 0.5416666666666666
+      },
+      "particle_count": 24,
+      "seed": 33,
+      "wall_seconds": 0.13010132100004057
+    },
+    {
+      "configuration": "spheromak_initial",
+      "dt": 0.004,
+      "metrics": {
+        "escaped_fraction": 0.4583333333333333,
+        "max_steps_executed": 1000,
+        "maximum_relative_energy_drift": 4.078370294541392e-15,
+        "mean_energy_drift": -5.286776307738841e-16,
+        "mean_exit_time": 2.144103684980426,
+        "normalized_simulation_time": 4.0,
+        "particle_count": 24,
+        "retained_fraction": 0.5416666666666666
+      },
+      "particle_count": 24,
+      "seed": 33,
+      "wall_seconds": 0.1505923520000465
+    },
+    {
+      "configuration": "optimizer_best_equal_budget",
+      "dt": 0.004,
+      "metrics": {
+        "escaped_fraction": 0.4583333333333333,
+        "max_steps_executed": 1000,
+        "maximum_relative_energy_drift": 4.418234485753173e-15,
+        "mean_energy_drift": -2.64338815386942e-16,
+        "mean_exit_time": 2.2545789310327113,
+        "normalized_simulation_time": 4.0,
+        "particle_count": 24,
+        "retained_fraction": 0.5416666666666666
+      },
+      "particle_count": 24,
+      "seed": 33,
+      "wall_seconds": 0.12844825500002344
+    },
+    {
+      "configuration": "uniform",
+      "dt": 0.002,
+      "metrics": {
+        "escaped_fraction": 0.375,
+        "max_steps_executed": 2000,
+        "maximum_relative_energy_drift": 5.437827059388522e-15,
+        "mean_energy_drift": 5.09796286817674e-16,
+        "mean_exit_time": 2.3482061128186262,
+        "normalized_simulation_time": 4.0,
+        "particle_count": 24,
+        "retained_fraction": 0.625
+      },
+      "particle_count": 24,
+      "seed": 11,
+      "wall_seconds": 0.271144052000011
+    },
+    {
+      "configuration": "spheromak_initial",
+      "dt": 0.002,
+      "metrics": {
+        "escaped_fraction": 0.3333333333333333,
+        "max_steps_executed": 2000,
+        "maximum_relative_energy_drift": 6.004267378074827e-15,
+        "mean_energy_drift": -1.4349821406719712e-15,
+        "mean_exit_time": 2.081650865145516,
+        "normalized_simulation_time": 4.0,
+        "particle_count": 24,
+        "retained_fraction": 0.6666666666666666
+      },
+      "particle_count": 24,
+      "seed": 11,
+      "wall_seconds": 0.3247080720000213
+    },
+    {
+      "configuration": "optimizer_best_equal_budget",
+      "dt": 0.002,
+      "metrics": {
+        "escaped_fraction": 0.375,
+        "max_steps_executed": 2000,
+        "maximum_relative_energy_drift": 5.437827059388522e-15,
+        "mean_energy_drift": 5.09796286817674e-16,
+        "mean_exit_time": 2.3482061128186262,
+        "normalized_simulation_time": 4.0,
+        "particle_count": 24,
+        "retained_fraction": 0.625
+      },
+      "particle_count": 24,
+      "seed": 11,
+      "wall_seconds": 0.2720678450000378
+    },
+    {
+      "configuration": "uniform",
+      "dt": 0.002,
+      "metrics": {
+        "escaped_fraction": 0.5833333333333334,
+        "max_steps_executed": 2000,
+        "maximum_relative_energy_drift": 9.516197353929914e-15,
+        "mean_energy_drift": -1.080956941493031e-15,
+        "mean_exit_time": 2.6945831301355887,
+        "normalized_simulation_time": 4.0,
+        "particle_count": 24,
+        "retained_fraction": 0.4166666666666667
+      },
+      "particle_count": 24,
+      "seed": 22,
+      "wall_seconds": 0.262535870000022
+    },
+    {
+      "configuration": "spheromak_initial",
+      "dt": 0.002,
+      "metrics": {
+        "escaped_fraction": 0.2916666666666667,
+        "max_steps_executed": 2000,
+        "maximum_relative_energy_drift": 6.34413156928661e-15,
+        "mean_energy_drift": 5.758809906644095e-16,
+        "mean_exit_time": 1.274407382743343,
+        "normalized_simulation_time": 4.0,
+        "particle_count": 24,
+        "retained_fraction": 0.7083333333333334
+      },
+      "particle_count": 24,
+      "seed": 22,
+      "wall_seconds": 0.3071451829999887
+    },
+    {
+      "configuration": "optimizer_best_equal_budget",
+      "dt": 0.002,
+      "metrics": {
+        "escaped_fraction": 0.5833333333333334,
+        "max_steps_executed": 2000,
+        "maximum_relative_energy_drift": 9.516197353929914e-15,
+        "mean_energy_drift": -1.080956941493031e-15,
+        "mean_exit_time": 2.6945831301355887,
+        "normalized_simulation_time": 4.0,
+        "particle_count": 24,
+        "retained_fraction": 0.4166666666666667
+      },
+      "particle_count": 24,
+      "seed": 22,
+      "wall_seconds": 0.2611873350000451
+    },
+    {
+      "configuration": "uniform",
+      "dt": 0.002,
+      "metrics": {
+        "escaped_fraction": 0.4583333333333333,
+        "max_steps_executed": 2000,
+        "maximum_relative_energy_drift": 4.758098676964957e-15,
+        "mean_energy_drift": 6.089233425877773e-16,
+        "mean_exit_time": 2.254577701223934,
+        "normalized_simulation_time": 4.0,
+        "particle_count": 24,
+        "retained_fraction": 0.5416666666666666
+      },
+      "particle_count": 24,
+      "seed": 33,
+      "wall_seconds": 0.2574168819999727
+    },
+    {
+      "configuration": "spheromak_initial",
+      "dt": 0.002,
+      "metrics": {
+        "escaped_fraction": 0.4583333333333333,
+        "max_steps_executed": 2000,
+        "maximum_relative_energy_drift": 6.6839957604983926e-15,
+        "mean_energy_drift": -5.853216626425146e-16,
+        "mean_exit_time": 2.1467109416996553,
+        "normalized_simulation_time": 4.0,
+        "particle_count": 24,
+        "retained_fraction": 0.5416666666666666
+      },
+      "particle_count": 24,
+      "seed": 33,
+      "wall_seconds": 0.3046993970000358
+    },
+    {
+      "configuration": "optimizer_best_equal_budget",
+      "dt": 0.002,
+      "metrics": {
+        "escaped_fraction": 0.4583333333333333,
+        "max_steps_executed": 2000,
+        "maximum_relative_energy_drift": 4.758098676964957e-15,
+        "mean_energy_drift": 6.089233425877773e-16,
+        "mean_exit_time": 2.254577701223934,
+        "normalized_simulation_time": 4.0,
+        "particle_count": 24,
+        "retained_fraction": 0.5416666666666666
+      },
+      "particle_count": 24,
+      "seed": 33,
+      "wall_seconds": 0.2578059699999926
+    }
+  ],
+  "summary": [
+    {
+      "configuration": "uniform",
+      "dt": 0.004,
+      "maximum_energy_drift": 4.758098676964957e-15,
+      "mean_exit_time_of_escaped": 2.460542272134783,
+      "mean_wall_seconds_per_seed": 0.13165586100001292,
+      "particles": 72,
+      "retained": 38,
+      "retained_fraction": 0.5277777777777778
+    },
+    {
+      "configuration": "uniform",
+      "dt": 0.002,
+      "maximum_energy_drift": 9.516197353929914e-15,
+      "mean_exit_time_of_escaped": 2.4605403985508576,
+      "mean_wall_seconds_per_seed": 0.26369893466666855,
+      "particles": 72,
+      "retained": 38,
+      "retained_fraction": 0.5277777777777778
+    },
+    {
+      "configuration": "spheromak_initial",
+      "dt": 0.004,
+      "maximum_energy_drift": 8.609892844031828e-15,
+      "mean_exit_time_of_escaped": 1.890570546612563,
+      "mean_wall_seconds_per_seed": 0.15591222833334464,
+      "particles": 72,
+      "retained": 46,
+      "retained_fraction": 0.6388888888888888
+    },
+    {
+      "configuration": "spheromak_initial",
+      "dt": 0.002,
+      "maximum_energy_drift": 6.6839957604983926e-15,
+      "mean_exit_time_of_escaped": 1.8918414984255283,
+      "mean_wall_seconds_per_seed": 0.3121842173333486,
+      "particles": 72,
+      "retained": 46,
+      "retained_fraction": 0.6388888888888888
+    },
+    {
+      "configuration": "optimizer_best_equal_budget",
+      "dt": 0.004,
+      "maximum_energy_drift": 4.758098676964957e-15,
+      "mean_exit_time_of_escaped": 2.460542272134783,
+      "mean_wall_seconds_per_seed": 0.13279240033333886,
+      "particles": 72,
+      "retained": 38,
+      "retained_fraction": 0.5277777777777778
+    },
+    {
+      "configuration": "optimizer_best_equal_budget",
+      "dt": 0.002,
+      "maximum_energy_drift": 9.516197353929914e-15,
+      "mean_exit_time_of_escaped": 2.4605403985508576,
+      "mean_wall_seconds_per_seed": 0.2636870500000252,
+      "particles": 72,
+      "retained": 38,
+      "retained_fraction": 0.5277777777777778
+    }
+  ],
+  "title": "Comparación de campos magnéticos con presupuesto equivalente"
+}

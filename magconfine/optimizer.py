@@ -5,25 +5,28 @@ from __future__ import annotations
 import json
 import random
 from dataclasses import asdict, dataclass
-from math import isfinite
+from functools import lru_cache
+from math import isfinite, sqrt
 from pathlib import Path
 from typing import Callable, Iterable
 
 from .experiment import ExperimentMetrics, summarize_experiment
 from .field import QuadrupoleField, SpheromakField, UniformField
-from .particles import Particle, simulate_particle
+from .particles import Particle, ParticleResult, simulate_particle
+from .protocol import make_particle_population
 
 
 KIND_BOUNDS = ("spheromak", "uniform", "quadrupole")
 PARAMETER_BOUNDS = {
     "radius": (0.75, 1.25),
-    "field_strength": (0.5, 2.5),
-    "gradient": (0.5, 2.5),
+    "target_rms_field": (1.0, 1.0),
 }
 
 
 @dataclass(frozen=True)
 class Candidate:
+    """A geometry candidate at fixed unit volume-RMS magnetic-field budget."""
+
     kind: str
     radius: float
     field_strength: float
@@ -45,6 +48,12 @@ class Candidate:
             raise ValueError("field_strength is outside search bounds")
         if not 0.0 <= self.gradient <= 2.5:
             raise ValueError("gradient is outside search bounds")
+        if self.field_strength != 1.0:
+            raise ValueError("optimizer field RMS budget is fixed at 1.0")
+        if self.kind == "quadrupole" and self.gradient != 1.0:
+            raise ValueError("quadrupole RMS-field budget is fixed at 1.0")
+        if self.kind != "quadrupole" and self.gradient != 0.0:
+            raise ValueError("gradient is only defined for quadrupole candidates")
 
 
 @dataclass(frozen=True)
@@ -58,7 +67,7 @@ def _field(candidate: Candidate):
     if candidate.kind == "spheromak":
         return SpheromakField(
             radius=candidate.radius,
-            central_field=candidate.field_strength,
+            central_field=candidate.field_strength / _unit_spheromak_rms(),
         )
     if candidate.kind == "uniform":
         return UniformField(
@@ -67,37 +76,40 @@ def _field(candidate: Candidate):
         )
     return QuadrupoleField(
         radius=candidate.radius,
-        gradient=candidate.gradient,
+        gradient=candidate.gradient / (candidate.radius * sqrt(6.0 / 5.0)),
     )
+
+
+@lru_cache(maxsize=1)
+def _unit_spheromak_rms() -> float:
+    """Midpoint cubature of the unit-radius, unit-central-field sphere."""
+    resolution = 28
+    step = 2.0 / resolution
+    total = 0.0
+    count = 0
+    field = SpheromakField(radius=1.0, central_field=1.0)
+    for i in range(resolution):
+        x = -1.0 + (i + 0.5) * step
+        for j in range(resolution):
+            y = -1.0 + (j + 0.5) * step
+            for k in range(resolution):
+                z = -1.0 + (k + 0.5) * step
+                if x * x + y * y + z * z >= 1.0:
+                    continue
+                b = field.cartesian(x, y, z)
+                total += sum(value * value for value in b)
+                count += 1
+    return sqrt(total / count)
 
 
 def default_particles(candidate: Candidate) -> tuple[Particle, ...]:
-    radius = candidate.radius
-    speed = 0.35
-    seeds = (
-        (-0.55, 0.05, 0.05),
-        (0.05, -0.45, 0.08),
-        (0.35, 0.10, 0.42),
-        (0.10, 0.38, -0.35),
+    return make_particle_population(
+        2026,
+        24,
+        radius=candidate.radius,
+        speed=0.35,
+        charge_to_mass_magnitude=2.0,
     )
-    particles = []
-    for index, seed in enumerate(seeds):
-        sign = -1.0 if index % 2 == 0 else 1.0
-        position = tuple(component * radius for component in seed)
-        velocity = (
-            0.0,
-            -sign * speed,
-            sign * speed * 0.35,
-        )
-        particles.append(
-            Particle(
-                position=position,
-                velocity=velocity,
-                charge_to_mass=sign * 2.0,
-                label=f"charge_{sign:+.0f}",
-            )
-        )
-    return tuple(particles)
 
 
 def evaluate_candidate(
@@ -119,17 +131,36 @@ def evaluate_candidate(
         for particle in default_particles(candidate)
     )
     metrics = summarize_experiment(results, dt)
+    score = candidate_score(candidate, results, metrics, dt, max_steps)
+    return CandidateResult(candidate=candidate, metrics=metrics, score=score)
 
-    mean_exit = metrics.mean_exit_time or 0.0
+
+def candidate_score(
+    candidate: Candidate,
+    results: Iterable[ParticleResult],
+    metrics: ExperimentMetrics,
+    dt: float,
+    max_steps: int,
+) -> float:
+    """Score censored residence, retention, volume proxy and numeric drift."""
+    items = tuple(results)
+    if not items:
+        raise ValueError("at least one particle result is required")
+    if not isfinite(dt) or dt <= 0.0 or max_steps < 1:
+        raise ValueError("dt and max_steps must define a positive horizon")
+    horizon = dt * max_steps
+    mean_residence_fraction = sum(
+        (
+            item.departure_time
+            if item.departure_time is not None
+            else item.departure_step * dt
+            if item.departure_step is not None
+            else horizon
+        )
+        for item in items
+    ) / len(items) / horizon
     retention = metrics.retained_fraction
-    exit_ratio = min(mean_exit / (dt * max_steps), 1.0)
-    field_strength = (
-        candidate.field_strength
-        if candidate.kind != "quadrupole"
-        else candidate.gradient
-    )
-    energy_proxy = field_strength * field_strength * candidate.radius**3
-    energy_penalty = min(energy_proxy / 10.0, 1.0)
+    energy_penalty = (candidate.radius / PARAMETER_BOUNDS["radius"][1]) ** 3
     complexity = {
         "uniform": 0.0,
         "spheromak": 0.75,
@@ -138,28 +169,22 @@ def evaluate_candidate(
     numeric_penalty = min(metrics.maximum_relative_energy_drift, 0.25)
     score = (
         0.65 * retention
-        + 0.25 * exit_ratio
-        - 0.05 * energy_penalty
+        + 0.25 * mean_residence_fraction
+        - 0.10 * energy_penalty
         - 0.04 * complexity
         - 0.01 * numeric_penalty
     )
-    return CandidateResult(candidate=candidate, metrics=metrics, score=score)
+    return score
 
 
 def random_candidate(rng: random.Random) -> Candidate:
     kind = rng.choice(KIND_BOUNDS)
     radius = rng.uniform(*PARAMETER_BOUNDS["radius"])
-    field_strength = rng.uniform(*PARAMETER_BOUNDS["field_strength"])
-    gradient = (
-        rng.uniform(*PARAMETER_BOUNDS["gradient"])
-        if kind == "quadrupole"
-        else 0.0
-    )
     return Candidate(
         kind=kind,
         radius=radius,
-        field_strength=field_strength,
-        gradient=gradient,
+        field_strength=1.0,
+        gradient=1.0 if kind == "quadrupole" else 0.0,
     )
 
 
@@ -197,36 +222,14 @@ def differential_evolution(
                 PARAMETER_BOUNDS["radius"][1],
                 max(
                     PARAMETER_BOUNDS["radius"][0],
-                    target.candidate.radius
+                    base.radius
                     + 0.45
                     * (parent_a.radius - parent_c.radius)
                     + rng.uniform(-0.04, 0.04),
                 ),
             )
-            field_strength = min(
-                PARAMETER_BOUNDS["field_strength"][1],
-                max(
-                    PARAMETER_BOUNDS["field_strength"][0],
-                    target.candidate.field_strength
-                    + 0.45
-                    * (parent_a.field_strength - parent_c.field_strength)
-                    + rng.uniform(-0.08, 0.08),
-                ),
-            )
-            gradient = (
-                min(
-                    PARAMETER_BOUNDS["gradient"][1],
-                    max(
-                        PARAMETER_BOUNDS["gradient"][0],
-                        target.candidate.gradient
-                        + 0.45
-                        * (parent_a.gradient - parent_c.gradient)
-                        + rng.uniform(-0.08, 0.08),
-                    ),
-                )
-                if kind == "quadrupole"
-                else 0.0
-            )
+            field_strength = 1.0
+            gradient = 1.0 if kind == "quadrupole" else 0.0
             trial = Candidate(
                 kind=kind,
                 radius=radius,
@@ -260,16 +263,16 @@ def differential_evolution(
             "seed": seed,
             "population_size": population_size,
             "generations": generations,
-            "particle_count": 4,
+            "particle_count": 24,
             "dt": 0.004,
             "max_steps": 1000,
             "speed": 0.35,
             "charge_to_mass": 2.0,
             "radius_bounds": list(PARAMETER_BOUNDS["radius"]),
-            "field_strength_bounds": list(PARAMETER_BOUNDS["field_strength"]),
+            "field_budget": "equal volume-averaged RMS |B| = 1",
             "objective": (
-                "0.65*retained_fraction + 0.25*normalized_mean_exit_time "
-                "- 0.05*magnetic_energy_proxy_penalty "
+                "0.65*retained_fraction + 0.25*censored_mean_residence_fraction "
+                "- 0.10*relative_magnetic_energy_proxy "
                 "- 0.04*complexity_penalty - 0.01*numeric_drift_penalty"
             ),
         },
@@ -295,6 +298,7 @@ def differential_evolution(
             "This search uses analytic fields and test particles only.",
             "The spheromak is a force-free benchmark, not a complete reactor equilibrium.",
             "The quadrupole is a local vacuum-field model, not a coil design or MHD equilibrium.",
+            "Search varies analytic field family and radius only; there are no continuous shape variables or coil-current variables.",
             "The score normalizes only the declared particle protocol; it does not include reactor power, radiation, materials, stability, or coils.",
         ],
     }
@@ -307,26 +311,16 @@ def independent_validation(
 ) -> dict:
     """Repeat the candidate with a finer Boris step and a separate seed set."""
     field = _field(candidate)
-    alternate_seeds = (
-        (-0.30, 0.20, 0.30),
-        (0.25, -0.25, 0.20),
-        (0.40, 0.15, -0.10),
-        (-0.15, 0.35, -0.25),
-    )
     runs = []
     target_time = 4.0
     for dt in dt_values:
-        particles = []
-        for index, seed in enumerate(alternate_seeds):
-            sign = -1.0 if index % 2 == 0 else 1.0
-            particles.append(
-                Particle(
-                    position=tuple(component * candidate.radius for component in seed),
-                    velocity=(0.20 * sign, 0.25 * -sign, 0.10),
-                    charge_to_mass=sign * 2.0,
-                    label=f"validation_{sign:+.0f}",
-                )
-            )
+        particles = make_particle_population(
+            909,
+            24,
+            radius=candidate.radius,
+            speed=0.35,
+            charge_to_mass_magnitude=2.0,
+        )
         results = tuple(
             simulate_particle(
                 particle,
