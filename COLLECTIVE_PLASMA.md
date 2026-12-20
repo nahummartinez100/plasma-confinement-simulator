@@ -41,11 +41,16 @@ residuo de fuerza medido pasa de `3.40e-5` a `8.49e-6` en unidades
 normalizadas. Estos resultados verifican las ecuaciones del benchmark, no un
 solver general ni un plasma experimental.
 
-El visor `docs/collective/index.html` muestra una sección `x-z` coloreada por
-densidad, símbolos para la dirección de `B` perpendicular al plano y los
-perfiles de campo, presión y densidad. No anima el plasma. No dibuja bobinas:
-el caso prescribe una solución analítica y no calcula qué bobinas podrían
-producirla.
+El visor `docs/collective/index.html` muestra el corte `x-z` coloreado por
+densidad y una vista 3D estática del prisma de cálculo. El prisma es solo un
+recorte visual finito de la lámina matemáticamente infinita; no es una pared ni
+la frontera física de un plasma confinado. Los ejes están definidos con +x a
+la derecha y +z hacia arriba; +y entra en la pantalla y −y sale. Así, donde
+`B_y>0` se usa ⊗ (entra) y donde `B_y<0` se usa ⊙ (sale). La página compara
+dos conjuntos de parámetros del mismo modelo (`a`, `B0`, `kBT`; `mu0` queda
+fijo) y actualiza volúmenes y perfiles con las fórmulas analíticas. Esto
+compara escalas del caso, no topologías ni diseños distintos. No anima el
+plasma ni dibuja bobinas; el modelo no calcula fuentes externas.
 
 ## Límite científico del benchmark
 

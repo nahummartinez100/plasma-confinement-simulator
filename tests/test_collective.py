@@ -1,5 +1,6 @@
 import json
 import math
+import re
 import shutil
 import subprocess
 import unittest
@@ -7,6 +8,7 @@ from pathlib import Path
 
 from magconfine import HarrisSheet
 from magconfine.collective import benchmark_data, central_difference
+from scripts.build_collective_viewer import _svg_map
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -100,17 +102,71 @@ class HarrisSheetTests(unittest.TestCase):
         self.assertIn('id="pressurePeak"', html)
         self.assertIn('id="densityPeak"', html)
         self.assertIn('href="report.md"', html)
+        self.assertIn("Ejes del corte: +x hacia la derecha y +z hacia arriba", html)
+        self.assertIn("+y entra en la pantalla (⊗)", html)
+        self.assertIn("−y sale (⊙)", html)
+        self.assertIn("recorte visual finito", html)
         self.assertIn("DESC: capacidades", report_file.read_text(encoding="utf-8"))
         self.assertEqual(len(data["profile"]), 161)
+        field_markers = re.findall(
+            r'<g class="field-layer".*?</g>', _svg_map(data)
+        )
+        self.assertEqual(len(field_markers), 4)
+        self.assertIn('r="3.2"', field_markers[0])
+        self.assertIn('r="3.2"', field_markers[1])
+        self.assertNotIn("<path", field_markers[0])
+        self.assertIn("<path", field_markers[2])
+        self.assertIn("<path", field_markers[3])
         if shutil.which("node"):
-            script = html.split("<script>", 1)[1].split("</script>", 1)[0]
-            subprocess.run(
-                ["node", "--check"],
-                input=script,
+            scripts = re.findall(r"<script>(.*?)</script>", html, re.DOTALL)
+            for script in scripts:
+                subprocess.run(
+                    ["node", "--check"],
+                    input=script,
+                    text=True,
+                    capture_output=True,
+                    check=True,
+                )
+            harness = """
+const ids={aA:{value:"1"},bA:{value:"1"},tA:{value:"1"},
+ aB:{value:"0.6"},bB:{value:"1.2"},tB:{value:"1.2"}};
+for(const id of ["volumeA","volumeB","metricsA","metricsB","fieldCompare",
+ "pressureCompare","parameterError","pressurePeak","densityPeak","temperature"])ids[id]={};
+for(const id of ["aA","bA","tA","aB","bB","tB"])ids[id].addEventListener=()=>{};
+const document={getElementById:id=>ids[id]};
+"""
+            result = subprocess.run(
+                ["node", "-e", harness + scripts[-1] + """
+const before=ids.volumeA.innerHTML;
+const initial=ids.metricsA.textContent;
+ids.aA.value="1.5";
+updateComparison();
+console.log(JSON.stringify({
+ changed:before!==ids.volumeA.innerHTML,
+ initial,
+ updated:ids.metricsA.textContent,
+ densityLayers:(ids.volumeA.innerHTML.match(/density-layer/g)||[]).length,
+ arrows:[...ids.volumeA.innerHTML.matchAll(/<line class="field-layer" x1="([^"]+)" y1="([^"]+)" x2="([^"]+)" y2="([^"]+)"/g)]
+  .map(m=>m.slice(1).map(Number)),
+ axes:ids.volumeA.innerHTML.includes("+y (entra)") &&
+      ids.volumeA.innerHTML.includes('marker-end="url(#axisArrowvolumeA)"')
+}));
+"""],
                 text=True,
                 capture_output=True,
                 check=True,
             )
+            browser = json.loads(result.stdout)
+            self.assertTrue(browser["changed"])
+            self.assertNotEqual(browser["initial"], browser["updated"])
+            self.assertEqual(browser["densityLayers"], 17)
+            self.assertTrue(browser["axes"])
+            self.assertEqual(len(browser["arrows"]), 2)
+            negative_y, positive_y = browser["arrows"]
+            self.assertLess(negative_y[2], negative_y[0])
+            self.assertGreater(negative_y[3], negative_y[1])
+            self.assertGreater(positive_y[2], positive_y[0])
+            self.assertLess(positive_y[3], positive_y[1])
 
 
 if __name__ == "__main__":
