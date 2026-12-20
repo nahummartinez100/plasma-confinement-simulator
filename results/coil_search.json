@@ -1,0 +1,5402 @@
+{
+  "schema_version": 1,
+  "protocol": {
+    "seed": 2027,
+    "population_size": 10,
+    "generations": 10,
+    "coils_per_design": 3,
+    "segments_training": 16,
+    "segments_validation": 32,
+    "domain_radius": 1.0,
+    "target_volume_rms": 1.0,
+    "training_seed": 2026,
+    "particles": 24,
+    "horizon": 4.0,
+    "dt": 0.02,
+    "particle_speed": 0.35,
+    "charge_to_mass_magnitude": 2.0,
+    "position_sampling_radius": 0.8,
+    "field_normalization_grid": 8,
+    "coil_plane_distance_bounds": [
+      1.15,
+      1.8
+    ],
+    "coil_radius_bounds": [
+      0.6,
+      1.6
+    ],
+    "relative_current_bounds": [
+      -1.0,
+      1.0
+    ],
+    "max_normalized_current": 20.0,
+    "objective": "0.65 * retention + 0.25 * censored_mean_residence_fraction",
+    "integrator": "synchronous midpoint-predicted Boris with interpolated boundary crossing",
+    "validation_seeds": [
+      11,
+      22,
+      33
+    ],
+    "validation_dt": [
+      0.02,
+      0.01
+    ]
+  },
+  "evaluations": [
+    {
+      "id": 0,
+      "generation": 0,
+      "parents": [],
+      "coils": [
+        {
+          "theta": 0.3403387140116546,
+          "phi": 2.9157249874430264,
+          "distance": 1.158816907002575,
+          "radius": 0.9224815785330633,
+          "current": -0.18783023021037448
+        },
+        {
+          "theta": 2.841098297827453,
+          "phi": 1.1529400350182568,
+          "distance": 1.2670421103092848,
+          "radius": 1.1953368930449808,
+          "current": -0.4466371046176456
+        },
+        {
+          "theta": 2.157570395176384,
+          "phi": 0.4814258187572183,
+          "distance": 1.5791431450997238,
+          "radius": 0.9021626179433508,
+          "current": -0.49058906809137603
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.625,
+        "escaped_fraction": 0.375,
+        "mean_exit_time": 1.9976196183201465,
+        "mean_energy_drift": -1.510507516496812e-16,
+        "maximum_relative_energy_drift": 2.2657612747452178e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8122768392175138,
+      "retained": 15,
+      "score": 0.6093192098043785,
+      "current_scale": 0.7927528974625977,
+      "max_abs_current": 0.38891590519291397,
+      "total_filament_length": 18.8534106635951,
+      "final_population": false
+    },
+    {
+      "id": 1,
+      "generation": 0,
+      "parents": [],
+      "coils": [
+        {
+          "theta": 2.360275840332414,
+          "phi": 5.8820506257175,
+          "distance": 1.7073301234527838,
+          "radius": 1.025290007188548,
+          "current": -0.5430209762378035
+        },
+        {
+          "theta": 2.3061484811705544,
+          "phi": 2.1211604257337564,
+          "distance": 1.3749816414894047,
+          "radius": 0.8194790571780269,
+          "current": -0.09228620854899727
+        },
+        {
+          "theta": 0.5152636192312746,
+          "phi": 4.972250721944092,
+          "distance": 1.3930157661012084,
+          "radius": 1.336703580529765,
+          "current": -0.3696407584284487
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5833333333333334,
+        "escaped_fraction": 0.4166666666666667,
+        "mean_exit_time": 2.427934003966281,
+        "mean_energy_drift": 1.1800839972631342e-16,
+        "maximum_relative_energy_drift": 2.4923374022197397e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8362431254131543,
+      "retained": 14,
+      "score": 0.5882274480199553,
+      "current_scale": 1.3921488065855616,
+      "max_abs_current": 0.7559660040203848,
+      "total_filament_length": 19.861584728906564,
+      "final_population": false
+    },
+    {
+      "id": 2,
+      "generation": 0,
+      "parents": [],
+      "coils": [
+        {
+          "theta": 2.6469812008286406,
+          "phi": 4.835492804307897,
+          "distance": 1.723272134545789,
+          "radius": 1.4603760508895114,
+          "current": -0.8763132642919382
+        },
+        {
+          "theta": 1.4948756828951382,
+          "phi": 3.2995960499030015,
+          "distance": 1.3277655146297116,
+          "radius": 1.5974652511033782,
+          "current": -0.17111382803621633
+        },
+        {
+          "theta": 1.784457269872575,
+          "phi": 4.771120491636669,
+          "distance": 1.3273549819897181,
+          "radius": 0.6722835665837277,
+          "current": 0.6060015655664859
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5,
+        "escaped_fraction": 0.5,
+        "mean_exit_time": 2.5261295165294766,
+        "mean_energy_drift": -3.96508223080413e-16,
+        "maximum_relative_energy_drift": 2.6056254659569996e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8157661895661845,
+      "retained": 12,
+      "score": 0.5289415473915462,
+      "current_scale": 0.7945818263679154,
+      "max_abs_current": 0.6963025940115181,
+      "total_filament_length": 23.28676037667137,
+      "final_population": false
+    },
+    {
+      "id": 3,
+      "generation": 0,
+      "parents": [],
+      "coils": [
+        {
+          "theta": 1.9234371433845232,
+          "phi": 4.696541798242446,
+          "distance": 1.47681083621239,
+          "radius": 0.6682470313528542,
+          "current": -0.5403222707271045
+        },
+        {
+          "theta": 0.11089305522952041,
+          "phi": 1.9035780566056197,
+          "distance": 1.5596505995278416,
+          "radius": 1.1069909443256958,
+          "current": -0.81981996390319
+        },
+        {
+          "theta": 0.08867457071068853,
+          "phi": 3.939166795155853,
+          "distance": 1.5465178704584197,
+          "radius": 0.9369643498432034,
+          "current": -0.9722083042613912
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.7083333333333334,
+        "escaped_fraction": 0.2916666666666667,
+        "mean_exit_time": 2.8937497055854076,
+        "mean_energy_drift": -3.3042351923367755e-16,
+        "maximum_relative_energy_drift": 2.6056254659569996e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.9193359160322693,
+      "retained": 17,
+      "score": 0.690250645674734,
+      "current_scale": 0.4302039882974656,
+      "max_abs_current": 0.4182478899491664,
+      "total_filament_length": 16.931981601885784,
+      "final_population": false
+    },
+    {
+      "id": 4,
+      "generation": 0,
+      "parents": [],
+      "coils": [
+        {
+          "theta": 0.08910566153831342,
+          "phi": 3.9471120185920836,
+          "distance": 1.562540444296457,
+          "radius": 1.1131564608634221,
+          "current": 0.0029382017839749697
+        },
+        {
+          "theta": 2.5816563461766515,
+          "phi": 2.9061131768239594,
+          "distance": 1.6854390176421181,
+          "radius": 0.9804043565773923,
+          "current": -0.6288712486429491
+        },
+        {
+          "theta": 1.5001481803452446,
+          "phi": 1.5100267381992885,
+          "distance": 1.1664809436569308,
+          "radius": 1.3002154945174778,
+          "current": -0.4802944664568005
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5416666666666666,
+        "escaped_fraction": 0.4583333333333333,
+        "mean_exit_time": 2.0474178059545767,
+        "mean_energy_drift": 1.840931035730489e-16,
+        "maximum_relative_energy_drift": 1.925897083533435e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7762666235989619,
+      "retained": 13,
+      "score": 0.5461499892330738,
+      "current_scale": 0.7923642713169133,
+      "max_abs_current": 0.49829510868312776,
+      "total_filament_length": 21.186973233620844,
+      "final_population": false
+    },
+    {
+      "id": 5,
+      "generation": 0,
+      "parents": [],
+      "coils": [
+        {
+          "theta": 2.0082598746770532,
+          "phi": 3.6950533973790716,
+          "distance": 1.2491399872232463,
+          "radius": 0.9614481743198131,
+          "current": 0.3211677322020112
+        },
+        {
+          "theta": 0.7253199120275878,
+          "phi": 4.927242870939089,
+          "distance": 1.352948678080328,
+          "radius": 1.0285839806460593,
+          "current": 0.33556116007483605
+        },
+        {
+          "theta": 1.3947568343729084,
+          "phi": 6.107003865590247,
+          "distance": 1.791481578452635,
+          "radius": 1.3104876459147343,
+          "current": -0.14344985379766562
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.625,
+        "escaped_fraction": 0.375,
+        "mean_exit_time": 2.0505219016542546,
+        "mean_energy_drift": -2.9738116731030987e-16,
+        "maximum_relative_energy_drift": 2.2657612747452178e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8172364282800864,
+      "retained": 15,
+      "score": 0.6105591070700216,
+      "current_scale": 1.1634878660490215,
+      "max_abs_current": 0.3904213380644051,
+      "total_filament_length": 20.60478306478096,
+      "final_population": false
+    },
+    {
+      "id": 6,
+      "generation": 0,
+      "parents": [],
+      "coils": [
+        {
+          "theta": 2.975981651467295,
+          "phi": 1.5187020214656641,
+          "distance": 1.5230001236754072,
+          "radius": 1.0113481554660326,
+          "current": 0.30682941557656673
+        },
+        {
+          "theta": 2.724423470551822,
+          "phi": 4.663672225930828,
+          "distance": 1.452125647590895,
+          "radius": 1.2534186140898322,
+          "current": 0.6685629530355324
+        },
+        {
+          "theta": 2.7028018724127216,
+          "phi": 0.9467017294501581,
+          "distance": 1.533933358991194,
+          "radius": 0.805288941098077,
+          "current": -0.283724801835175
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5,
+        "escaped_fraction": 0.5,
+        "mean_exit_time": 2.28547757208012,
+        "mean_energy_drift": -1.4161007967157614e-16,
+        "maximum_relative_energy_drift": 1.925897083533435e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7856846965100149,
+      "retained": 12,
+      "score": 0.5214211741275038,
+      "current_scale": 0.7579841610933897,
+      "max_abs_current": 0.5067601290947573,
+      "total_filament_length": 19.16602103036579,
+      "final_population": false
+    },
+    {
+      "id": 7,
+      "generation": 0,
+      "parents": [],
+      "coils": [
+        {
+          "theta": 1.8322330402878133,
+          "phi": 3.84372205308872,
+          "distance": 1.315661753306577,
+          "radius": 0.8926044897837978,
+          "current": -0.4592372895424892
+        },
+        {
+          "theta": 2.643105403673096,
+          "phi": 0.6445690659837093,
+          "distance": 1.3139453732800386,
+          "radius": 0.6864161552133808,
+          "current": -0.06761710285832034
+        },
+        {
+          "theta": 2.3914763934766463,
+          "phi": 0.874626616893989,
+          "distance": 1.4115948780158518,
+          "radius": 1.1830271632438953,
+          "current": -0.37943448766084775
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5833333333333334,
+        "escaped_fraction": 0.4166666666666667,
+        "mean_exit_time": 2.278022153751032,
+        "mean_energy_drift": 1.368897436825236e-16,
+        "maximum_relative_energy_drift": 2.4923374022197397e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8206273076823991,
+      "retained": 14,
+      "score": 0.5843234935872665,
+      "current_scale": 1.02800007830511,
+      "max_abs_current": 0.47209596961030537,
+      "total_filament_length": 17.243161482678158,
+      "final_population": false
+    },
+    {
+      "id": 8,
+      "generation": 0,
+      "parents": [],
+      "coils": [
+        {
+          "theta": 2.740417360670811,
+          "phi": 3.338522886265972,
+          "distance": 1.2310373185283805,
+          "radius": 0.6839194472638892,
+          "current": 0.9249249758902314
+        },
+        {
+          "theta": 0.7898765390033663,
+          "phi": 0.4285581211496906,
+          "distance": 1.278933130172383,
+          "radius": 0.986069793483256,
+          "current": 0.12616667617512234
+        },
+        {
+          "theta": 2.047816091788408,
+          "phi": 0.9168751794846527,
+          "distance": 1.5500905581614088,
+          "radius": 1.2560578346111075,
+          "current": 0.9435807068968383
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5833333333333334,
+        "escaped_fraction": 0.4166666666666667,
+        "mean_exit_time": 2.0035529253739366,
+        "mean_energy_drift": 3.7762687912420326e-17,
+        "maximum_relative_energy_drift": 2.2657612747452178e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7920367630597851,
+      "retained": 14,
+      "score": 0.577175857431613,
+      "current_scale": 0.4732595682517746,
+      "max_abs_current": 0.446558597956702,
+      "total_filament_length": 18.266990917311738,
+      "final_population": false
+    },
+    {
+      "id": 9,
+      "generation": 0,
+      "parents": [],
+      "coils": [
+        {
+          "theta": 2.6914383986622052,
+          "phi": 2.389283015177678,
+          "distance": 1.7111335783244443,
+          "radius": 1.3001811343945961,
+          "current": -0.6364115623673792
+        },
+        {
+          "theta": 1.798309520642688,
+          "phi": 5.839903701087736,
+          "distance": 1.4771280829963516,
+          "radius": 0.7992970866989458,
+          "current": 0.528590057569758
+        },
+        {
+          "theta": 0.2951220059853366,
+          "phi": 2.9276302902270603,
+          "distance": 1.6077194676212074,
+          "radius": 0.6725503737800387,
+          "current": -0.6149837955649138
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.4583333333333333,
+        "escaped_fraction": 0.5416666666666666,
+        "mean_exit_time": 2.5098806643909035,
+        "mean_energy_drift": -1.888134395621015e-16,
+        "maximum_relative_energy_drift": 2.2657612747452178e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7982130066362682,
+      "retained": 11,
+      "score": 0.49746991832573373,
+      "current_scale": 0.8213081564443938,
+      "max_abs_current": 0.5226900070278485,
+      "total_filament_length": 17.305470438777675,
+      "final_population": false
+    },
+    {
+      "id": 10,
+      "generation": 1,
+      "parents": [
+        0,
+        2
+      ],
+      "coils": [
+        {
+          "theta": 2.6469812008286406,
+          "phi": 4.835492804307897,
+          "distance": 1.723272134545789,
+          "radius": 1.4603760508895114,
+          "current": -0.8763132642919382
+        },
+        {
+          "theta": 1.726172670919512,
+          "phi": 3.4223417138145185,
+          "distance": 1.3939869071304307,
+          "radius": 1.3339649334159387,
+          "current": 0.2966383502675257
+        },
+        {
+          "theta": 1.784457269872575,
+          "phi": 4.771120491636669,
+          "distance": 1.3273549819897181,
+          "radius": 0.6722835665837277,
+          "current": 0.6060015655664859
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5416666666666666,
+        "escaped_fraction": 0.4583333333333333,
+        "mean_exit_time": 2.27312005823276,
+        "mean_energy_drift": -4.930380657631324e-32,
+        "maximum_relative_energy_drift": 2.2657612747452178e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8021283400058371,
+      "retained": 13,
+      "score": 0.5526154183347926,
+      "current_scale": 0.7545417476836314,
+      "max_abs_current": 0.661214941957187,
+      "total_filament_length": 21.641756798143543,
+      "final_population": false
+    },
+    {
+      "id": 11,
+      "generation": 1,
+      "parents": [
+        2,
+        0
+      ],
+      "coils": [
+        {
+          "theta": 2.4117680516043385,
+          "phi": 5.031024652622135,
+          "distance": 1.8,
+          "radius": 1.2057218771924534,
+          "current": -1
+        },
+        {
+          "theta": 1.4948756828951382,
+          "phi": 3.2995960499030015,
+          "distance": 1.3277655146297116,
+          "radius": 1.5974652511033782,
+          "current": -0.17111382803621633
+        },
+        {
+          "theta": 2.157570395176384,
+          "phi": 0.4814258187572183,
+          "distance": 1.5791431450997238,
+          "radius": 0.9021626179433508,
+          "current": -0.49058906809137603
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5,
+        "escaped_fraction": 0.5,
+        "mean_exit_time": 2.1207557426613906,
+        "mean_energy_drift": 2.832201593431525e-17,
+        "maximum_relative_energy_drift": 2.2657612747452178e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7650944678326738,
+      "retained": 12,
+      "score": 0.5162736169581684,
+      "current_scale": 0.8495104683992123,
+      "max_abs_current": 0.8495104683992123,
+      "total_filament_length": 23.132092005637798,
+      "final_population": false
+    },
+    {
+      "id": 12,
+      "generation": 1,
+      "parents": [
+        5,
+        1
+      ],
+      "coils": [
+        {
+          "theta": 2.55794823404339,
+          "phi": 5.597981941113082,
+          "distance": 1.6202686164657136,
+          "radius": 0.9443506228712759,
+          "current": -0.5300194465320295
+        },
+        {
+          "theta": 2.3061484811705544,
+          "phi": 2.1211604257337564,
+          "distance": 1.3749816414894047,
+          "radius": 0.8194790571780269,
+          "current": -0.09228620854899727
+        },
+        {
+          "theta": 1.3947568343729084,
+          "phi": 6.107003865590247,
+          "distance": 1.791481578452635,
+          "radius": 1.3104876459147343,
+          "current": -0.14344985379766562
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5,
+        "escaped_fraction": 0.5,
+        "mean_exit_time": 2.235753817911362,
+        "mean_energy_drift": 1.8881343956210151e-16,
+        "maximum_relative_energy_drift": 2.6056254659570012e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7794692272389203,
+      "retained": 12,
+      "score": 0.5198673068097301,
+      "current_scale": 1.5842559747589977,
+      "max_abs_current": 0.8396864749068248,
+      "total_filament_length": 19.19262582726676,
+      "final_population": false
+    },
+    {
+      "id": 13,
+      "generation": 1,
+      "parents": [
+        1,
+        4
+      ],
+      "coils": [
+        {
+          "theta": 0,
+          "phi": 3.9351893816179575,
+          "distance": 1.6898287276081632,
+          "radius": 1.284071522645242,
+          "current": -0.262771846883967
+        },
+        {
+          "theta": 2.5816563461766515,
+          "phi": 2.9061131768239594,
+          "distance": 1.6854390176421181,
+          "radius": 0.9804043565773923,
+          "current": -0.6288712486429491
+        },
+        {
+          "theta": 0.5152636192312746,
+          "phi": 4.972250721944092,
+          "distance": 1.3930157661012084,
+          "radius": 1.336703580529765,
+          "current": -0.3696407584284487
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.625,
+        "escaped_fraction": 0.375,
+        "mean_exit_time": 2.5975055038581583,
+        "mean_energy_drift": 2.9738116731030987e-16,
+        "maximum_relative_energy_drift": 2.8322015934315223e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8685161409867024,
+      "retained": 15,
+      "score": 0.6233790352466756,
+      "current_scale": 1.056380009066008,
+      "max_abs_current": 0.6643270153427904,
+      "total_filament_length": 22.481768334110797,
+      "final_population": false
+    },
+    {
+      "id": 14,
+      "generation": 1,
+      "parents": [
+        7,
+        4
+      ],
+      "coils": [
+        {
+          "theta": 0.08910566153831342,
+          "phi": 3.9471120185920836,
+          "distance": 1.562540444296457,
+          "radius": 1.1131564608634221,
+          "current": 0.0029382017839749697
+        },
+        {
+          "theta": 2.643105403673096,
+          "phi": 0.6445690659837093,
+          "distance": 1.3139453732800386,
+          "radius": 0.6864161552133808,
+          "current": -0.06761710285832034
+        },
+        {
+          "theta": 1.8913895965406589,
+          "phi": 0.322109144582289,
+          "distance": 1.6545115000131665,
+          "radius": 1.3364505594715772,
+          "current": -0.20995871280149714
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5833333333333334,
+        "escaped_fraction": 0.4166666666666667,
+        "mean_exit_time": 2.0054559241351795,
+        "mean_energy_drift": -4.673132629162011e-16,
+        "maximum_relative_energy_drift": 1.925897083533435e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7922349920974145,
+      "retained": 14,
+      "score": 0.5772254146910203,
+      "current_scale": 2.8756108187840828,
+      "max_abs_current": 0.6037595460299653,
+      "total_filament_length": 19.577848677368785,
+      "final_population": false
+    },
+    {
+      "id": 15,
+      "generation": 1,
+      "parents": [
+        6,
+        5
+      ],
+      "coils": [
+        {
+          "theta": 2.4491064006449776,
+          "phi": 3.4858564827577947,
+          "distance": 1.1598201281435745,
+          "radius": 0.8179159816219883,
+          "current": 0.19391788703104385
+        },
+        {
+          "theta": 0.7253199120275878,
+          "phi": 4.927242870939089,
+          "distance": 1.352948678080328,
+          "radius": 1.0285839806460593,
+          "current": 0.33556116007483605
+        },
+        {
+          "theta": 2.7028018724127216,
+          "phi": 0.9467017294501581,
+          "distance": 1.533933358991194,
+          "radius": 0.805288941098077,
+          "current": -0.283724801835175
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.7083333333333334,
+        "escaped_fraction": 0.2916666666666667,
+        "mean_exit_time": 1.9007189968898988,
+        "mean_energy_drift": 1.6521175961683885e-16,
+        "maximum_relative_energy_drift": 2.4923374022197397e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8469274268565551,
+      "retained": 17,
+      "score": 0.6721485233808054,
+      "current_scale": 1.2420294427923317,
+      "max_abs_current": 0.4167768406704971,
+      "total_filament_length": 16.55482723444777,
+      "final_population": false
+    },
+    {
+      "id": 16,
+      "generation": 1,
+      "parents": [
+        0,
+        7
+      ],
+      "coils": [
+        {
+          "theta": 1.6097655050753472,
+          "phi": 4.161490557937076,
+          "distance": 1.3452222555764133,
+          "radius": 0.8763520658027609,
+          "current": -0.3411011853498479
+        },
+        {
+          "theta": 2.643105403673096,
+          "phi": 0.6445690659837093,
+          "distance": 1.3139453732800386,
+          "radius": 0.6864161552133808,
+          "current": -0.06761710285832034
+        },
+        {
+          "theta": 2.157570395176384,
+          "phi": 0.4814258187572183,
+          "distance": 1.5791431450997238,
+          "radius": 0.9021626179433508,
+          "current": -0.49058906809137603
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5833333333333334,
+        "escaped_fraction": 0.4166666666666667,
+        "mean_exit_time": 2.0947196286569154,
+        "mean_energy_drift": 1.3688974368252356e-16,
+        "maximum_relative_energy_drift": 2.832201593431523e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.801533294651762,
+      "retained": 14,
+      "score": 0.5795499903296072,
+      "current_scale": 1.3264869788544176,
+      "max_abs_current": 0.6507600107915336,
+      "total_filament_length": 15.388292835842963,
+      "final_population": false
+    },
+    {
+      "id": 17,
+      "generation": 1,
+      "parents": [
+        6,
+        1
+      ],
+      "coils": [
+        {
+          "theta": 2.360275840332414,
+          "phi": 5.8820506257175,
+          "distance": 1.7073301234527838,
+          "radius": 1.025290007188548,
+          "current": -0.5430209762378035
+        },
+        {
+          "theta": 2.594288273570156,
+          "phi": 4.167023393708783,
+          "distance": 1.503838125791287,
+          "radius": 1.2010058589480666,
+          "current": 0.7754057671698069
+        },
+        {
+          "theta": 2.7028018724127216,
+          "phi": 0.9467017294501581,
+          "distance": 1.533933358991194,
+          "radius": 0.805288941098077,
+          "current": -0.283724801835175
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5,
+        "escaped_fraction": 0.5,
+        "mean_exit_time": 2.2731746049012114,
+        "mean_energy_drift": -1.0856772774820836e-16,
+        "maximum_relative_energy_drift": 1.925897083533436e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7841468256126515,
+      "retained": 12,
+      "score": 0.5210367064031629,
+      "current_scale": 0.8130714424424313,
+      "max_abs_current": 0.630460285590935,
+      "total_filament_length": 18.92585140040378,
+      "final_population": false
+    },
+    {
+      "id": 18,
+      "generation": 1,
+      "parents": [
+        5,
+        3
+      ],
+      "coils": [
+        {
+          "theta": 1.8801531590539893,
+          "phi": 3.4984321582907785,
+          "distance": 1.2707803867291452,
+          "radius": 0.6,
+          "current": 0.420469948435814
+        },
+        {
+          "theta": 0.7253199120275878,
+          "phi": 4.927242870939089,
+          "distance": 1.352948678080328,
+          "radius": 1.0285839806460593,
+          "current": 0.33556116007483605
+        },
+        {
+          "theta": 0.08867457071068853,
+          "phi": 3.939166795155853,
+          "distance": 1.5465178704584197,
+          "radius": 0.9369643498432034,
+          "current": -0.9722083042613912
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5833333333333334,
+        "escaped_fraction": 0.4166666666666667,
+        "mean_exit_time": 2.4778510026363465,
+        "mean_energy_drift": -5.900419986315671e-16,
+        "maximum_relative_energy_drift": 3.172065784643305e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8414428127746194,
+      "retained": 14,
+      "score": 0.5895273698603216,
+      "current_scale": 0.7756312629809367,
+      "max_abs_current": 0.7540751549148176,
+      "total_filament_length": 16.016436798178894,
+      "final_population": false
+    },
+    {
+      "id": 19,
+      "generation": 2,
+      "parents": [
+        13,
+        16
+      ],
+      "coils": [
+        {
+          "theta": 1.6097655050753472,
+          "phi": 4.161490557937076,
+          "distance": 1.3452222555764133,
+          "radius": 0.8763520658027609,
+          "current": -0.3411011853498479
+        },
+        {
+          "theta": 2.6503144594083032,
+          "phi": 0.5157711193288373,
+          "distance": 1.422624823191909,
+          "radius": 0.6,
+          "current": 0.1663748030833663
+        },
+        {
+          "theta": 0.5152636192312746,
+          "phi": 4.972250721944092,
+          "distance": 1.3930157661012084,
+          "radius": 1.336703580529765,
+          "current": -0.3696407584284487
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.7083333333333334,
+        "escaped_fraction": 0.2916666666666667,
+        "mean_exit_time": 2.6550363232069008,
+        "mean_energy_drift": -1.1800839972631335e-16,
+        "maximum_relative_energy_drift": 2.6056254659569996e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.9019297319005032,
+      "retained": 17,
+      "score": 0.6858990996417925,
+      "current_scale": 1.0154365742890672,
+      "max_abs_current": 0.37534674545619656,
+      "total_filament_length": 17.561597820553608,
+      "final_population": false
+    },
+    {
+      "id": 20,
+      "generation": 2,
+      "parents": [
+        10,
+        14
+      ],
+      "coils": [
+        {
+          "theta": 2.6469812008286406,
+          "phi": 4.835492804307897,
+          "distance": 1.723272134545789,
+          "radius": 1.4603760508895114,
+          "current": -0.8763132642919382
+        },
+        {
+          "theta": 2.643105403673096,
+          "phi": 0.6445690659837093,
+          "distance": 1.3139453732800386,
+          "radius": 0.6864161552133808,
+          "current": -0.06761710285832034
+        },
+        {
+          "theta": 1.8603311951471548,
+          "phi": 1.0522384827244138,
+          "distance": 1.7532234949239878,
+          "radius": 1.2475272272356923,
+          "current": -0.8297546272042807
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.6666666666666666,
+        "escaped_fraction": 0.3333333333333333,
+        "mean_exit_time": 2.498957245609106,
+        "mean_energy_drift": 1.3216940769347104e-16,
+        "maximum_relative_energy_drift": 1.925897083533435e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8749131038007588,
+      "retained": 16,
+      "score": 0.6520616092835231,
+      "current_scale": 0.6916597695142057,
+      "max_abs_current": 0.6061106304024032,
+      "total_filament_length": 21.190363880820044,
+      "final_population": false
+    },
+    {
+      "id": 21,
+      "generation": 2,
+      "parents": [
+        11,
+        11
+      ],
+      "coils": [
+        {
+          "theta": 2.4117680516043385,
+          "phi": 5.031024652622135,
+          "distance": 1.8,
+          "radius": 1.2057218771924534,
+          "current": -1
+        },
+        {
+          "theta": 1.4948756828951382,
+          "phi": 3.2995960499030015,
+          "distance": 1.3277655146297116,
+          "radius": 1.5974652511033782,
+          "current": -0.17111382803621633
+        },
+        {
+          "theta": 1.7175545655369129,
+          "phi": 6.1774395307773045,
+          "distance": 1.6639457314631956,
+          "radius": 0.9766784310199291,
+          "current": -0.4247757543505678
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5833333333333334,
+        "escaped_fraction": 0.4166666666666667,
+        "mean_exit_time": 1.968116789660711,
+        "mean_energy_drift": 1.7465243159494397e-16,
+        "maximum_relative_energy_drift": 2.4923374022197397e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7883454989229907,
+      "retained": 14,
+      "score": 0.5762530413974144,
+      "current_scale": 0.8631079084192208,
+      "max_abs_current": 0.8631079084192208,
+      "total_filament_length": 23.597286052626703,
+      "final_population": false
+    },
+    {
+      "id": 22,
+      "generation": 2,
+      "parents": [
+        12,
+        13
+      ],
+      "coils": [
+        {
+          "theta": 1.9317193335627962,
+          "phi": 5.624004743156783,
+          "distance": 1.6020919842066996,
+          "radius": 0.9784082877908287,
+          "current": -0.9223208656872441
+        },
+        {
+          "theta": 2.3061484811705544,
+          "phi": 2.1211604257337564,
+          "distance": 1.3749816414894047,
+          "radius": 0.8194790571780269,
+          "current": -0.09228620854899727
+        },
+        {
+          "theta": 0.5152636192312746,
+          "phi": 4.972250721944092,
+          "distance": 1.3930157661012084,
+          "radius": 1.336703580529765,
+          "current": -0.3696407584284487
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.4166666666666667,
+        "escaped_fraction": 0.5833333333333334,
+        "mean_exit_time": 2.079800339829402,
+        "mean_energy_drift": 2.312964634635743e-16,
+        "maximum_relative_energy_drift": 2.4923374022197397e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7199708828917878,
+      "retained": 10,
+      "score": 0.4508260540562803,
+      "current_scale": 0.8350069966162698,
+      "max_abs_current": 0.7701443759740236,
+      "total_filament_length": 19.5689072974195,
+      "final_population": false
+    },
+    {
+      "id": 23,
+      "generation": 2,
+      "parents": [
+        17,
+        13
+      ],
+      "coils": [
+        {
+          "theta": 0,
+          "phi": 3.9351893816179575,
+          "distance": 1.6898287276081632,
+          "radius": 1.284071522645242,
+          "current": -0.262771846883967
+        },
+        {
+          "theta": 2.575297953170497,
+          "phi": 2.7872169202933774,
+          "distance": 1.732590421966698,
+          "radius": 0.7092306000430129,
+          "current": -0.5815170386996604
+        },
+        {
+          "theta": 0.5152636192312746,
+          "phi": 4.972250721944092,
+          "distance": 1.3930157661012084,
+          "radius": 1.336703580529765,
+          "current": -0.3696407584284487
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.7083333333333334,
+        "escaped_fraction": 0.2916666666666667,
+        "mean_exit_time": 2.5352227402812515,
+        "mean_energy_drift": 2.832201593431523e-17,
+        "maximum_relative_energy_drift": 2.4923374022197397e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8931933248121746,
+      "retained": 17,
+      "score": 0.6837149978697104,
+      "current_scale": 1.0831313515709016,
+      "max_abs_current": 0.6298593360882715,
+      "total_filament_length": 20.788860318603106,
+      "final_population": false
+    },
+    {
+      "id": 24,
+      "generation": 2,
+      "parents": [
+        18,
+        17
+      ],
+      "coils": [
+        {
+          "theta": 1.8801531590539893,
+          "phi": 3.4984321582907785,
+          "distance": 1.2707803867291452,
+          "radius": 0.6,
+          "current": 0.420469948435814
+        },
+        {
+          "theta": 2.594288273570156,
+          "phi": 4.167023393708783,
+          "distance": 1.503838125791287,
+          "radius": 1.2010058589480666,
+          "current": 0.7754057671698069
+        },
+        {
+          "theta": 3.141592653589793,
+          "phi": 0.5397290575817133,
+          "distance": 1.3926397095819671,
+          "radius": 0.8602095251456535,
+          "current": -0.34163230275311257
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5416666666666666,
+        "escaped_fraction": 0.4583333333333333,
+        "mean_exit_time": 2.3241075866903134,
+        "mean_energy_drift": 1.180083997263135e-16,
+        "maximum_relative_energy_drift": 1.925897083533435e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8079706609749318,
+      "retained": 13,
+      "score": 0.5540759985770662,
+      "current_scale": 0.7462339272657147,
+      "max_abs_current": 0.5786340908596094,
+      "total_filament_length": 16.613675719587786,
+      "final_population": false
+    },
+    {
+      "id": 25,
+      "generation": 2,
+      "parents": [
+        12,
+        18
+      ],
+      "coils": [
+        {
+          "theta": 1.8801531590539893,
+          "phi": 3.4984321582907785,
+          "distance": 1.2707803867291452,
+          "radius": 0.6,
+          "current": 0.420469948435814
+        },
+        {
+          "theta": 0.20054092989575845,
+          "phi": 4.2678940811658315,
+          "distance": 1.3544062938866628,
+          "radius": 0.820270201980137,
+          "current": 0.9328636142782883
+        },
+        {
+          "theta": 1.3947568343729084,
+          "phi": 6.107003865590247,
+          "distance": 1.791481578452635,
+          "radius": 1.3104876459147343,
+          "current": -0.14344985379766562
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5,
+        "escaped_fraction": 0.5,
+        "mean_exit_time": 2.2585554421858656,
+        "mean_energy_drift": 6.608470384673557e-17,
+        "maximum_relative_energy_drift": 2.4923374022197397e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7823194302732331,
+      "retained": 12,
+      "score": 0.5205798575683083,
+      "current_scale": 0.6265626319249666,
+      "max_abs_current": 0.5844974813892412,
+      "total_filament_length": 17.047821692604153,
+      "final_population": false
+    },
+    {
+      "id": 26,
+      "generation": 2,
+      "parents": [
+        12,
+        3
+      ],
+      "coils": [
+        {
+          "theta": 2.55794823404339,
+          "phi": 5.597981941113082,
+          "distance": 1.6202686164657136,
+          "radius": 0.9443506228712759,
+          "current": -0.5300194465320295
+        },
+        {
+          "theta": 0.11089305522952041,
+          "phi": 1.9035780566056197,
+          "distance": 1.5596505995278416,
+          "radius": 1.1069909443256958,
+          "current": -0.81981996390319
+        },
+        {
+          "theta": 0.2017776310118694,
+          "phi": 4.412691835231667,
+          "distance": 1.7846727638997035,
+          "radius": 0.8791908916826102,
+          "current": -0.7074393620885899
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.6666666666666666,
+        "escaped_fraction": 0.3333333333333333,
+        "mean_exit_time": 2.6489503870518836,
+        "mean_energy_drift": 3.3042351923367755e-16,
+        "maximum_relative_energy_drift": 2.2657612747452178e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8874125322543236,
+      "retained": 16,
+      "score": 0.6551864663969142,
+      "current_scale": 0.6220512036989974,
+      "max_abs_current": 0.5099699953624479,
+      "total_filament_length": 18.29499267460908,
+      "final_population": false
+    },
+    {
+      "id": 27,
+      "generation": 2,
+      "parents": [
+        17,
+        10
+      ],
+      "coils": [
+        {
+          "theta": 2.360275840332414,
+          "phi": 5.8820506257175,
+          "distance": 1.7073301234527838,
+          "radius": 1.025290007188548,
+          "current": -0.5430209762378035
+        },
+        {
+          "theta": 1.5822904990326145,
+          "phi": 3.617416044742707,
+          "distance": 1.2471415197245128,
+          "radius": 1.1037055477986653,
+          "current": 0.2079798456707519
+        },
+        {
+          "theta": 1.784457269872575,
+          "phi": 4.771120491636669,
+          "distance": 1.3273549819897181,
+          "radius": 0.6722835665837277,
+          "current": 0.6060015655664859
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5416666666666666,
+        "escaped_fraction": 0.4583333333333333,
+        "mean_exit_time": 2.2399798612206747,
+        "mean_energy_drift": -1.7937276758399634e-16,
+        "maximum_relative_energy_drift": 2.4923374022197397e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.798331025764869,
+      "retained": 13,
+      "score": 0.5516660897745506,
+      "current_scale": 0.8308634848954758,
+      "max_abs_current": 0.5035045726186846,
+      "total_filament_length": 17.488078268298615,
+      "final_population": false
+    },
+    {
+      "id": 28,
+      "generation": 3,
+      "parents": [
+        24,
+        22
+      ],
+      "coils": [
+        {
+          "theta": 1.8801531590539893,
+          "phi": 3.4984321582907785,
+          "distance": 1.2707803867291452,
+          "radius": 0.6,
+          "current": 0.420469948435814
+        },
+        {
+          "theta": 1.451024960724105,
+          "phi": 2.0624150418873257,
+          "distance": 1.4988571640969353,
+          "radius": 1.1088293396430844,
+          "current": -0.11641342487184764
+        },
+        {
+          "theta": 3.141592653589793,
+          "phi": 0.5397290575817133,
+          "distance": 1.3926397095819671,
+          "radius": 0.8602095251456535,
+          "current": -0.34163230275311257
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.4583333333333333,
+        "escaped_fraction": 0.5416666666666666,
+        "mean_exit_time": 2.3048367602999407,
+        "mean_energy_drift": 1.2744907170441852e-16,
+        "maximum_relative_energy_drift": 2.4923374022197397e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7704466446239503,
+      "retained": 11,
+      "score": 0.4905283278226542,
+      "current_scale": 1.1319041021143634,
+      "max_abs_current": 0.47593165945031274,
+      "total_filament_length": 16.03822782091467,
+      "final_population": false
+    },
+    {
+      "id": 29,
+      "generation": 3,
+      "parents": [
+        20,
+        25
+      ],
+      "coils": [
+        {
+          "theta": 2.6469812008286406,
+          "phi": 4.835492804307897,
+          "distance": 1.723272134545789,
+          "radius": 1.4603760508895114,
+          "current": -0.8763132642919382
+        },
+        {
+          "theta": 0.4566367085838249,
+          "phi": 4.254358542398682,
+          "distance": 1.3759451213767524,
+          "radius": 0.6511784158455226,
+          "current": 1
+        },
+        {
+          "theta": 1.8603311951471548,
+          "phi": 1.0522384827244138,
+          "distance": 1.7532234949239878,
+          "radius": 1.2475272272356923,
+          "current": -0.8297546272042807
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.7083333333333334,
+        "escaped_fraction": 0.2916666666666667,
+        "mean_exit_time": 1.9675006601876956,
+        "mean_energy_drift": -1.8881343956210132e-17,
+        "maximum_relative_energy_drift": 2.2657612747452178e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8517969231386862,
+      "retained": 17,
+      "score": 0.6733658974513382,
+      "current_scale": 0.4470574864036096,
+      "max_abs_current": 0.4470574864036096,
+      "total_filament_length": 20.970378539367378,
+      "final_population": false
+    },
+    {
+      "id": 30,
+      "generation": 3,
+      "parents": [
+        24,
+        25
+      ],
+      "coils": [
+        {
+          "theta": 1.5770199345556297,
+          "phi": 3.0201797516723192,
+          "distance": 1.4408701254320844,
+          "radius": 0.6,
+          "current": 0.12122489358787192
+        },
+        {
+          "theta": 0.20054092989575845,
+          "phi": 4.2678940811658315,
+          "distance": 1.3544062938866628,
+          "radius": 0.820270201980137,
+          "current": 0.9328636142782883
+        },
+        {
+          "theta": 3.141592653589793,
+          "phi": 0.5397290575817133,
+          "distance": 1.3926397095819671,
+          "radius": 0.8602095251456535,
+          "current": -0.34163230275311257
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5833333333333334,
+        "escaped_fraction": 0.4166666666666667,
+        "mean_exit_time": 1.9953779482817797,
+        "mean_energy_drift": -2.6433881538694213e-16,
+        "maximum_relative_energy_drift": 1.925897083533436e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7911852029460187,
+      "retained": 14,
+      "score": 0.5769629674031713,
+      "current_scale": 0.5878535743275616,
+      "max_abs_current": 0.5483872100136196,
+      "total_filament_length": 14.236784778119127,
+      "final_population": false
+    },
+    {
+      "id": 31,
+      "generation": 3,
+      "parents": [
+        3,
+        27
+      ],
+      "coils": [
+        {
+          "theta": 2.2947483030644857,
+          "phi": 5.71096247683016,
+          "distance": 1.7535733562847844,
+          "radius": 1.0025369612095885,
+          "current": -0.4089580415232805
+        },
+        {
+          "theta": 1.5822904990326145,
+          "phi": 3.617416044742707,
+          "distance": 1.2471415197245128,
+          "radius": 1.1037055477986653,
+          "current": 0.2079798456707519
+        },
+        {
+          "theta": 1.784457269872575,
+          "phi": 4.771120491636669,
+          "distance": 1.3273549819897181,
+          "radius": 0.6722835665837277,
+          "current": 0.6060015655664859
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5416666666666666,
+        "escaped_fraction": 0.4583333333333333,
+        "mean_exit_time": 2.1579298093689263,
+        "mean_energy_drift": 7.080503983578807e-17,
+        "maximum_relative_energy_drift": 2.8322015934315223e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7889294573235229,
+      "retained": 13,
+      "score": 0.5493156976642141,
+      "current_scale": 0.9263786846218961,
+      "max_abs_current": 0.5613869331882909,
+      "total_filament_length": 17.34603349815836,
+      "final_population": false
+    },
+    {
+      "id": 32,
+      "generation": 3,
+      "parents": [
+        22,
+        21
+      ],
+      "coils": [
+        {
+          "theta": 2.4580836450331036,
+          "phi": 5.770115216313439,
+          "distance": 1.5281962444293913,
+          "radius": 0.8929715492612669,
+          "current": -0.9355822409860064
+        },
+        {
+          "theta": 2.3061484811705544,
+          "phi": 2.1211604257337564,
+          "distance": 1.3749816414894047,
+          "radius": 0.8194790571780269,
+          "current": -0.09228620854899727
+        },
+        {
+          "theta": 1.7175545655369129,
+          "phi": 6.1774395307773045,
+          "distance": 1.6639457314631956,
+          "radius": 0.9766784310199291,
+          "current": -0.4247757543505678
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.4583333333333333,
+        "escaped_fraction": 0.5416666666666666,
+        "mean_exit_time": 2.2137616727227845,
+        "mean_energy_drift": 3.776268791242026e-17,
+        "maximum_relative_energy_drift": 2.4923374022197397e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7581135598478771,
+      "retained": 11,
+      "score": 0.4874450566286359,
+      "current_scale": 0.7098973731739363,
+      "max_abs_current": 0.6641673752641506,
+      "total_filament_length": 16.787937595546907,
+      "final_population": false
+    },
+    {
+      "id": 33,
+      "generation": 3,
+      "parents": [
+        19,
+        3
+      ],
+      "coils": [
+        {
+          "theta": 1.9234371433845232,
+          "phi": 4.696541798242446,
+          "distance": 1.47681083621239,
+          "radius": 0.6682470313528542,
+          "current": -0.5403222707271045
+        },
+        {
+          "theta": 0.02271696805421433,
+          "phi": 1.7081425233713734,
+          "distance": 1.6139941223074479,
+          "radius": 1.3438295526393564,
+          "current": -0.9052249460367318
+        },
+        {
+          "theta": 0.5152636192312746,
+          "phi": 4.972250721944092,
+          "distance": 1.3930157661012084,
+          "radius": 1.336703580529765,
+          "current": -0.3696407584284487
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.75,
+        "escaped_fraction": 0.25,
+        "mean_exit_time": 2.8508132525579803,
+        "mean_energy_drift": -3.068218392884149e-16,
+        "maximum_relative_energy_drift": 2.4923374022197397e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.9281758282848739,
+      "retained": 18,
+      "score": 0.7195439570712185,
+      "current_scale": 0.5318897948317293,
+      "max_abs_current": 0.48147991082404046,
+      "total_filament_length": 20.906067221050083,
+      "final_population": false
+    },
+    {
+      "id": 34,
+      "generation": 3,
+      "parents": [
+        21,
+        27
+      ],
+      "coils": [
+        {
+          "theta": 2.4117680516043385,
+          "phi": 5.031024652622135,
+          "distance": 1.8,
+          "radius": 1.2057218771924534,
+          "current": -1
+        },
+        {
+          "theta": 0.8502673751104669,
+          "phi": 3.716798826001571,
+          "distance": 1.15,
+          "radius": 1.1367208797463078,
+          "current": 0.1852483215439383
+        },
+        {
+          "theta": 1.7175545655369129,
+          "phi": 6.1774395307773045,
+          "distance": 1.6639457314631956,
+          "radius": 0.9766784310199291,
+          "current": -0.4247757543505678
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5416666666666666,
+        "escaped_fraction": 0.4583333333333333,
+        "mean_exit_time": 2.5044557047876452,
+        "mean_energy_drift": -3.823472151132555e-16,
+        "maximum_relative_energy_drift": 2.8322015934315223e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8286355495069176,
+      "retained": 13,
+      "score": 0.5592422207100627,
+      "current_scale": 0.6799613581048999,
+      "max_abs_current": 0.6799613581048999,
+      "total_filament_length": 20.72090948382128,
+      "final_population": false
+    },
+    {
+      "id": 35,
+      "generation": 3,
+      "parents": [
+        22,
+        24
+      ],
+      "coils": [
+        {
+          "theta": 1.8801531590539893,
+          "phi": 3.4984321582907785,
+          "distance": 1.2707803867291452,
+          "radius": 0.6,
+          "current": 0.420469948435814
+        },
+        {
+          "theta": 3.141592653589793,
+          "phi": 3.943135055561923,
+          "distance": 1.6510508927425647,
+          "radius": 1.0384043881210303,
+          "current": 0.9381939622556652
+        },
+        {
+          "theta": 0.5152636192312746,
+          "phi": 4.972250721944092,
+          "distance": 1.3930157661012084,
+          "radius": 1.336703580529765,
+          "current": -0.3696407584284487
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.7916666666666666,
+        "escaped_fraction": 0.20833333333333334,
+        "mean_exit_time": 2.2536701488618047,
+        "mean_energy_drift": 2.2185579148546925e-16,
+        "maximum_relative_energy_drift": 2.4923374022197397e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.9090453202532189,
+      "retained": 19,
+      "score": 0.741844663396638,
+      "current_scale": 0.5929828173836907,
+      "max_abs_current": 0.5563328989907323,
+      "total_filament_length": 18.57327269237865,
+      "final_population": true
+    },
+    {
+      "id": 36,
+      "generation": 3,
+      "parents": [
+        25,
+        22
+      ],
+      "coils": [
+        {
+          "theta": 1.9317193335627962,
+          "phi": 5.624004743156783,
+          "distance": 1.6020919842066996,
+          "radius": 0.9784082877908287,
+          "current": -0.9223208656872441
+        },
+        {
+          "theta": 0.20054092989575845,
+          "phi": 4.2678940811658315,
+          "distance": 1.3544062938866628,
+          "radius": 0.820270201980137,
+          "current": 0.9328636142782883
+        },
+        {
+          "theta": 1.698228490833958,
+          "phi": 6.044762081893151,
+          "distance": 1.8,
+          "radius": 1.356010754634125,
+          "current": -0.09087328301649675
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5833333333333334,
+        "escaped_fraction": 0.4166666666666667,
+        "mean_exit_time": 2.2726805654287263,
+        "mean_energy_drift": 4.0122855906946567e-16,
+        "maximum_relative_energy_drift": 2.4923374022197397e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.820070892232159,
+      "retained": 14,
+      "score": 0.5841843897247064,
+      "current_scale": 0.47092770803597883,
+      "max_abs_current": 0.43931132378223375,
+      "total_filament_length": 19.69437889765777,
+      "final_population": false
+    },
+    {
+      "id": 37,
+      "generation": 4,
+      "parents": [
+        34,
+        32
+      ],
+      "coils": [
+        {
+          "theta": 2.4117680516043385,
+          "phi": 5.031024652622135,
+          "distance": 1.8,
+          "radius": 1.2057218771924534,
+          "current": -1
+        },
+        {
+          "theta": 2.3061484811705544,
+          "phi": 2.1211604257337564,
+          "distance": 1.3749816414894047,
+          "radius": 0.8194790571780269,
+          "current": -0.09228620854899727
+        },
+        {
+          "theta": 1.9303837934122956,
+          "phi": 0.5354942001356804,
+          "distance": 1.631338741885992,
+          "radius": 0.9198584759944463,
+          "current": -0.2931668214429381
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.4583333333333333,
+        "escaped_fraction": 0.5416666666666666,
+        "mean_exit_time": 2.3554851469684213,
+        "mean_energy_drift": 2.0297444752925913e-16,
+        "maximum_relative_energy_drift": 3.172065784643305e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7773052803186404,
+      "retained": 11,
+      "score": 0.49224298674632677,
+      "current_scale": 0.9073278196025273,
+      "max_abs_current": 0.9073278196025273,
+      "total_filament_length": 18.385682839191112,
+      "final_population": false
+    },
+    {
+      "id": 38,
+      "generation": 4,
+      "parents": [
+        33,
+        28
+      ],
+      "coils": [
+        {
+          "theta": 1.9234371433845232,
+          "phi": 4.696541798242446,
+          "distance": 1.47681083621239,
+          "radius": 0.6682470313528542,
+          "current": -0.5403222707271045
+        },
+        {
+          "theta": 0.47698835945995144,
+          "phi": 1.2560463695703077,
+          "distance": 1.5656552052517378,
+          "radius": 1.2070705269358513,
+          "current": -0.45540607338972333
+        },
+        {
+          "theta": 3.141592653589793,
+          "phi": 0.5397290575817133,
+          "distance": 1.3926397095819671,
+          "radius": 0.8602095251456535,
+          "current": -0.34163230275311257
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.625,
+        "escaped_fraction": 0.375,
+        "mean_exit_time": 2.571005440959308,
+        "mean_energy_drift": 1.6049142362778623e-16,
+        "maximum_relative_energy_drift": 2.8322015934315223e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8660317600899351,
+      "retained": 15,
+      "score": 0.6227579400224837,
+      "current_scale": 1.260282366837416,
+      "max_abs_current": 0.6809586302069223,
+      "total_filament_length": 17.077595506913575,
+      "final_population": false
+    },
+    {
+      "id": 39,
+      "generation": 4,
+      "parents": [
+        36,
+        34
+      ],
+      "coils": [
+        {
+          "theta": 1.6437338724636175,
+          "phi": 5.626546199931759,
+          "distance": 1.6868590494323124,
+          "radius": 0.6294616753180788,
+          "current": -0.649598589134254
+        },
+        {
+          "theta": 0.20054092989575845,
+          "phi": 4.2678940811658315,
+          "distance": 1.3544062938866628,
+          "radius": 0.820270201980137,
+          "current": 0.9328636142782883
+        },
+        {
+          "theta": 1.7175545655369129,
+          "phi": 6.1774395307773045,
+          "distance": 1.6639457314631956,
+          "radius": 0.9766784310199291,
+          "current": -0.4247757543505678
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5416666666666666,
+        "escaped_fraction": 0.4583333333333333,
+        "mean_exit_time": 2.2073602284613605,
+        "mean_energy_drift": -1.1800839972631347e-16,
+        "maximum_relative_energy_drift": 1.5860328923216525e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7945933595111976,
+      "retained": 13,
+      "score": 0.5507316732111327,
+      "current_scale": 0.5429488118334991,
+      "max_abs_current": 0.5064971909751003,
+      "total_filament_length": 15.147813388577278,
+      "final_population": false
+    },
+    {
+      "id": 40,
+      "generation": 4,
+      "parents": [
+        29,
+        28
+      ],
+      "coils": [
+        {
+          "theta": 1.8801531590539893,
+          "phi": 3.4984321582907785,
+          "distance": 1.2707803867291452,
+          "radius": 0.6,
+          "current": 0.420469948435814
+        },
+        {
+          "theta": 1.1391885834055628,
+          "phi": 1.5001882176203822,
+          "distance": 1.6836244223745132,
+          "radius": 1.2199247190487585,
+          "current": -0.07874025959238334
+        },
+        {
+          "theta": 1.8603311951471548,
+          "phi": 1.0522384827244138,
+          "distance": 1.7532234949239878,
+          "radius": 1.2475272272356923,
+          "current": -0.8297546272042807
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.6666666666666666,
+        "escaped_fraction": 0.3333333333333333,
+        "mean_exit_time": 1.6678985012288672,
+        "mean_energy_drift": 1.7465243159494385e-16,
+        "maximum_relative_energy_drift": 3.172065784643305e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.805658208435739,
+      "retained": 16,
+      "score": 0.6347478854422681,
+      "current_scale": 0.7462926581920823,
+      "max_abs_current": 0.619239786383463,
+      "total_filament_length": 19.149766015028252,
+      "final_population": false
+    },
+    {
+      "id": 41,
+      "generation": 4,
+      "parents": [
+        30,
+        28
+      ],
+      "coils": [
+        {
+          "theta": 1.8801531590539893,
+          "phi": 3.4984321582907785,
+          "distance": 1.2707803867291452,
+          "radius": 0.6,
+          "current": 0.420469948435814
+        },
+        {
+          "theta": 0.20054092989575845,
+          "phi": 4.2678940811658315,
+          "distance": 1.3544062938866628,
+          "radius": 0.820270201980137,
+          "current": 0.9328636142782883
+        },
+        {
+          "theta": 2.9556597277812124,
+          "phi": 0.40899516943374087,
+          "distance": 1.5617486030884697,
+          "radius": 0.6,
+          "current": -0.29286354683439597
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5,
+        "escaped_fraction": 0.5,
+        "mean_exit_time": 2.1260716624022877,
+        "mean_energy_drift": 1.274490717044185e-16,
+        "maximum_relative_energy_drift": 2.4923374022197397e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.765758957800286,
+      "retained": 12,
+      "score": 0.5164397394500715,
+      "current_scale": 0.6156863221589398,
+      "max_abs_current": 0.5743513677508952,
+      "total_filament_length": 12.612325256444588,
+      "final_population": false
+    },
+    {
+      "id": 42,
+      "generation": 4,
+      "parents": [
+        36,
+        32
+      ],
+      "coils": [
+        {
+          "theta": 1.9317193335627962,
+          "phi": 5.624004743156783,
+          "distance": 1.6020919842066996,
+          "radius": 0.9784082877908287,
+          "current": -0.9223208656872441
+        },
+        {
+          "theta": 0.20054092989575845,
+          "phi": 4.2678940811658315,
+          "distance": 1.3544062938866628,
+          "radius": 0.820270201980137,
+          "current": 0.9328636142782883
+        },
+        {
+          "theta": 1.4541040413560324,
+          "phi": 5.577666044291882,
+          "distance": 1.543235658566997,
+          "radius": 1.1107907069603862,
+          "current": -0.09076464471153944
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5833333333333334,
+        "escaped_fraction": 0.4166666666666667,
+        "mean_exit_time": 2.101603547025399,
+        "mean_energy_drift": 3.304235192336776e-16,
+        "maximum_relative_energy_drift": 2.8322015934315223e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8022503694818123,
+      "retained": 14,
+      "score": 0.5797292590371198,
+      "current_scale": 0.47052726289927393,
+      "max_abs_current": 0.43893776308468707,
+      "total_filament_length": 18.163497039562415,
+      "final_population": false
+    },
+    {
+      "id": 43,
+      "generation": 4,
+      "parents": [
+        28,
+        29
+      ],
+      "coils": [
+        {
+          "theta": 1.8801531590539893,
+          "phi": 3.4984321582907785,
+          "distance": 1.2707803867291452,
+          "radius": 0.6,
+          "current": 0.420469948435814
+        },
+        {
+          "theta": 1.451024960724105,
+          "phi": 2.0624150418873257,
+          "distance": 1.4988571640969353,
+          "radius": 1.1088293396430844,
+          "current": -0.11641342487184764
+        },
+        {
+          "theta": 1.9065232334624482,
+          "phi": 1.1709636800433891,
+          "distance": 1.5898757021970196,
+          "radius": 1.2347983777652147,
+          "current": -0.8621901209814423
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.7083333333333334,
+        "escaped_fraction": 0.2916666666666667,
+        "mean_exit_time": 1.4935788504262777,
+        "mean_energy_drift": -1.746524315949439e-16,
+        "maximum_relative_energy_drift": 2.2657612747452178e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8172401245102495,
+      "retained": 17,
+      "score": 0.6647266977942291,
+      "current_scale": 0.6341162381262521,
+      "max_abs_current": 0.5467287560663704,
+      "total_filament_length": 18.37674493711314,
+      "final_population": false
+    },
+    {
+      "id": 44,
+      "generation": 4,
+      "parents": [
+        28,
+        36
+      ],
+      "coils": [
+        {
+          "theta": 1.9317193335627962,
+          "phi": 5.624004743156783,
+          "distance": 1.6020919842066996,
+          "radius": 0.9784082877908287,
+          "current": -0.9223208656872441
+        },
+        {
+          "theta": 0.9966333687698838,
+          "phi": 1.8685317820247314,
+          "distance": 1.6557430754073375,
+          "radius": 0.8348257751042405,
+          "current": -0.29811421814969397
+        },
+        {
+          "theta": 1.698228490833958,
+          "phi": 6.044762081893151,
+          "distance": 1.8,
+          "radius": 1.356010754634125,
+          "current": -0.09087328301649675
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.375,
+        "escaped_fraction": 0.625,
+        "mean_exit_time": 2.2067895046942803,
+        "mean_energy_drift": 3.776268791242031e-17,
+        "maximum_relative_energy_drift": 3.5119299758550876e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7198108601084813,
+      "retained": 9,
+      "score": 0.4237027150271203,
+      "current_scale": 0.8709988256025586,
+      "max_abs_current": 0.8033403908423248,
+      "total_filament_length": 19.785247743990915,
+      "final_population": false
+    },
+    {
+      "id": 45,
+      "generation": 4,
+      "parents": [
+        32,
+        34
+      ],
+      "coils": [
+        {
+          "theta": 2.125595769600132,
+          "phi": 5.184480539328271,
+          "distance": 1.5556046543257027,
+          "radius": 0.6,
+          "current": -1
+        },
+        {
+          "theta": 2.3061484811705544,
+          "phi": 2.1211604257337564,
+          "distance": 1.3749816414894047,
+          "radius": 0.8194790571780269,
+          "current": -0.09228620854899727
+        },
+        {
+          "theta": 1.7175545655369129,
+          "phi": 6.1774395307773045,
+          "distance": 1.6639457314631956,
+          "radius": 0.9766784310199291,
+          "current": -0.4247757543505678
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.4583333333333333,
+        "escaped_fraction": 0.5416666666666666,
+        "mean_exit_time": 2.0658450160497814,
+        "mean_energy_drift": -3.3514385522273005e-16,
+        "maximum_relative_energy_drift": 2.4923374022197397e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7380831792567412,
+      "retained": 11,
+      "score": 0.482437461480852,
+      "current_scale": 1.0589108315421134,
+      "max_abs_current": 1.0589108315421134,
+      "total_filament_length": 14.95894835116468,
+      "final_population": false
+    },
+    {
+      "id": 46,
+      "generation": 5,
+      "parents": [
+        38,
+        45
+      ],
+      "coils": [
+        {
+          "theta": 2.104312764570385,
+          "phi": 5.491126024684871,
+          "distance": 1.4520934179637193,
+          "radius": 0.7927662748497168,
+          "current": -0.8467077213870657
+        },
+        {
+          "theta": 2.3061484811705544,
+          "phi": 2.1211604257337564,
+          "distance": 1.3749816414894047,
+          "radius": 0.8194790571780269,
+          "current": -0.09228620854899727
+        },
+        {
+          "theta": 3.141592653589793,
+          "phi": 0.5397290575817133,
+          "distance": 1.3926397095819671,
+          "radius": 0.8602095251456535,
+          "current": -0.34163230275311257
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.375,
+        "escaped_fraction": 0.625,
+        "mean_exit_time": 2.2460453649480083,
+        "mean_energy_drift": 5.19236958795779e-17,
+        "maximum_relative_energy_drift": 2.2657612747452178e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7259445882731262,
+      "retained": 9,
+      "score": 0.4252361470682816,
+      "current_scale": 0.7860823827627262,
+      "max_abs_current": 0.6655820231315431,
+      "total_filament_length": 15.435264456201551,
+      "final_population": false
+    },
+    {
+      "id": 47,
+      "generation": 5,
+      "parents": [
+        43,
+        38
+      ],
+      "coils": [
+        {
+          "theta": 1.74802583372372,
+          "phi": 4.580773458960991,
+          "distance": 1.2191901321359393,
+          "radius": 0.6572375865450832,
+          "current": -0.7872772251276802
+        },
+        {
+          "theta": 1.451024960724105,
+          "phi": 2.0624150418873257,
+          "distance": 1.4988571640969353,
+          "radius": 1.1088293396430844,
+          "current": -0.11641342487184764
+        },
+        {
+          "theta": 1.9065232334624482,
+          "phi": 1.1709636800433891,
+          "distance": 1.5898757021970196,
+          "radius": 1.2347983777652147,
+          "current": -0.8621901209814423
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.4583333333333333,
+        "escaped_fraction": 0.5416666666666666,
+        "mean_exit_time": 2.140677467508925,
+        "mean_energy_drift": -1.7465243159494385e-16,
+        "maximum_relative_energy_drift": 2.2657612747452178e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7482167403918337,
+      "retained": 11,
+      "score": 0.48497085176462507,
+      "current_scale": 0.5788933462954543,
+      "max_abs_current": 0.49911612427782975,
+      "total_filament_length": 18.734072911209342,
+      "final_population": false
+    },
+    {
+      "id": 48,
+      "generation": 5,
+      "parents": [
+        41,
+        42
+      ],
+      "coils": [
+        {
+          "theta": 1.9317193335627962,
+          "phi": 5.624004743156783,
+          "distance": 1.6020919842066996,
+          "radius": 0.9784082877908287,
+          "current": -0.9223208656872441
+        },
+        {
+          "theta": 0.20054092989575845,
+          "phi": 4.2678940811658315,
+          "distance": 1.3544062938866628,
+          "radius": 0.820270201980137,
+          "current": 0.9328636142782883
+        },
+        {
+          "theta": 2.818701226591735,
+          "phi": 0.515608154570243,
+          "distance": 1.4903925998920073,
+          "radius": 0.6925103841011131,
+          "current": -0.5330269983368162
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5833333333333334,
+        "escaped_fraction": 0.4166666666666667,
+        "mean_exit_time": 2.001594649950643,
+        "mean_energy_drift": 4.720335989052591e-18,
+        "maximum_relative_energy_drift": 3.172065784643305e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7918327760365252,
+      "retained": 14,
+      "score": 0.577124860675798,
+      "current_scale": 0.447317479052139,
+      "max_abs_current": 0.4172862002384309,
+      "total_filament_length": 15.552218867414393,
+      "final_population": false
+    },
+    {
+      "id": 49,
+      "generation": 5,
+      "parents": [
+        39,
+        40
+      ],
+      "coils": [
+        {
+          "theta": 1.8801531590539893,
+          "phi": 3.4984321582907785,
+          "distance": 1.2707803867291452,
+          "radius": 0.6,
+          "current": 0.420469948435814
+        },
+        {
+          "theta": 0.20054092989575845,
+          "phi": 4.2678940811658315,
+          "distance": 1.3544062938866628,
+          "radius": 0.820270201980137,
+          "current": 0.9328636142782883
+        },
+        {
+          "theta": 1.3835299556105798,
+          "phi": 1.104282117499285,
+          "distance": 1.8,
+          "radius": 1.2044828460314676,
+          "current": -0.8539892735675758
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.4583333333333333,
+        "escaped_fraction": 0.5416666666666666,
+        "mean_exit_time": 2.42408943222843,
+        "mean_energy_drift": -2.501778074197845e-16,
+        "maximum_relative_energy_drift": 2.2657612747452178e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7865954439475998,
+      "retained": 11,
+      "score": 0.49456552765356665,
+      "current_scale": 0.5009371478286572,
+      "max_abs_current": 0.46730603824969835,
+      "total_filament_length": 16.386045355180737,
+      "final_population": false
+    },
+    {
+      "id": 50,
+      "generation": 5,
+      "parents": [
+        39,
+        44
+      ],
+      "coils": [
+        {
+          "theta": 1.9317193335627962,
+          "phi": 5.624004743156783,
+          "distance": 1.6020919842066996,
+          "radius": 0.9784082877908287,
+          "current": -0.9223208656872441
+        },
+        {
+          "theta": 0.20054092989575845,
+          "phi": 4.2678940811658315,
+          "distance": 1.3544062938866628,
+          "radius": 0.820270201980137,
+          "current": 0.9328636142782883
+        },
+        {
+          "theta": 1.4916840843276282,
+          "phi": 0.2848875299878646,
+          "distance": 1.7326098214768186,
+          "radius": 1.523198319364418,
+          "current": -0.20845102713858304
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5416666666666666,
+        "escaped_fraction": 0.4583333333333333,
+        "mean_exit_time": 2.3363144839989762,
+        "mean_energy_drift": 9.912705577010327e-17,
+        "maximum_relative_energy_drift": 1.925897083533435e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.809369367958216,
+      "retained": 13,
+      "score": 0.5544256753228873,
+      "current_scale": 0.4642902634786781,
+      "max_abs_current": 0.4331194932629384,
+      "total_filament_length": 20.73811252454818,
+      "final_population": false
+    },
+    {
+      "id": 51,
+      "generation": 5,
+      "parents": [
+        40,
+        37
+      ],
+      "coils": [
+        {
+          "theta": 1.8801531590539893,
+          "phi": 3.4984321582907785,
+          "distance": 1.2707803867291452,
+          "radius": 0.6,
+          "current": 0.420469948435814
+        },
+        {
+          "theta": 1.0141216416684309,
+          "phi": 2.315498807419213,
+          "distance": 1.7799624829640244,
+          "radius": 1.3705507790877893,
+          "current": 0.10588280953794782
+        },
+        {
+          "theta": 1.9303837934122956,
+          "phi": 0.5354942001356804,
+          "distance": 1.631338741885992,
+          "radius": 0.9198584759944463,
+          "current": -0.2931668214429381
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.625,
+        "escaped_fraction": 0.375,
+        "mean_exit_time": 1.5600864443008553,
+        "mean_energy_drift": 3.257031832446251e-16,
+        "maximum_relative_energy_drift": 3.85179416706687e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7712581041532052,
+      "retained": 15,
+      "score": 0.5990645260383013,
+      "current_scale": 1.2648109194658679,
+      "max_abs_current": 0.5318149820888679,
+      "total_filament_length": 18.044507914636505,
+      "final_population": false
+    },
+    {
+      "id": 52,
+      "generation": 5,
+      "parents": [
+        45,
+        35
+      ],
+      "coils": [
+        {
+          "theta": 2.125595769600132,
+          "phi": 5.184480539328271,
+          "distance": 1.5556046543257027,
+          "radius": 0.6,
+          "current": -1
+        },
+        {
+          "theta": 3.141592653589793,
+          "phi": 3.943135055561923,
+          "distance": 1.6510508927425647,
+          "radius": 1.0384043881210303,
+          "current": 0.9381939622556652
+        },
+        {
+          "theta": 1.659619520539245,
+          "phi": 0.3235916694537204,
+          "distance": 1.6556190798634123,
+          "radius": 1.196435047867718,
+          "current": -0.9185196012831662
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5,
+        "escaped_fraction": 0.5,
+        "mean_exit_time": 2.4644143522007034,
+        "mean_energy_drift": 1.84093103573049e-16,
+        "maximum_relative_energy_drift": 3.5119299758550876e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8080517940250879,
+      "retained": 12,
+      "score": 0.527012948506272,
+      "current_scale": 0.5642034793113994,
+      "max_abs_current": 0.5642034793113994,
+      "total_filament_length": 17.697591629794058,
+      "final_population": false
+    },
+    {
+      "id": 53,
+      "generation": 5,
+      "parents": [
+        45,
+        35
+      ],
+      "coils": [
+        {
+          "theta": 1.5672042174867211,
+          "phi": 3.8276417867120482,
+          "distance": 1.2769794911674222,
+          "radius": 0.6,
+          "current": 0.6789218286879558
+        },
+        {
+          "theta": 2.3061484811705544,
+          "phi": 2.1211604257337564,
+          "distance": 1.3749816414894047,
+          "radius": 0.8194790571780269,
+          "current": -0.09228620854899727
+        },
+        {
+          "theta": 0.5152636192312746,
+          "phi": 4.972250721944092,
+          "distance": 1.3930157661012084,
+          "radius": 1.336703580529765,
+          "current": -0.3696407584284487
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.6666666666666666,
+        "escaped_fraction": 0.3333333333333333,
+        "mean_exit_time": 1.9674404163933903,
+        "mean_energy_drift": -1.1328806373726078e-16,
+        "maximum_relative_energy_drift": 2.2657612747452186e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8306200346994492,
+      "retained": 16,
+      "score": 0.6409883420081957,
+      "current_scale": 0.7864461503071966,
+      "max_abs_current": 0.5339354585311649,
+      "total_filament_length": 17.206545866421596,
+      "final_population": false
+    },
+    {
+      "id": 54,
+      "generation": 5,
+      "parents": [
+        42,
+        38
+      ],
+      "coils": [
+        {
+          "theta": 2.0746877830934496,
+          "phi": 5.754920712142592,
+          "distance": 1.558380890584694,
+          "radius": 1.1823746948021758,
+          "current": -0.6638929756677255
+        },
+        {
+          "theta": 0.20054092989575845,
+          "phi": 4.2678940811658315,
+          "distance": 1.3544062938866628,
+          "radius": 0.820270201980137,
+          "current": 0.9328636142782883
+        },
+        {
+          "theta": 3.141592653589793,
+          "phi": 0.5397290575817133,
+          "distance": 1.3926397095819671,
+          "radius": 0.8602095251456535,
+          "current": -0.34163230275311257
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5833333333333334,
+        "escaped_fraction": 0.4166666666666667,
+        "mean_exit_time": 2.332187711687717,
+        "mean_energy_drift": -7.55253758248406e-17,
+        "maximum_relative_energy_drift": 2.4923374022197397e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8262695533008039,
+      "retained": 14,
+      "score": 0.5857340549918677,
+      "current_scale": 0.45867551700915904,
+      "max_abs_current": 0.42788170057812663,
+      "total_filament_length": 17.872486113895157,
+      "final_population": false
+    },
+    {
+      "id": 55,
+      "generation": 6,
+      "parents": [
+        47,
+        54
+      ],
+      "coils": [
+        {
+          "theta": 1.74802583372372,
+          "phi": 4.580773458960991,
+          "distance": 1.2191901321359393,
+          "radius": 0.6572375865450832,
+          "current": -0.7872772251276802
+        },
+        {
+          "theta": 0.40433838311906367,
+          "phi": 5.174447563238361,
+          "distance": 1.3446749132236373,
+          "radius": 1.0173524230882243,
+          "current": 0.5241081072291252
+        },
+        {
+          "theta": 3.141592653589793,
+          "phi": 0.5397290575817133,
+          "distance": 1.3926397095819671,
+          "radius": 0.8602095251456535,
+          "current": -0.34163230275311257
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5416666666666666,
+        "escaped_fraction": 0.4583333333333333,
+        "mean_exit_time": 2.4144716421934036,
+        "mean_energy_drift": -2.4073713544167934e-16,
+        "maximum_relative_energy_drift": 2.2657612747452178e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8183248756679942,
+      "retained": 13,
+      "score": 0.5566645522503318,
+      "current_scale": 0.5106947296977549,
+      "max_abs_current": 0.40205832968377914,
+      "total_filament_length": 15.824475439563507,
+      "final_population": false
+    },
+    {
+      "id": 56,
+      "generation": 6,
+      "parents": [
+        50,
+        50
+      ],
+      "coils": [
+        {
+          "theta": 1.9317193335627962,
+          "phi": 5.624004743156783,
+          "distance": 1.6020919842066996,
+          "radius": 0.9784082877908287,
+          "current": -0.9223208656872441
+        },
+        {
+          "theta": 0.20054092989575845,
+          "phi": 4.2678940811658315,
+          "distance": 1.3544062938866628,
+          "radius": 0.820270201980137,
+          "current": 0.9328636142782883
+        },
+        {
+          "theta": 1.0898508157196574,
+          "phi": 0.5449134452499662,
+          "distance": 1.648886358201427,
+          "radius": 1.6,
+          "current": -0.09486044192082874
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5833333333333334,
+        "escaped_fraction": 0.4166666666666667,
+        "mean_exit_time": 2.2783547629015763,
+        "mean_energy_drift": -2.832201593431522e-17,
+        "maximum_relative_energy_drift": 1.5860328923216525e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8206619544689143,
+      "retained": 14,
+      "score": 0.5843321552838953,
+      "current_scale": 0.4863140226639721,
+      "max_abs_current": 0.45366465685652646,
+      "total_filament_length": 21.217576991958595,
+      "final_population": false
+    },
+    {
+      "id": 57,
+      "generation": 6,
+      "parents": [
+        50,
+        49
+      ],
+      "coils": [
+        {
+          "theta": 1.8801531590539893,
+          "phi": 3.4984321582907785,
+          "distance": 1.2707803867291452,
+          "radius": 0.6,
+          "current": 0.420469948435814
+        },
+        {
+          "theta": 0.20054092989575845,
+          "phi": 4.2678940811658315,
+          "distance": 1.3544062938866628,
+          "radius": 0.820270201980137,
+          "current": 0.9328636142782883
+        },
+        {
+          "theta": 1.9075101812837967,
+          "phi": 5.966460016958528,
+          "distance": 1.8,
+          "radius": 1.6,
+          "current": -0.09311952443132004
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5,
+        "escaped_fraction": 0.5,
+        "mean_exit_time": 2.2503923933251238,
+        "mean_energy_drift": -1.510507516496812e-16,
+        "maximum_relative_energy_drift": 1.5860328923216529e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7812990491656405,
+      "retained": 12,
+      "score": 0.5203247622914101,
+      "current_scale": 0.623807431187808,
+      "max_abs_current": 0.5819272548715132,
+      "total_filament_length": 18.855215560960694,
+      "final_population": false
+    },
+    {
+      "id": 58,
+      "generation": 6,
+      "parents": [
+        52,
+        53
+      ],
+      "coils": [
+        {
+          "theta": 2.125595769600132,
+          "phi": 5.184480539328271,
+          "distance": 1.5556046543257027,
+          "radius": 0.6,
+          "current": -1
+        },
+        {
+          "theta": 2.0339816854952217,
+          "phi": 1.9822869256447428,
+          "distance": 1.3991537243411438,
+          "radius": 1.2514042478037046,
+          "current": 0.15458557076881402
+        },
+        {
+          "theta": 1.659619520539245,
+          "phi": 0.3235916694537204,
+          "distance": 1.6556190798634123,
+          "radius": 1.196435047867718,
+          "current": -0.9185196012831662
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5,
+        "escaped_fraction": 0.5,
+        "mean_exit_time": 2.2637200807168925,
+        "mean_energy_drift": 3.823472151132555e-16,
+        "maximum_relative_energy_drift": 2.8322015934315223e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7829650100896116,
+      "retained": 12,
+      "score": 0.5207412525224029,
+      "current_scale": 0.6730567624333023,
+      "max_abs_current": 0.6730567624333023,
+      "total_filament_length": 19.027326388670314,
+      "final_population": false
+    },
+    {
+      "id": 59,
+      "generation": 6,
+      "parents": [
+        48,
+        47
+      ],
+      "coils": [
+        {
+          "theta": 1.9317193335627962,
+          "phi": 5.624004743156783,
+          "distance": 1.6020919842066996,
+          "radius": 0.9784082877908287,
+          "current": -0.9223208656872441
+        },
+        {
+          "theta": 0.4431677067685455,
+          "phi": 4.531868059996208,
+          "distance": 1.4756438630591864,
+          "radius": 0.9935636249371138,
+          "current": 0.9449728151406789
+        },
+        {
+          "theta": 2.818701226591735,
+          "phi": 0.515608154570243,
+          "distance": 1.4903925998920073,
+          "radius": 0.6925103841011131,
+          "current": -0.5330269983368162
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5,
+        "escaped_fraction": 0.5,
+        "mean_exit_time": 2.0228420810503835,
+        "mean_energy_drift": 2.312964634635743e-16,
+        "maximum_relative_energy_drift": 1.5860328923216525e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.752855260131298,
+      "retained": 12,
+      "score": 0.5132138150328245,
+      "current_scale": 0.4651177568366137,
+      "max_abs_current": 0.4395236360498126,
+      "total_filament_length": 16.63407069742891,
+      "final_population": false
+    },
+    {
+      "id": 60,
+      "generation": 6,
+      "parents": [
+        35,
+        46
+      ],
+      "coils": [
+        {
+          "theta": 1.8801531590539893,
+          "phi": 3.4984321582907785,
+          "distance": 1.2707803867291452,
+          "radius": 0.6,
+          "current": 0.420469948435814
+        },
+        {
+          "theta": 2.583614598409854,
+          "phi": 2.78728494500175,
+          "distance": 1.15,
+          "radius": 0.9559793443173065,
+          "current": -0.21016883962421434
+        },
+        {
+          "theta": 3.141592653589793,
+          "phi": 0.5397290575817133,
+          "distance": 1.3926397095819671,
+          "radius": 0.8602095251456535,
+          "current": -0.34163230275311257
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.375,
+        "escaped_fraction": 0.625,
+        "mean_exit_time": 2.2508691165729875,
+        "mean_energy_drift": -3.021015032993623e-16,
+        "maximum_relative_energy_drift": 1.5860328923216525e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7266982994645294,
+      "retained": 9,
+      "score": 0.4254245748661324,
+      "current_scale": 0.8985914577703886,
+      "max_abs_current": 0.3778307039135782,
+      "total_filament_length": 15.08400206705004,
+      "final_population": false
+    },
+    {
+      "id": 61,
+      "generation": 6,
+      "parents": [
+        35,
+        48
+      ],
+      "coils": [
+        {
+          "theta": 1.5858294590291733,
+          "phi": 3.9439083133548563,
+          "distance": 1.2850934116349744,
+          "radius": 0.7002410474218941,
+          "current": 0.7571247358707516
+        },
+        {
+          "theta": 3.141592653589793,
+          "phi": 3.943135055561923,
+          "distance": 1.6510508927425647,
+          "radius": 1.0384043881210303,
+          "current": 0.9381939622556652
+        },
+        {
+          "theta": 2.818701226591735,
+          "phi": 0.515608154570243,
+          "distance": 1.4903925998920073,
+          "radius": 0.6925103841011131,
+          "current": -0.5330269983368162
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5416666666666666,
+        "escaped_fraction": 0.4583333333333333,
+        "mean_exit_time": 2.497624818215946,
+        "mean_energy_drift": 1.6049142362778625e-16,
+        "maximum_relative_energy_drift": 2.4923374022197397e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8278528437539104,
+      "retained": 13,
+      "score": 0.5590465442718109,
+      "current_scale": 0.7207851267691914,
+      "max_abs_current": 0.6762362540185396,
+      "total_filament_length": 15.177439095223665,
+      "final_population": false
+    },
+    {
+      "id": 62,
+      "generation": 6,
+      "parents": [
+        52,
+        51
+      ],
+      "coils": [
+        {
+          "theta": 2.125595769600132,
+          "phi": 5.184480539328271,
+          "distance": 1.5556046543257027,
+          "radius": 0.6,
+          "current": -1
+        },
+        {
+          "theta": 1.0141216416684309,
+          "phi": 2.315498807419213,
+          "distance": 1.7799624829640244,
+          "radius": 1.3705507790877893,
+          "current": 0.10588280953794782
+        },
+        {
+          "theta": 2.257648995101571,
+          "phi": 0.47141459440064615,
+          "distance": 1.8,
+          "radius": 1.1946175004177086,
+          "current": -1
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.4583333333333333,
+        "escaped_fraction": 0.5416666666666666,
+        "mean_exit_time": 1.932618918889973,
+        "mean_energy_drift": -3.9650822308041317e-16,
+        "maximum_relative_energy_drift": 1.5860328923216525e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7200421452663505,
+      "retained": 11,
+      "score": 0.4779272029832543,
+      "current_scale": 0.7059990561057322,
+      "max_abs_current": 0.7059990561057322,
+      "total_filament_length": 19.75979836428679,
+      "final_population": false
+    },
+    {
+      "id": 63,
+      "generation": 6,
+      "parents": [
+        35,
+        48
+      ],
+      "coils": [
+        {
+          "theta": 1.9317193335627962,
+          "phi": 5.624004743156783,
+          "distance": 1.6020919842066996,
+          "radius": 0.9784082877908287,
+          "current": -0.9223208656872441
+        },
+        {
+          "theta": 3.141592653589793,
+          "phi": 4.4158364904285,
+          "distance": 1.5703230358914355,
+          "radius": 0.8760655462072005,
+          "current": 1
+        },
+        {
+          "theta": 0.5152636192312746,
+          "phi": 4.972250721944092,
+          "distance": 1.3930157661012084,
+          "radius": 1.336703580529765,
+          "current": -0.3696407584284487
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5833333333333334,
+        "escaped_fraction": 0.4166666666666667,
+        "mean_exit_time": 2.01618540168694,
+        "mean_energy_drift": -1.368897436825236e-16,
+        "maximum_relative_energy_drift": 1.5860328923216525e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7933526460090562,
+      "retained": 14,
+      "score": 0.5775048281689308,
+      "current_scale": 0.5448906476400845,
+      "max_abs_current": 0.5448906476400845,
+      "total_filament_length": 19.922170541146333,
+      "final_population": false
+    },
+    {
+      "id": 64,
+      "generation": 7,
+      "parents": [
+        60,
+        57
+      ],
+      "coils": [
+        {
+          "theta": 1.8801531590539893,
+          "phi": 3.4984321582907785,
+          "distance": 1.2707803867291452,
+          "radius": 0.6,
+          "current": 0.420469948435814
+        },
+        {
+          "theta": 0.2847538085329243,
+          "phi": 4.495424258770878,
+          "distance": 1.3938328728470843,
+          "radius": 0.7828540027552868,
+          "current": 1
+        },
+        {
+          "theta": 1.9075101812837967,
+          "phi": 5.966460016958528,
+          "distance": 1.8,
+          "radius": 1.6,
+          "current": -0.09311952443132004
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5416666666666666,
+        "escaped_fraction": 0.4583333333333333,
+        "mean_exit_time": 2.1285987326697553,
+        "mean_energy_drift": -3.068218392884149e-16,
+        "maximum_relative_energy_drift": 1.925897083533435e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7855686047850762,
+      "retained": 13,
+      "score": 0.5484754845296024,
+      "current_scale": 0.6453101621806234,
+      "max_abs_current": 0.6453101621806234,
+      "total_filament_length": 18.621630333588033,
+      "final_population": false
+    },
+    {
+      "id": 65,
+      "generation": 7,
+      "parents": [
+        58,
+        59
+      ],
+      "coils": [
+        {
+          "theta": 1.9317193335627962,
+          "phi": 5.624004743156783,
+          "distance": 1.6020919842066996,
+          "radius": 0.9784082877908287,
+          "current": -0.9223208656872441
+        },
+        {
+          "theta": 2.0339816854952217,
+          "phi": 1.9822869256447428,
+          "distance": 1.3991537243411438,
+          "radius": 1.2514042478037046,
+          "current": 0.15458557076881402
+        },
+        {
+          "theta": 1.8083314721756625,
+          "phi": 0.32622684618373043,
+          "distance": 1.8,
+          "radius": 1.3787410709886831,
+          "current": -1
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5,
+        "escaped_fraction": 0.5,
+        "mean_exit_time": 2.3760515751819162,
+        "mean_energy_drift": 2.0297444752925906e-16,
+        "maximum_relative_energy_drift": 2.2657612747452178e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7970064468977395,
+      "retained": 12,
+      "score": 0.5242516117244349,
+      "current_scale": 0.5029027764459123,
+      "max_abs_current": 0.5029027764459123,
+      "total_filament_length": 22.52780432386498,
+      "final_population": false
+    },
+    {
+      "id": 66,
+      "generation": 7,
+      "parents": [
+        58,
+        58
+      ],
+      "coils": [
+        {
+          "theta": 2.125595769600132,
+          "phi": 5.184480539328271,
+          "distance": 1.5556046543257027,
+          "radius": 0.6,
+          "current": -1
+        },
+        {
+          "theta": 2.0339816854952217,
+          "phi": 1.9822869256447428,
+          "distance": 1.3991537243411438,
+          "radius": 1.2514042478037046,
+          "current": 0.15458557076881402
+        },
+        {
+          "theta": 1.7941850924156322,
+          "phi": 0.009861950162710353,
+          "distance": 1.6131545900718167,
+          "radius": 1.1894249563986272,
+          "current": -1
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5,
+        "escaped_fraction": 0.5,
+        "mean_exit_time": 2.257249546915261,
+        "mean_energy_drift": -1.3688974368252356e-16,
+        "maximum_relative_energy_drift": 2.8322015934315223e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7821561933644077,
+      "retained": 12,
+      "score": 0.5205390483411019,
+      "current_scale": 0.5618496740568284,
+      "max_abs_current": 0.5618496740568284,
+      "total_filament_length": 18.983563156604156,
+      "final_population": false
+    },
+    {
+      "id": 67,
+      "generation": 7,
+      "parents": [
+        57,
+        58
+      ],
+      "coils": [
+        {
+          "theta": 1.8801531590539893,
+          "phi": 3.4984321582907785,
+          "distance": 1.2707803867291452,
+          "radius": 0.6,
+          "current": 0.420469948435814
+        },
+        {
+          "theta": 0.20054092989575845,
+          "phi": 4.2678940811658315,
+          "distance": 1.3544062938866628,
+          "radius": 0.820270201980137,
+          "current": 0.9328636142782883
+        },
+        {
+          "theta": 1.866644266793493,
+          "phi": 5.953381775348108,
+          "distance": 1.8,
+          "radius": 1.6,
+          "current": -0.5482133933732716
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5416666666666666,
+        "escaped_fraction": 0.4583333333333333,
+        "mean_exit_time": 2.145351248549782,
+        "mean_energy_drift": 4.720335989052543e-17,
+        "maximum_relative_energy_drift": 2.8322015934315223e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7874881638963291,
+      "retained": 13,
+      "score": 0.5489553743074156,
+      "current_scale": 0.5207357395401006,
+      "max_abs_current": 0.48577542407125557,
+      "total_filament_length": 18.855215560960694,
+      "final_population": false
+    },
+    {
+      "id": 68,
+      "generation": 7,
+      "parents": [
+        60,
+        59
+      ],
+      "coils": [
+        {
+          "theta": 1.9317193335627962,
+          "phi": 5.624004743156783,
+          "distance": 1.6020919842066996,
+          "radius": 0.9784082877908287,
+          "current": -0.9223208656872441
+        },
+        {
+          "theta": 2.8907031662384606,
+          "phi": 3.3546225085237786,
+          "distance": 1.15,
+          "radius": 0.6284382158972749,
+          "current": -0.0627807583513543
+        },
+        {
+          "theta": 2.818701226591735,
+          "phi": 0.515608154570243,
+          "distance": 1.4903925998920073,
+          "radius": 0.6925103841011131,
+          "current": -0.5330269983368162
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.4166666666666667,
+        "escaped_fraction": 0.5833333333333334,
+        "mean_exit_time": 2.1306614338257455,
+        "mean_energy_drift": 3.5402519917894034e-16,
+        "maximum_relative_energy_drift": 2.2657612747452186e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7273881257662546,
+      "retained": 10,
+      "score": 0.45268036477489704,
+      "current_scale": 0.7610932855220324,
+      "max_abs_current": 0.7019722179714297,
+      "total_filament_length": 14.354632821401625,
+      "final_population": false
+    },
+    {
+      "id": 69,
+      "generation": 7,
+      "parents": [
+        58,
+        58
+      ],
+      "coils": [
+        {
+          "theta": 2.125595769600132,
+          "phi": 5.184480539328271,
+          "distance": 1.5556046543257027,
+          "radius": 0.6,
+          "current": -1
+        },
+        {
+          "theta": 2.0339816854952217,
+          "phi": 1.9822869256447428,
+          "distance": 1.3991537243411438,
+          "radius": 1.2514042478037046,
+          "current": 0.15458557076881402
+        },
+        {
+          "theta": 1.9911183009621751,
+          "phi": 6.173728974761342,
+          "distance": 1.6916396599089754,
+          "radius": 1.0162695642650488,
+          "current": -0.9777245234666155
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.4583333333333333,
+        "escaped_fraction": 0.5416666666666666,
+        "mean_exit_time": 2.1271239202872634,
+        "mean_energy_drift": 9.440671978105076e-17,
+        "maximum_relative_energy_drift": 2.2657612747452178e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7463813642055669,
+      "retained": 11,
+      "score": 0.48451200771805836,
+      "current_scale": 0.6262209048460647,
+      "max_abs_current": 0.6262209048460647,
+      "total_filament_length": 17.902573037878756,
+      "final_population": false
+    },
+    {
+      "id": 70,
+      "generation": 7,
+      "parents": [
+        56,
+        35
+      ],
+      "coils": [
+        {
+          "theta": 1.8801531590539893,
+          "phi": 3.4984321582907785,
+          "distance": 1.2707803867291452,
+          "radius": 0.6,
+          "current": 0.420469948435814
+        },
+        {
+          "theta": 3.141592653589793,
+          "phi": 3.943135055561923,
+          "distance": 1.6510508927425647,
+          "radius": 1.0384043881210303,
+          "current": 0.9381939622556652
+        },
+        {
+          "theta": 1.5631669027174202,
+          "phi": 0.5194097374587425,
+          "distance": 1.5127204574741422,
+          "radius": 1.6,
+          "current": 0.13458817097311246
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.625,
+        "escaped_fraction": 0.375,
+        "mean_exit_time": 2.638643811916945,
+        "mean_energy_drift": 3.7762687912420326e-17,
+        "maximum_relative_energy_drift": 2.2657612747452178e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8723728573672136,
+      "retained": 15,
+      "score": 0.6243432143418034,
+      "current_scale": 0.8130163001102443,
+      "max_abs_current": 0.7627669839788711,
+      "total_filament_length": 20.217003356703188,
+      "final_population": false
+    },
+    {
+      "id": 71,
+      "generation": 7,
+      "parents": [
+        58,
+        55
+      ],
+      "coils": [
+        {
+          "theta": 1.74802583372372,
+          "phi": 4.580773458960991,
+          "distance": 1.2191901321359393,
+          "radius": 0.6572375865450832,
+          "current": -0.7872772251276802
+        },
+        {
+          "theta": 1.7819053933854347,
+          "phi": 1.472880992086329,
+          "distance": 1.4826505381591444,
+          "radius": 1.1600754252849361,
+          "current": 0.006138807033256033
+        },
+        {
+          "theta": 3.141592653589793,
+          "phi": 0.5397290575817133,
+          "distance": 1.3926397095819671,
+          "radius": 0.8602095251456535,
+          "current": -0.34163230275311257
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.4583333333333333,
+        "escaped_fraction": 0.5416666666666666,
+        "mean_exit_time": 2.213675686432596,
+        "mean_energy_drift": -1.8881343956210105e-17,
+        "maximum_relative_energy_drift": 2.8322015934315223e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7581019158710807,
+      "retained": 11,
+      "score": 0.48744214563443683,
+      "current_scale": 0.6565607879035319,
+      "max_abs_current": 0.516895355228336,
+      "total_filament_length": 16.71547948620879,
+      "final_population": false
+    },
+    {
+      "id": 72,
+      "generation": 7,
+      "parents": [
+        62,
+        55
+      ],
+      "coils": [
+        {
+          "theta": 1.74802583372372,
+          "phi": 4.580773458960991,
+          "distance": 1.2191901321359393,
+          "radius": 0.6572375865450832,
+          "current": -0.7872772251276802
+        },
+        {
+          "theta": 1.0141216416684309,
+          "phi": 2.315498807419213,
+          "distance": 1.7799624829640244,
+          "radius": 1.3705507790877893,
+          "current": 0.10588280953794782
+        },
+        {
+          "theta": 2.9182082293739406,
+          "phi": 0.056679068951913825,
+          "distance": 1.8,
+          "radius": 1.1965633927773784,
+          "current": -1
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.4583333333333333,
+        "escaped_fraction": 0.5416666666666666,
+        "mean_exit_time": 2.2443832931732897,
+        "mean_energy_drift": 3.3986419121178265e-16,
+        "maximum_relative_energy_drift": 2.2657612747452178e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7622602376172162,
+      "retained": 11,
+      "score": 0.48848172607097073,
+      "current_scale": 0.5506306215905244,
+      "max_abs_current": 0.5506306215905244,
+      "total_filament_length": 20.12927433092881,
+      "final_population": false
+    },
+    {
+      "id": 73,
+      "generation": 8,
+      "parents": [
+        35,
+        71
+      ],
+      "coils": [
+        {
+          "theta": 1.8801531590539893,
+          "phi": 3.4984321582907785,
+          "distance": 1.2707803867291452,
+          "radius": 0.6,
+          "current": 0.420469948435814
+        },
+        {
+          "theta": 3.141592653589793,
+          "phi": 3.9784268155489753,
+          "distance": 1.7155027895653026,
+          "radius": 1.0291125373152308,
+          "current": 1
+        },
+        {
+          "theta": 3.141592653589793,
+          "phi": 0.5397290575817133,
+          "distance": 1.3926397095819671,
+          "radius": 0.8602095251456535,
+          "current": -0.34163230275311257
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5,
+        "escaped_fraction": 0.5,
+        "mean_exit_time": 2.4604361774342483,
+        "mean_energy_drift": 3.776268791242035e-17,
+        "maximum_relative_energy_drift": 2.4923374022197397e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8075545221792811,
+      "retained": 12,
+      "score": 0.5268886305448203,
+      "current_scale": 1.1739967556370414,
+      "max_abs_current": 1.1739967556370414,
+      "total_filament_length": 15.540564568555086,
+      "final_population": false
+    },
+    {
+      "id": 74,
+      "generation": 8,
+      "parents": [
+        70,
+        68
+      ],
+      "coils": [
+        {
+          "theta": 1.9317193335627962,
+          "phi": 5.624004743156783,
+          "distance": 1.6020919842066996,
+          "radius": 0.9784082877908287,
+          "current": -0.9223208656872441
+        },
+        {
+          "theta": 2.8907031662384606,
+          "phi": 3.3546225085237786,
+          "distance": 1.15,
+          "radius": 0.6284382158972749,
+          "current": -0.0627807583513543
+        },
+        {
+          "theta": 2.616760161265697,
+          "phi": 1.0655016601199812,
+          "distance": 1.5679856287835956,
+          "radius": 0.6058655903323179,
+          "current": -0.6091248075405147
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.4166666666666667,
+        "escaped_fraction": 0.5833333333333334,
+        "mean_exit_time": 2.186004893022722,
+        "mean_energy_drift": -8.496604780294556e-17,
+        "maximum_relative_energy_drift": 2.2657612747452178e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.735459046899147,
+      "retained": 10,
+      "score": 0.4546980950581201,
+      "current_scale": 0.8383451304478368,
+      "max_abs_current": 0.7732232064593344,
+      "total_filament_length": 13.813718878445615,
+      "final_population": false
+    },
+    {
+      "id": 75,
+      "generation": 8,
+      "parents": [
+        72,
+        64
+      ],
+      "coils": [
+        {
+          "theta": 1.74802583372372,
+          "phi": 4.580773458960991,
+          "distance": 1.2191901321359393,
+          "radius": 0.6572375865450832,
+          "current": -0.7872772251276802
+        },
+        {
+          "theta": 0.33728053821654064,
+          "phi": 4.227191701830191,
+          "distance": 1.43660413821093,
+          "radius": 0.6939291864160081,
+          "current": 1
+        },
+        {
+          "theta": 2.9182082293739406,
+          "phi": 0.056679068951913825,
+          "distance": 1.8,
+          "radius": 1.1965633927773784,
+          "current": -1
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5833333333333334,
+        "escaped_fraction": 0.4166666666666667,
+        "mean_exit_time": 2.235952466737452,
+        "mean_energy_drift": 3.776268791242033e-17,
+        "maximum_relative_energy_drift": 2.8322015934315223e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8162450486184846,
+      "retained": 14,
+      "score": 0.5832279288212878,
+      "current_scale": 0.41993345198304866,
+      "max_abs_current": 0.41993345198304866,
+      "total_filament_length": 15.905199950211898,
+      "final_population": false
+    },
+    {
+      "id": 76,
+      "generation": 8,
+      "parents": [
+        64,
+        66
+      ],
+      "coils": [
+        {
+          "theta": 1.6820918407532093,
+          "phi": 3.385831212236109,
+          "distance": 1.301603345720997,
+          "radius": 0.979662782021893,
+          "current": 0.5452874870891173
+        },
+        {
+          "theta": 2.0339816854952217,
+          "phi": 1.9822869256447428,
+          "distance": 1.3991537243411438,
+          "radius": 1.2514042478037046,
+          "current": 0.15458557076881402
+        },
+        {
+          "theta": 1.9075101812837967,
+          "phi": 5.966460016958528,
+          "distance": 1.8,
+          "radius": 1.6,
+          "current": -0.09311952443132004
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5,
+        "escaped_fraction": 0.5,
+        "mean_exit_time": 2.05043273471289,
+        "mean_energy_drift": -3.304235192336773e-17,
+        "maximum_relative_energy_drift": 1.5860328923216519e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7563040918391112,
+      "retained": 12,
+      "score": 0.5140760229597778,
+      "current_scale": 0.8769665096192295,
+      "max_abs_current": 0.4781988642915839,
+      "total_filament_length": 23.916931216449534,
+      "final_population": false
+    },
+    {
+      "id": 77,
+      "generation": 8,
+      "parents": [
+        67,
+        70
+      ],
+      "coils": [
+        {
+          "theta": 1.8801531590539893,
+          "phi": 3.4984321582907785,
+          "distance": 1.2707803867291452,
+          "radius": 0.6,
+          "current": 0.420469948435814
+        },
+        {
+          "theta": 0.40004166962103027,
+          "phi": 4.340897205846128,
+          "distance": 1.3183643257678963,
+          "radius": 0.781001469519043,
+          "current": 1
+        },
+        {
+          "theta": 1.866644266793493,
+          "phi": 5.953381775348108,
+          "distance": 1.8,
+          "radius": 1.6,
+          "current": -0.5482133933732716
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.4166666666666667,
+        "escaped_fraction": 0.5833333333333334,
+        "mean_exit_time": 2.4296064532970454,
+        "mean_energy_drift": -3.398641912117827e-16,
+        "maximum_relative_energy_drift": 2.2657612747452178e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7709842744391525,
+      "retained": 10,
+      "score": 0.4635794019431215,
+      "current_scale": 0.4865946398471559,
+      "max_abs_current": 0.4865946398471559,
+      "total_filament_length": 18.610065171808692,
+      "final_population": false
+    },
+    {
+      "id": 78,
+      "generation": 8,
+      "parents": [
+        69,
+        64
+      ],
+      "coils": [
+        {
+          "theta": 2.125595769600132,
+          "phi": 5.184480539328271,
+          "distance": 1.5556046543257027,
+          "radius": 0.6,
+          "current": -1
+        },
+        {
+          "theta": 2.0339816854952217,
+          "phi": 1.9822869256447428,
+          "distance": 1.3991537243411438,
+          "radius": 1.2514042478037046,
+          "current": 0.15458557076881402
+        },
+        {
+          "theta": 1.4692177361906344,
+          "phi": 5.604344193099246,
+          "distance": 1.8,
+          "radius": 1.6,
+          "current": -0.36571279345274316
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5,
+        "escaped_fraction": 0.5,
+        "mean_exit_time": 2.136815151775457,
+        "mean_energy_drift": 5.66440318686305e-17,
+        "maximum_relative_energy_drift": 2.2657612747452178e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7671018939719322,
+      "retained": 12,
+      "score": 0.516775473492983,
+      "current_scale": 0.8217088267852493,
+      "max_abs_current": 0.8217088267852493,
+      "total_filament_length": 21.546738115579444,
+      "final_population": false
+    },
+    {
+      "id": 79,
+      "generation": 8,
+      "parents": [
+        64,
+        70
+      ],
+      "coils": [
+        {
+          "theta": 1.8801531590539893,
+          "phi": 3.4984321582907785,
+          "distance": 1.2707803867291452,
+          "radius": 0.6,
+          "current": 0.420469948435814
+        },
+        {
+          "theta": 3.141592653589793,
+          "phi": 3.775865033896333,
+          "distance": 1.7944627459363391,
+          "radius": 0.8439693281453785,
+          "current": 0.6528892478297774
+        },
+        {
+          "theta": 1.9075101812837967,
+          "phi": 5.966460016958528,
+          "distance": 1.8,
+          "radius": 1.6,
+          "current": -0.09311952443132004
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.4583333333333333,
+        "escaped_fraction": 0.5416666666666666,
+        "mean_exit_time": 2.520860048156178,
+        "mean_energy_drift": -7.552537582484057e-17,
+        "maximum_relative_energy_drift": 2.4923374022197397e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7996997981878158,
+      "retained": 11,
+      "score": 0.4978416162136206,
+      "current_scale": 1.205444340464565,
+      "max_abs_current": 0.7870216487465719,
+      "total_filament_length": 19.003166605923184,
+      "final_population": false
+    },
+    {
+      "id": 80,
+      "generation": 8,
+      "parents": [
+        69,
+        65
+      ],
+      "coils": [
+        {
+          "theta": 2.125595769600132,
+          "phi": 5.184480539328271,
+          "distance": 1.5556046543257027,
+          "radius": 0.6,
+          "current": -1
+        },
+        {
+          "theta": 2.0339816854952217,
+          "phi": 1.9822869256447428,
+          "distance": 1.3991537243411438,
+          "radius": 1.2514042478037046,
+          "current": 0.15458557076881402
+        },
+        {
+          "theta": 2.1869025194931533,
+          "phi": 0.09125613337982719,
+          "distance": 1.6558789551793536,
+          "radius": 1.2393387482188323,
+          "current": -1
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.4166666666666667,
+        "escaped_fraction": 0.5833333333333334,
+        "mean_exit_time": 2.146758233765426,
+        "mean_energy_drift": 1.8881343956210166e-17,
+        "maximum_relative_energy_drift": 2.2657612747452178e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.729735575757458,
+      "retained": 10,
+      "score": 0.45326722727269786,
+      "current_scale": 0.5659601548488352,
+      "max_abs_current": 0.5659601548488352,
+      "total_filament_length": 19.29516948362015,
+      "final_population": false
+    },
+    {
+      "id": 81,
+      "generation": 8,
+      "parents": [
+        66,
+        69
+      ],
+      "coils": [
+        {
+          "theta": 2.125595769600132,
+          "phi": 5.184480539328271,
+          "distance": 1.5556046543257027,
+          "radius": 0.6,
+          "current": -1
+        },
+        {
+          "theta": 2.0339816854952217,
+          "phi": 1.9822869256447428,
+          "distance": 1.3991537243411438,
+          "radius": 1.2514042478037046,
+          "current": 0.15458557076881402
+        },
+        {
+          "theta": 2.010424039447724,
+          "phi": 5.847208898376006,
+          "distance": 1.682946749807646,
+          "radius": 0.7765029615384003,
+          "current": -0.5307082510596222
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5,
+        "escaped_fraction": 0.5,
+        "mean_exit_time": 2.255189569790271,
+        "mean_energy_drift": -4.720335989052536e-17,
+        "maximum_relative_energy_drift": 2.2657612747452178e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7818986962237839,
+      "retained": 12,
+      "score": 0.520474674055946,
+      "current_scale": 0.8334031219147993,
+      "max_abs_current": 0.8334031219147993,
+      "total_filament_length": 16.4057364383698,
+      "final_population": false
+    },
+    {
+      "id": 82,
+      "generation": 9,
+      "parents": [
+        81,
+        80
+      ],
+      "coils": [
+        {
+          "theta": 2.125595769600132,
+          "phi": 5.184480539328271,
+          "distance": 1.5556046543257027,
+          "radius": 0.6,
+          "current": -1
+        },
+        {
+          "theta": 2.0339816854952217,
+          "phi": 1.9822869256447428,
+          "distance": 1.3991537243411438,
+          "radius": 1.2514042478037046,
+          "current": 0.15458557076881402
+        },
+        {
+          "theta": 1.751376125005017,
+          "phi": 0.43834872832951305,
+          "distance": 1.8,
+          "radius": 1.1196897092121851,
+          "current": -1
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5,
+        "escaped_fraction": 0.5,
+        "mean_exit_time": 2.308889234290334,
+        "mean_energy_drift": -3.7762687912420314e-17,
+        "maximum_relative_energy_drift": 1.5860328923216525e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7886111542862917,
+      "retained": 12,
+      "score": 0.5221527885715729,
+      "current_scale": 0.7560433106785159,
+      "max_abs_current": 0.7560433106785159,
+      "total_filament_length": 18.548213658060885,
+      "final_population": false
+    },
+    {
+      "id": 83,
+      "generation": 9,
+      "parents": [
+        75,
+        35
+      ],
+      "coils": [
+        {
+          "theta": 1.74802583372372,
+          "phi": 4.580773458960991,
+          "distance": 1.2191901321359393,
+          "radius": 0.6572375865450832,
+          "current": -0.7872772251276802
+        },
+        {
+          "theta": 0.33728053821654064,
+          "phi": 4.227191701830191,
+          "distance": 1.43660413821093,
+          "radius": 0.6939291864160081,
+          "current": 1
+        },
+        {
+          "theta": 2.9711099425497447,
+          "phi": 0.2844342714896253,
+          "distance": 1.7055526871289124,
+          "radius": 1.0699621282198157,
+          "current": -0.4539712897123406
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5833333333333334,
+        "escaped_fraction": 0.4166666666666667,
+        "mean_exit_time": 2.4945580495268245,
+        "mean_energy_drift": -4.578725909380961e-16,
+        "maximum_relative_energy_drift": 3.172065784643305e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8431831301590442,
+      "retained": 14,
+      "score": 0.5899624492064277,
+      "current_scale": 0.47293000960937054,
+      "max_abs_current": 0.47293000960937054,
+      "total_filament_length": 15.114842143166012,
+      "final_population": false
+    },
+    {
+      "id": 84,
+      "generation": 9,
+      "parents": [
+        81,
+        76
+      ],
+      "coils": [
+        {
+          "theta": 1.6820918407532093,
+          "phi": 3.385831212236109,
+          "distance": 1.301603345720997,
+          "radius": 0.979662782021893,
+          "current": 0.5452874870891173
+        },
+        {
+          "theta": 2.0339816854952217,
+          "phi": 1.9822869256447428,
+          "distance": 1.3991537243411438,
+          "radius": 1.2514042478037046,
+          "current": 0.15458557076881402
+        },
+        {
+          "theta": 2.1264880691454193,
+          "phi": 6.0113815182909995,
+          "distance": 1.4777296944570675,
+          "radius": 0.6,
+          "current": -0.6201364810106831
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.4583333333333333,
+        "escaped_fraction": 0.5416666666666666,
+        "mean_exit_time": 2.3583184029386857,
+        "mean_energy_drift": 6.136436785768296e-17,
+        "maximum_relative_energy_drift": 3.1720657846433058e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.777688950397947,
+      "retained": 11,
+      "score": 0.49233890426615345,
+      "current_scale": 0.7436802220691172,
+      "max_abs_current": 0.4611832359111857,
+      "total_filament_length": 17.674040911933428,
+      "final_population": false
+    },
+    {
+      "id": 85,
+      "generation": 9,
+      "parents": [
+        74,
+        77
+      ],
+      "coils": [
+        {
+          "theta": 1.8801531590539893,
+          "phi": 3.4984321582907785,
+          "distance": 1.2707803867291452,
+          "radius": 0.6,
+          "current": 0.420469948435814
+        },
+        {
+          "theta": 0.5191971537991699,
+          "phi": 4.62702167027752,
+          "distance": 1.2472754429457464,
+          "radius": 0.867468222267621,
+          "current": 0.770998133599502
+        },
+        {
+          "theta": 1.866644266793493,
+          "phi": 5.953381775348108,
+          "distance": 1.8,
+          "radius": 1.6,
+          "current": -0.5482133933732716
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.4583333333333333,
+        "escaped_fraction": 0.5416666666666666,
+        "mean_exit_time": 2.2736691415916397,
+        "mean_energy_drift": -8.96863837919982e-17,
+        "maximum_relative_energy_drift": 2.6056254659570012e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7662260295905345,
+      "retained": 11,
+      "score": 0.4894731740643003,
+      "current_scale": 0.5183900160768588,
+      "max_abs_current": 0.3996777348718739,
+      "total_filament_length": 19.149867624205783,
+      "final_population": false
+    },
+    {
+      "id": 86,
+      "generation": 9,
+      "parents": [
+        74,
+        35
+      ],
+      "coils": [
+        {
+          "theta": 1.9208099648204153,
+          "phi": 5.325389283639885,
+          "distance": 1.6706093393525367,
+          "radius": 1.1912048161783886,
+          "current": -1
+        },
+        {
+          "theta": 3.141592653589793,
+          "phi": 3.943135055561923,
+          "distance": 1.6510508927425647,
+          "radius": 1.0384043881210303,
+          "current": 0.9381939622556652
+        },
+        {
+          "theta": 0.5152636192312746,
+          "phi": 4.972250721944092,
+          "distance": 1.3930157661012084,
+          "radius": 1.336703580529765,
+          "current": -0.3696407584284487
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5833333333333334,
+        "escaped_fraction": 0.4166666666666667,
+        "mean_exit_time": 1.8890588519014275,
+        "mean_energy_drift": -1.368897436825236e-16,
+        "maximum_relative_energy_drift": 1.925897083533435e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7801102970730653,
+      "retained": 14,
+      "score": 0.574194240934933,
+      "current_scale": 0.5257914832053832,
+      "max_abs_current": 0.5257914832053832,
+      "total_filament_length": 22.264099507281937,
+      "final_population": false
+    },
+    {
+      "id": 87,
+      "generation": 9,
+      "parents": [
+        79,
+        79
+      ],
+      "coils": [
+        {
+          "theta": 2.2949828277910735,
+          "phi": 3.8109130153779827,
+          "distance": 1.3724445068800852,
+          "radius": 0.6,
+          "current": 0.841370528006336
+        },
+        {
+          "theta": 3.141592653589793,
+          "phi": 3.775865033896333,
+          "distance": 1.7944627459363391,
+          "radius": 0.8439693281453785,
+          "current": 0.6528892478297774
+        },
+        {
+          "theta": 1.9075101812837967,
+          "phi": 5.966460016958528,
+          "distance": 1.8,
+          "radius": 1.6,
+          "current": -0.09311952443132004
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.4583333333333333,
+        "escaped_fraction": 0.5416666666666666,
+        "mean_exit_time": 2.686342441091594,
+        "mean_energy_drift": 3.4930486318988774e-16,
+        "maximum_relative_energy_drift": 2.4923374022197385e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8221088722311535,
+      "retained": 11,
+      "score": 0.503443884724455,
+      "current_scale": 0.8060972253182663,
+      "max_abs_current": 0.6782264480904722,
+      "total_filament_length": 19.003166605923184,
+      "final_population": false
+    },
+    {
+      "id": 88,
+      "generation": 9,
+      "parents": [
+        80,
+        74
+      ],
+      "coils": [
+        {
+          "theta": 2.125595769600132,
+          "phi": 5.184480539328271,
+          "distance": 1.5556046543257027,
+          "radius": 0.6,
+          "current": -1
+        },
+        {
+          "theta": 1.4532079790369554,
+          "phi": 1.9212434767040552,
+          "distance": 1.2605428678057766,
+          "radius": 0.9899190593496041,
+          "current": 0.3184979175842371
+        },
+        {
+          "theta": 2.1869025194931533,
+          "phi": 0.09125613337982719,
+          "distance": 1.6558789551793536,
+          "radius": 1.2393387482188323,
+          "current": -1
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.4583333333333333,
+        "escaped_fraction": 0.5416666666666666,
+        "mean_exit_time": 2.1722720754577285,
+        "mean_energy_drift": 4.2483023901472874e-17,
+        "maximum_relative_energy_drift": 1.925897083533436e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7524951768849008,
+      "retained": 11,
+      "score": 0.4860404608878919,
+      "current_scale": 0.5043980118388534,
+      "max_abs_current": 0.5043980118388534,
+      "total_filament_length": 17.66274613584548,
+      "final_population": false
+    },
+    {
+      "id": 89,
+      "generation": 9,
+      "parents": [
+        79,
+        79
+      ],
+      "coils": [
+        {
+          "theta": 1.8801531590539893,
+          "phi": 3.4984321582907785,
+          "distance": 1.2707803867291452,
+          "radius": 0.6,
+          "current": 0.420469948435814
+        },
+        {
+          "theta": 2.5621616739520716,
+          "phi": 3.653050889338026,
+          "distance": 1.7520671442868179,
+          "radius": 0.9788635245732897,
+          "current": 0.24930137843874528
+        },
+        {
+          "theta": 1.9075101812837967,
+          "phi": 5.966460016958528,
+          "distance": 1.8,
+          "radius": 1.6,
+          "current": -0.09311952443132004
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.4583333333333333,
+        "escaped_fraction": 0.5416666666666666,
+        "mean_exit_time": 2.264113438095524,
+        "mean_energy_drift": -3.7762687912420283e-17,
+        "maximum_relative_energy_drift": 1.5860328923216525e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7649320280754356,
+      "retained": 11,
+      "score": 0.48914967368552553,
+      "current_scale": 1.2230319483922474,
+      "max_abs_current": 0.5142481802758414,
+      "total_filament_length": 19.84529627693848,
+      "final_population": false
+    },
+    {
+      "id": 90,
+      "generation": 9,
+      "parents": [
+        77,
+        73
+      ],
+      "coils": [
+        {
+          "theta": 2.176774723693038,
+          "phi": 3.2851494709466627,
+          "distance": 1.3657993395071146,
+          "radius": 0.6,
+          "current": 1
+        },
+        {
+          "theta": 0.40004166962103027,
+          "phi": 4.340897205846128,
+          "distance": 1.3183643257678963,
+          "radius": 0.781001469519043,
+          "current": 1
+        },
+        {
+          "theta": 3.141592653589793,
+          "phi": 0.5397290575817133,
+          "distance": 1.3926397095819671,
+          "radius": 0.8602095251456535,
+          "current": -0.34163230275311257
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.4583333333333333,
+        "escaped_fraction": 0.5416666666666666,
+        "mean_exit_time": 2.381538643100053,
+        "mean_energy_drift": -1.4161007967157606e-17,
+        "maximum_relative_energy_drift": 2.2657612747452178e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7808333579197989,
+      "retained": 11,
+      "score": 0.49312500614661636,
+      "current_scale": 0.4909688727882196,
+      "max_abs_current": 0.4909688727882196,
+      "total_filament_length": 13.991634388967128,
+      "final_population": false
+    },
+    {
+      "id": 91,
+      "generation": 10,
+      "parents": [
+        35,
+        85
+      ],
+      "coils": [
+        {
+          "theta": 1.8801531590539893,
+          "phi": 3.4984321582907785,
+          "distance": 1.2707803867291452,
+          "radius": 0.6,
+          "current": 0.420469948435814
+        },
+        {
+          "theta": 2.207811151677003,
+          "phi": 4.132450765339549,
+          "distance": 1.605744593524173,
+          "radius": 0.6406946575053432,
+          "current": 0.840682312732163
+        },
+        {
+          "theta": 1.866644266793493,
+          "phi": 5.953381775348108,
+          "distance": 1.8,
+          "radius": 1.6,
+          "current": -0.5482133933732716
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5833333333333334,
+        "escaped_fraction": 0.4166666666666667,
+        "mean_exit_time": 2.1641494886782913,
+        "mean_energy_drift": -4.38991246981886e-16,
+        "maximum_relative_energy_drift": 3.5119299758550876e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.808765571737322,
+      "retained": 14,
+      "score": 0.5813580596009972,
+      "current_scale": 0.7048509602746588,
+      "max_abs_current": 0.592555735415186,
+      "total_filament_length": 17.7341451354308,
+      "final_population": true
+    },
+    {
+      "id": 92,
+      "generation": 10,
+      "parents": [
+        87,
+        87
+      ],
+      "coils": [
+        {
+          "theta": 2.2949828277910735,
+          "phi": 3.8109130153779827,
+          "distance": 1.3724445068800852,
+          "radius": 0.6,
+          "current": 0.841370528006336
+        },
+        {
+          "theta": 3.141592653589793,
+          "phi": 3.563382258466832,
+          "distance": 1.8,
+          "radius": 0.8339487743935725,
+          "current": 0.5888342277431104
+        },
+        {
+          "theta": 1.9075101812837967,
+          "phi": 5.966460016958528,
+          "distance": 1.8,
+          "radius": 1.6,
+          "current": -0.09311952443132004
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.4583333333333333,
+        "escaped_fraction": 0.5416666666666666,
+        "mean_exit_time": 2.743007437496724,
+        "mean_energy_drift": -2.9738116731030987e-16,
+        "maximum_relative_energy_drift": 1.5860328923216525e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8297822571610148,
+      "retained": 11,
+      "score": 0.5053622309569203,
+      "current_scale": 0.8294814713056736,
+      "max_abs_current": 0.6979012634839271,
+      "total_filament_length": 18.94060938806015,
+      "final_population": true
+    },
+    {
+      "id": 93,
+      "generation": 10,
+      "parents": [
+        84,
+        86
+      ],
+      "coils": [
+        {
+          "theta": 1.6820918407532093,
+          "phi": 3.385831212236109,
+          "distance": 1.301603345720997,
+          "radius": 0.979662782021893,
+          "current": 0.5452874870891173
+        },
+        {
+          "theta": 3.141592653589793,
+          "phi": 3.943135055561923,
+          "distance": 1.6510508927425647,
+          "radius": 1.0384043881210303,
+          "current": 0.9381939622556652
+        },
+        {
+          "theta": 0.3479317037866612,
+          "phi": 5.020594604994925,
+          "distance": 1.3649517657658872,
+          "radius": 1.576553376855189,
+          "current": -0.6459215122149042
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.75,
+        "escaped_fraction": 0.25,
+        "mean_exit_time": 2.7120908671560415,
+        "mean_energy_drift": 3.5402519917894024e-16,
+        "maximum_relative_energy_drift": 2.4923374022197397e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.9195056791972527,
+      "retained": 18,
+      "score": 0.7173764197993132,
+      "current_scale": 0.4271743300441254,
+      "max_abs_current": 0.4007723772780073,
+      "total_filament_length": 22.44082176126889,
+      "final_population": true
+    },
+    {
+      "id": 94,
+      "generation": 10,
+      "parents": [
+        89,
+        84
+      ],
+      "coils": [
+        {
+          "theta": 1.3986996060852923,
+          "phi": 3.3316667622589713,
+          "distance": 1.4623454000984013,
+          "radius": 0.7579855402484196,
+          "current": 0.3102036915913522
+        },
+        {
+          "theta": 2.5621616739520716,
+          "phi": 3.653050889338026,
+          "distance": 1.7520671442868179,
+          "radius": 0.9788635245732897,
+          "current": 0.24930137843874528
+        },
+        {
+          "theta": 2.1264880691454193,
+          "phi": 6.0113815182909995,
+          "distance": 1.4777296944570675,
+          "radius": 0.6,
+          "current": -0.6201364810106831
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5,
+        "escaped_fraction": 0.5,
+        "mean_exit_time": 2.1281159107463123,
+        "mean_energy_drift": 8.968638379199825e-17,
+        "maximum_relative_energy_drift": 2.2657612747452178e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.766014488843289,
+      "retained": 12,
+      "score": 0.5165036222108222,
+      "current_scale": 1.2390993712629994,
+      "max_abs_current": 0.7684107237175863,
+      "total_filament_length": 14.588692369892973,
+      "final_population": true
+    },
+    {
+      "id": 95,
+      "generation": 10,
+      "parents": [
+        35,
+        35
+      ],
+      "coils": [
+        {
+          "theta": 1.8801531590539893,
+          "phi": 3.4984321582907785,
+          "distance": 1.2707803867291452,
+          "radius": 0.6,
+          "current": 0.420469948435814
+        },
+        {
+          "theta": 3.141592653589793,
+          "phi": 4.131944768246551,
+          "distance": 1.709021184225317,
+          "radius": 1.2915878196663517,
+          "current": 1
+        },
+        {
+          "theta": 0.5152636192312746,
+          "phi": 4.972250721944092,
+          "distance": 1.3930157661012084,
+          "radius": 1.336703580529765,
+          "current": -0.3696407584284487
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.75,
+        "escaped_fraction": 0.25,
+        "mean_exit_time": 2.347933497996209,
+        "mean_energy_drift": 2.3601679945262702e-17,
+        "maximum_relative_energy_drift": 2.4923374022197397e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8967458436247631,
+      "retained": 18,
+      "score": 0.7116864609061908,
+      "current_scale": 0.5365982505179866,
+      "max_abs_current": 0.5365982505179866,
+      "total_filament_length": 20.153869082437055,
+      "final_population": true
+    },
+    {
+      "id": 96,
+      "generation": 10,
+      "parents": [
+        83,
+        88
+      ],
+      "coils": [
+        {
+          "theta": 1.12758682509395,
+          "phi": 4.6222552539225275,
+          "distance": 1.15,
+          "radius": 0.6,
+          "current": -0.7909925461053979
+        },
+        {
+          "theta": 1.4532079790369554,
+          "phi": 1.9212434767040552,
+          "distance": 1.2605428678057766,
+          "radius": 0.9899190593496041,
+          "current": 0.3184979175842371
+        },
+        {
+          "theta": 2.9711099425497447,
+          "phi": 0.2844342714896253,
+          "distance": 1.7055526871289124,
+          "radius": 1.0699621282198157,
+          "current": -0.4539712897123406
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5416666666666666,
+        "escaped_fraction": 0.4583333333333333,
+        "mean_exit_time": 2.30740810941426,
+        "mean_energy_drift": -1.5105075164968116e-16,
+        "maximum_relative_energy_drift": 1.5860328923216525e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8060571792037173,
+      "retained": 13,
+      "score": 0.5535976281342626,
+      "current_scale": 0.5256227442751605,
+      "max_abs_current": 0.4157636727851157,
+      "total_filament_length": 16.605346477041913,
+      "final_population": true
+    },
+    {
+      "id": 97,
+      "generation": 10,
+      "parents": [
+        82,
+        82
+      ],
+      "coils": [
+        {
+          "theta": 2.125595769600132,
+          "phi": 5.184480539328271,
+          "distance": 1.5556046543257027,
+          "radius": 0.6,
+          "current": -1
+        },
+        {
+          "theta": 2.0339816854952217,
+          "phi": 1.9822869256447428,
+          "distance": 1.3991537243411438,
+          "radius": 1.2514042478037046,
+          "current": 0.15458557076881402
+        },
+        {
+          "theta": 1.6688900176730628,
+          "phi": 0.7138024657118844,
+          "distance": 1.8,
+          "radius": 1.058208010028044,
+          "current": -1
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.6666666666666666,
+        "escaped_fraction": 0.3333333333333333,
+        "mean_exit_time": 1.8856059161389251,
+        "mean_energy_drift": -2.7849982335409967e-16,
+        "maximum_relative_energy_drift": 2.2657612747452178e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8238004930115771,
+      "retained": 16,
+      "score": 0.6392834565862276,
+      "current_scale": 0.8336640727020573,
+      "max_abs_current": 0.8336640727020573,
+      "total_filament_length": 18.164390154319033,
+      "final_population": true
+    },
+    {
+      "id": 98,
+      "generation": 10,
+      "parents": [
+        89,
+        89
+      ],
+      "coils": [
+        {
+          "theta": 1.5774550778290561,
+          "phi": 3.992108567319256,
+          "distance": 1.15,
+          "radius": 0.6,
+          "current": 0.3511904864618581
+        },
+        {
+          "theta": 2.5621616739520716,
+          "phi": 3.653050889338026,
+          "distance": 1.7520671442868179,
+          "radius": 0.9788635245732897,
+          "current": 0.24930137843874528
+        },
+        {
+          "theta": 1.9075101812837967,
+          "phi": 5.966460016958528,
+          "distance": 1.8,
+          "radius": 1.6,
+          "current": -0.09311952443132004
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.4166666666666667,
+        "escaped_fraction": 0.5833333333333334,
+        "mean_exit_time": 2.2934805118627075,
+        "mean_energy_drift": 1.4633041566062863e-16,
+        "maximum_relative_energy_drift": 2.4923374022197397e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.751132574646645,
+      "retained": 10,
+      "score": 0.45861647699499464,
+      "current_scale": 1.197542578500205,
+      "max_abs_current": 0.42056556070227485,
+      "total_filament_length": 19.84529627693848,
+      "final_population": true
+    },
+    {
+      "id": 99,
+      "generation": 10,
+      "parents": [
+        83,
+        88
+      ],
+      "coils": [
+        {
+          "theta": 1.4515248176445334,
+          "phi": 4.384866312575334,
+          "distance": 1.4184016594281628,
+          "radius": 0.7530742277601563,
+          "current": -0.9347700436716353
+        },
+        {
+          "theta": 1.4532079790369554,
+          "phi": 1.9212434767040552,
+          "distance": 1.2605428678057766,
+          "radius": 0.9899190593496041,
+          "current": 0.3184979175842371
+        },
+        {
+          "theta": 2.1869025194931533,
+          "phi": 0.09125613337982719,
+          "distance": 1.6558789551793536,
+          "radius": 1.2393387482188323,
+          "current": -1
+        }
+      ],
+      "status": "evaluated",
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5,
+        "escaped_fraction": 0.5,
+        "mean_exit_time": 2.247652059247946,
+        "mean_energy_drift": -8.496604780294566e-17,
+        "maximum_relative_energy_drift": 2.2657612747452178e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7809565074059933,
+      "retained": 12,
+      "score": 0.5202391268514983,
+      "current_scale": 0.5152887656033424,
+      "max_abs_current": 0.5152887656033424,
+      "total_filament_length": 18.61837174820065,
+      "final_population": true
+    }
+  ],
+  "history": [
+    {
+      "generation": 0,
+      "best_id": 3,
+      "best_score": 0.690250645674734
+    },
+    {
+      "generation": 1,
+      "best_id": 3,
+      "best_score": 0.690250645674734
+    },
+    {
+      "generation": 2,
+      "best_id": 3,
+      "best_score": 0.690250645674734
+    },
+    {
+      "generation": 3,
+      "best_id": 35,
+      "best_score": 0.741844663396638
+    },
+    {
+      "generation": 4,
+      "best_id": 35,
+      "best_score": 0.741844663396638
+    },
+    {
+      "generation": 5,
+      "best_id": 35,
+      "best_score": 0.741844663396638
+    },
+    {
+      "generation": 6,
+      "best_id": 35,
+      "best_score": 0.741844663396638
+    },
+    {
+      "generation": 7,
+      "best_id": 35,
+      "best_score": 0.741844663396638
+    },
+    {
+      "generation": 8,
+      "best_id": 35,
+      "best_score": 0.741844663396638
+    },
+    {
+      "generation": 9,
+      "best_id": 35,
+      "best_score": 0.741844663396638
+    },
+    {
+      "generation": 10,
+      "best_id": 35,
+      "best_score": 0.741844663396638
+    }
+  ],
+  "best_id": 35,
+  "checks": {
+    "rms_16_segments_grid8": 0.9999999999999997,
+    "rms_16_segments_grid12": 0.9943534746928557,
+    "rms_32_segments_grid8": 0.9999999999999994,
+    "rms_32_segments_grid12": 0.9945131173926909,
+    "sample_field_difference_16_vs_32": 0.0033274362806963386,
+    "max_abs_divergence_three_points": 9.02056762619452e-11,
+    "max_curl_magnitude_three_points": 8.879886640496848e-11,
+    "max_field_three_points": 0.8912700195593871
+  },
+  "validation": [
+    {
+      "configuration": "coil_16",
+      "seed": 11,
+      "dt": 0.02,
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.6666666666666666,
+        "escaped_fraction": 0.3333333333333333,
+        "mean_exit_time": 2.006091392241679,
+        "mean_energy_drift": -7.552537582484063e-17,
+        "maximum_relative_energy_drift": 2.4923374022197397e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8338409493534732,
+      "retained": 16
+    },
+    {
+      "configuration": "coil_32",
+      "seed": 11,
+      "dt": 0.02,
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.6666666666666666,
+        "escaped_fraction": 0.3333333333333333,
+        "mean_exit_time": 1.924273540422174,
+        "mean_energy_drift": -1.1800839972631342e-16,
+        "maximum_relative_energy_drift": 1.5860328923216525e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8270227950351812,
+      "retained": 16
+    },
+    {
+      "configuration": "uniform",
+      "seed": 11,
+      "dt": 0.02,
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.625,
+        "escaped_fraction": 0.375,
+        "mean_exit_time": 2.3483335063696957,
+        "mean_energy_drift": 5.475589747300943e-16,
+        "maximum_relative_energy_drift": 2.2657612747452178e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8451562662221589,
+      "retained": 15
+    },
+    {
+      "configuration": "spheromak",
+      "seed": 11,
+      "dt": 0.02,
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.6666666666666666,
+        "escaped_fraction": 0.3333333333333333,
+        "mean_exit_time": 2.0818330766433983,
+        "mean_energy_drift": -2.1241511950736413e-16,
+        "maximum_relative_energy_drift": 2.2657612747452178e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8401527563869499,
+      "retained": 16
+    },
+    {
+      "configuration": "coil_16",
+      "seed": 11,
+      "dt": 0.01,
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.6666666666666666,
+        "escaped_fraction": 0.3333333333333333,
+        "mean_exit_time": 2.00610839841578,
+        "mean_energy_drift": -6.372453585220924e-16,
+        "maximum_relative_energy_drift": 4.4182344857531744e-15,
+        "max_steps_executed": 400,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8338423665346483,
+      "retained": 16
+    },
+    {
+      "configuration": "coil_32",
+      "seed": 11,
+      "dt": 0.01,
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.6666666666666666,
+        "escaped_fraction": 0.3333333333333333,
+        "mean_exit_time": 1.924336566708353,
+        "mean_energy_drift": 1.5577108763873375e-16,
+        "maximum_relative_energy_drift": 3.5119299758550876e-15,
+        "max_steps_executed": 400,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8270280472256961,
+      "retained": 16
+    },
+    {
+      "configuration": "uniform",
+      "seed": 11,
+      "dt": 0.01,
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.625,
+        "escaped_fraction": 0.375,
+        "mean_exit_time": 2.3482358675587363,
+        "mean_energy_drift": 4.531522549490435e-16,
+        "maximum_relative_energy_drift": 3.172065784643305e-15,
+        "max_steps_executed": 400,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8451471125836315,
+      "retained": 15
+    },
+    {
+      "configuration": "spheromak",
+      "seed": 11,
+      "dt": 0.01,
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.6666666666666666,
+        "escaped_fraction": 0.3333333333333333,
+        "mean_exit_time": 2.0817148462688113,
+        "mean_energy_drift": -2.265761274745218e-16,
+        "maximum_relative_energy_drift": 3.85179416706687e-15,
+        "max_steps_executed": 400,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8401429038557343,
+      "retained": 16
+    },
+    {
+      "configuration": "coil_16",
+      "seed": 22,
+      "dt": 0.02,
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.6666666666666666,
+        "escaped_fraction": 0.3333333333333333,
+        "mean_exit_time": 2.3657394348437735,
+        "mean_energy_drift": 9.440671978105072e-17,
+        "maximum_relative_energy_drift": 2.8322015934315223e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8638116195703144,
+      "retained": 16
+    },
+    {
+      "configuration": "coil_32",
+      "seed": 22,
+      "dt": 0.02,
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.6666666666666666,
+        "escaped_fraction": 0.3333333333333333,
+        "mean_exit_time": 2.3608954567462845,
+        "mean_energy_drift": 1.6521175961683878e-16,
+        "maximum_relative_energy_drift": 1.925897083533435e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.863407954728857,
+      "retained": 16
+    },
+    {
+      "configuration": "uniform",
+      "seed": 22,
+      "dt": 0.02,
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.4166666666666667,
+        "escaped_fraction": 0.5833333333333334,
+        "mean_exit_time": 2.6946417307493067,
+        "mean_energy_drift": -1.8409310357304894e-16,
+        "maximum_relative_energy_drift": 2.4923374022197397e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8096352524009406,
+      "retained": 10
+    },
+    {
+      "configuration": "spheromak",
+      "seed": 22,
+      "dt": 0.02,
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.7083333333333334,
+        "escaped_fraction": 0.2916666666666667,
+        "mean_exit_time": 1.2751383215760796,
+        "mean_energy_drift": 4.720335989052548e-18,
+        "maximum_relative_energy_drift": 1.925897083533435e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8013121692815891,
+      "retained": 17
+    },
+    {
+      "configuration": "coil_16",
+      "seed": 22,
+      "dt": 0.01,
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.6666666666666666,
+        "escaped_fraction": 0.3333333333333333,
+        "mean_exit_time": 2.3656046389551246,
+        "mean_energy_drift": 1.368897436825236e-16,
+        "maximum_relative_energy_drift": 4.078370294541392e-15,
+        "max_steps_executed": 400,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8638003865795937,
+      "retained": 16
+    },
+    {
+      "configuration": "coil_32",
+      "seed": 22,
+      "dt": 0.01,
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.6666666666666666,
+        "escaped_fraction": 0.3333333333333333,
+        "mean_exit_time": 2.360768223388643,
+        "mean_energy_drift": -1.6049142362778623e-16,
+        "maximum_relative_energy_drift": 2.6056254659570012e-15,
+        "max_steps_executed": 400,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8633973519490535,
+      "retained": 16
+    },
+    {
+      "configuration": "uniform",
+      "seed": 22,
+      "dt": 0.01,
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.4166666666666667,
+        "escaped_fraction": 0.5833333333333334,
+        "mean_exit_time": 2.694596004986987,
+        "mean_energy_drift": 3.021015032993624e-16,
+        "maximum_relative_energy_drift": 2.832201593431523e-15,
+        "max_steps_executed": 400,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8096285840606022,
+      "retained": 10
+    },
+    {
+      "configuration": "spheromak",
+      "seed": 22,
+      "dt": 0.01,
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.7083333333333334,
+        "escaped_fraction": 0.2916666666666667,
+        "mean_exit_time": 1.2750633210679094,
+        "mean_energy_drift": 3.587455351679928e-16,
+        "maximum_relative_energy_drift": 5.09796286817674e-15,
+        "max_steps_executed": 400,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8013067004945351,
+      "retained": 17
+    },
+    {
+      "configuration": "coil_16",
+      "seed": 33,
+      "dt": 0.02,
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5416666666666666,
+        "escaped_fraction": 0.4583333333333333,
+        "mean_exit_time": 2.2509732950166548,
+        "mean_energy_drift": -5.664403186863046e-17,
+        "maximum_relative_energy_drift": 2.8322015934315223e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7995906900539916,
+      "retained": 13
+    },
+    {
+      "configuration": "coil_32",
+      "seed": 33,
+      "dt": 0.02,
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5416666666666666,
+        "escaped_fraction": 0.4583333333333333,
+        "mean_exit_time": 2.246065797690676,
+        "mean_energy_drift": -1.557710876387337e-16,
+        "maximum_relative_energy_drift": 2.2657612747452178e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7990283726520566,
+      "retained": 13
+    },
+    {
+      "configuration": "uniform",
+      "seed": 33,
+      "dt": 0.02,
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5416666666666666,
+        "escaped_fraction": 0.4583333333333333,
+        "mean_exit_time": 2.2546167731958473,
+        "mean_energy_drift": 2.7849982335409967e-16,
+        "maximum_relative_energy_drift": 2.4923374022197397e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8000081719286909,
+      "retained": 13
+    },
+    {
+      "configuration": "spheromak",
+      "seed": 33,
+      "dt": 0.02,
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5416666666666666,
+        "escaped_fraction": 0.4583333333333333,
+        "mean_exit_time": 2.1495171969607636,
+        "mean_energy_drift": -1.416100796715761e-17,
+        "maximum_relative_energy_drift": 2.2657612747452178e-15,
+        "max_steps_executed": 200,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7879655121517541,
+      "retained": 13
+    },
+    {
+      "configuration": "coil_16",
+      "seed": 33,
+      "dt": 0.01,
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5416666666666666,
+        "escaped_fraction": 0.4583333333333333,
+        "mean_exit_time": 2.250858305274248,
+        "mean_energy_drift": 1.9825411154020658e-16,
+        "maximum_relative_energy_drift": 3.85179416706687e-15,
+        "max_steps_executed": 400,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7995775141460076,
+      "retained": 13
+    },
+    {
+      "configuration": "coil_32",
+      "seed": 33,
+      "dt": 0.01,
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5416666666666666,
+        "escaped_fraction": 0.4583333333333333,
+        "mean_exit_time": 2.245934115439809,
+        "mean_energy_drift": 2.596184793978895e-16,
+        "maximum_relative_energy_drift": 3.5119299758550876e-15,
+        "max_steps_executed": 400,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7990132840608114,
+      "retained": 13
+    },
+    {
+      "configuration": "uniform",
+      "seed": 33,
+      "dt": 0.01,
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5416666666666666,
+        "escaped_fraction": 0.4583333333333333,
+        "mean_exit_time": 2.254585918567302,
+        "mean_energy_drift": -1.4633041566062866e-16,
+        "maximum_relative_energy_drift": 3.85179416706687e-15,
+        "max_steps_executed": 400,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.8000046365025034,
+      "retained": 13
+    },
+    {
+      "configuration": "spheromak",
+      "seed": 33,
+      "dt": 0.01,
+      "metrics": {
+        "particle_count": 24,
+        "retained_fraction": 0.5416666666666666,
+        "escaped_fraction": 0.4583333333333333,
+        "mean_exit_time": 2.14948736280204,
+        "mean_energy_drift": 1.4161007967157606e-16,
+        "maximum_relative_energy_drift": 3.5119299758550876e-15,
+        "max_steps_executed": 400,
+        "normalized_simulation_time": 4.0
+      },
+      "mean_residence_fraction": 0.7879620936544004,
+      "retained": 13
+    }
+  ],
+  "wall_seconds": 15.995018113000015,
+  "run_utc": "2026-12-20T00:28:41+00:00",
+  "environment": {
+    "python": "3.12.3",
+    "system": "Linux",
+    "machine": "x86_64"
+  }
+}

@@ -49,8 +49,10 @@ def boris_step(
     dt: float,
     magnetic_field: Field3,
     electric_field: Vector3 | None = None,
+    *,
+    field_domain_radius: float | None = None,
 ) -> tuple[Vector3, Vector3]:
-    """One Boris pusher step for dv/dt=(q/m)(E+v×B)."""
+    """Advance synchronous position/velocity using a predicted midpoint field."""
     if not isfinite(dt) or dt <= 0.0:
         raise ValueError("dt must be finite and positive")
     if not all(isfinite(value) for value in position + velocity):
@@ -62,7 +64,18 @@ def boris_step(
     if not all(isfinite(value) for value in electric):
         raise ValueError("electric_field must be finite")
 
-    b = magnetic_field(*position)
+    if field_domain_radius is not None and (
+        not isfinite(field_domain_radius) or field_domain_radius <= 0.0
+    ):
+        raise ValueError("field_domain_radius must be finite and positive")
+    midpoint = _add_scaled(position, velocity, 0.5 * dt)
+    if field_domain_radius is not None and speed(midpoint) >= field_domain_radius:
+        # A crossing step may predict outside the field's defined domain.
+        midpoint = tuple(
+            value * (field_domain_radius * (1.0 - 1.0e-12) / speed(midpoint))
+            for value in midpoint
+        )
+    b = magnetic_field(*midpoint)
     if not all(isfinite(value) for value in b):
         raise ValueError("magnetic_field must return finite values")
 
@@ -126,6 +139,7 @@ def simulate_particle(
             dt,
             magnetic_field,
             electric_field,
+            field_domain_radius=radius,
         )
         if speed(position) > radius:
             displacement = tuple(

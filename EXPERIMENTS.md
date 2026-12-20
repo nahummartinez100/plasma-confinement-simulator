@@ -1,5 +1,7 @@
 # Experimento: comparación equitativa de campos magnéticos
 
+> **Nota histórica (20-12-2026):** estos datos se calcularon con el integrador anterior, de primer orden en campos no uniformes. La búsqueda también favorecía arbitrariamente al campo uniforme. No interprete la candidata elegida como resultado imparcial; consulte `COIL_RESEARCH.md` para la auditoría posterior y los nuevos resultados.
+
 - **Fecha (UTC):** 2026-12-19T23:29:16+00:00
 - **Estado:** simulación numérica exploratoria; no es un descubrimiento ni una demostración de reactor.
 

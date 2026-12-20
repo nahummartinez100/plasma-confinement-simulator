@@ -1,4 +1,7 @@
 import math
+import json
+import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -195,6 +198,34 @@ class SpheromakFieldTests(unittest.TestCase):
 
 
 class ChargedParticleTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("node"), "Node.js is needed to execute browser JavaScript")
+    def test_browser_boris_matches_python_in_nonuniform_field(self):
+        from magconfine.particle_viewer_template import HTML_TEMPLATE
+        lines = HTML_TEMPLATE.splitlines()
+        cross = next(line for line in lines if line.startswith("function cross("))
+        boris = next(line for line in lines if line.startswith("function boris("))
+        script = """
+const document={getElementById:()=>({value:"1"})};
+function fieldAt(x,y,z){return [x,y,-2*z]}
+""" + cross + "\n" + boris + """
+let p={pos:[0.2,0.1,-0.15],vel:[0.3,0.2,0.1],qom:1};
+for(let i=0;i<100;i++)boris(p,0.005);
+console.log(JSON.stringify(p));
+"""
+        output = subprocess.run(
+            ["node", "-"], input=script, text=True, capture_output=True, check=True
+        )
+        result = json.loads(output.stdout)
+        position, velocity = (0.2, 0.1, -0.15), (0.3, 0.2, 0.1)
+        for _ in range(100):
+            position, velocity = boris_step(
+                position, velocity, 1, 0.005,
+                lambda x, y, z: (x, y, -2*z), field_domain_radius=1,
+            )
+        for actual, expected in zip(result["pos"] + result["vel"], position + velocity):
+            self.assertAlmostEqual(actual, expected, places=12)
+        self.assertAlmostEqual(speed(tuple(result["vel"])), speed((0.3, 0.2, 0.1)), places=12)
+
     def test_uniform_field_is_defined_and_divergence_free(self):
         field = UniformField(radius=1.0, central_field=2.0)
         self.assertEqual(field.cartesian(0.2, -0.3, 0.4), (0.0, 0.0, 2.0))
@@ -313,6 +344,42 @@ class ChargedParticleTests(unittest.TestCase):
             errors.append(math.dist(result.trajectory[-1], exact))
         self.assertGreater(errors[0] / errors[1], 3.5)
 
+    def test_nonuniform_field_converges_to_independent_rk4(self):
+        def field(x, y, z):
+            return (x, y, -2 * z)
+
+        def derivative(state):
+            x, y, z, vx, vy, vz = state
+            bx, by, bz = field(x, y, z)
+            return (vx, vy, vz, vy * bz - vz * by, vz * bx - vx * bz, vx * by - vy * bx)
+
+        def rk4(state, dt):
+            a = derivative(state)
+            b = derivative(tuple(v + dt * k / 2 for v, k in zip(state, a)))
+            c = derivative(tuple(v + dt * k / 2 for v, k in zip(state, b)))
+            d = derivative(tuple(v + dt * k for v, k in zip(state, c)))
+            return tuple(v + dt * (k1 + 2*k2 + 2*k3 + k4) / 6 for v, k1, k2, k3, k4 in zip(state, a, b, c, d))
+
+        initial = (0.2, 0.1, -0.15, 0.3, 0.2, 0.1)
+        reference = initial
+        for _ in range(2000):
+            reference = rk4(reference, 0.0005)
+        errors = []
+        for steps in (10, 20, 40):
+            position, velocity = initial[:3], initial[3:]
+            for _ in range(steps):
+                position, velocity = boris_step(position, velocity, 1.0, 1.0 / steps, field)
+            errors.append(math.sqrt(sum((a-b)**2 for a, b in zip(position + velocity, reference))))
+        self.assertGreater(errors[0] / errors[1], 3.5)
+        self.assertGreater(errors[1] / errors[2], 3.5)
+
+    def test_crossing_step_does_not_evaluate_field_outside_domain(self):
+        field = UniformField(radius=1.0, central_field=1.0)
+        particle = Particle((0.9999, 0.0, 0.0), (0.5, 0.0, 0.0), 1.0)
+        result = simulate_particle(particle, field.cartesian, 0.01, 2, 1.0)
+        self.assertTrue(result.departed)
+        self.assertLess(result.departure_time, 0.01)
+
 
 class ExperimentSchemaTests(unittest.TestCase):
     def test_full_retention_is_scored_as_full_censored_residence(self):
@@ -338,8 +405,13 @@ class ExperimentSchemaTests(unittest.TestCase):
         escaped_score = candidate_score(
             candidate, (exited,), escaped_metrics, dt=0.004, max_steps=1
         )
-        self.assertAlmostEqual(retained_score, 0.8488)
+        self.assertAlmostEqual(retained_score, 0.9)
         self.assertGreater(retained_score, escaped_score)
+        for kind, gradient in (("spheromak", 0.0), ("quadrupole", 1.0)):
+            self.assertEqual(
+                retained_score,
+                candidate_score(Candidate(kind, 1.0, 1.0, gradient), (retained,), retained_metrics, 0.004, 1),
+            )
 
     def test_experiment_metrics_are_normalized_and_reproducible(self):
         inside = Particle(
@@ -398,6 +470,7 @@ class ExperimentSchemaTests(unittest.TestCase):
             {item["candidate"]["field_strength"] for item in search_one["best"]},
             {1.0},
         )
+        self.assertEqual({item["candidate"]["radius"] for item in search_one["best"]}, {1.0})
 
     def test_independent_validation_uses_finer_steps_and_new_seeds(self):
         validation = independent_validation(

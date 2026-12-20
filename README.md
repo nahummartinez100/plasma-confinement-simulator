@@ -224,10 +224,53 @@ python scripts/build_experiment_report.py
 python -m unittest discover -s tests -v
 ```
 
-La comparación usa tres semillas, 24 partículas por semilla, volumen
+La comparación histórica usa tres semillas, 24 partículas por semilla, volumen
 esférico común, energía cinética inicial común, `|q/m|` común, campo RMS
 volumétrico normalizado y dos pasos temporales. Los datos se guardan en
 `results/equal_budget_comparison.json`; el informe está en `EXPERIMENTS.md`
-y en `docs/experiments/`. El optimizador mantiene el campo RMS fijo y cambia
-la familia analítica y el radio solamente. Estos resultados describen
-trayectorias de partículas individuales en modelos estáticos.
+y en `docs/experiments/`. Esos archivos conservan la versión anterior del
+integrador y una búsqueda cuya penalización favorecía al campo uniforme. No
+son una clasificación imparcial; véase la auditoría posterior.
+
+## Investigación con bobinas externas
+
+El informe [COIL_RESEARCH.md](COIL_RESEARCH.md) explica las correcciones,
+la búsqueda de 100 diseños de filamentos ideales, su comparación independiente
+y sus límites. Para reproducirla y abrir el visor local:
+
+```sh
+python -m unittest discover -s tests -v
+python scripts/run_coil_search.py
+python scripts/build_coil_viewer.py
+```
+
+Abra `docs/coil-designs/index.html`. La búsqueda usa un dominio y RMS comunes,
+pero no comprueba la energía total exterior ni la constructibilidad de las
+bobinas. No simula plasma colectivo ni demuestra viabilidad de un reactor.
+
+## Investigación evolutiva e historial
+
+Genera el panel público y el historial de experimentos con:
+
+```sh
+python scripts/build_research_archive.py
+python scripts/build_evolution_viewer.py
+```
+
+Consulta y compara las generaciones en `docs/research/`; allí se archivan
+copias descargables de los datos con hashes SHA-256 y su estado de validación.
+
+### SIMSOPT opcional
+
+El adaptador `magconfine/simsopt_bridge.py` convierte los lazos planos en
+curvas de Fourier y ofrece comparación de Biot–Savart con SIMSOPT. La
+dependencia no está instalada aquí, así que no hay resultados comparativos.
+En un entorno con los requisitos oficiales puedes ejecutar:
+
+```sh
+python scripts/run_simsopt_comparison.py
+```
+
+Si la importación falla, el comando informa el error y no sustituye el
+cálculo de SIMSOPT por el motor local. DESC no está integrado; sus usos y
+restricciones para equilibrio MHD se describen en `COIL_RESEARCH.md`.

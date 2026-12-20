@@ -38,14 +38,18 @@ section{padding:36px 0;border-top:1px solid var(--line)}.grid{display:grid;grid-
 <strong>Validación</strong><span>Pruebas analíticas en campo uniforme y medición de errores numéricos; aún no hay validación experimental.</span>
 <strong>Comparador</strong><span>Configuraciones esférica force-free y uniforme, parámetros ajustables y métricas normalizadas de partículas de prueba.</span>
 <strong>Optimización inicial</strong><span>Evolución diferencial limitada sobre esférico, uniforme y cuadrupolo local; exportación reproducible de resultados.</span>
+<strong>Exploración evolutiva</strong><span>100 configuraciones de tres filamentos externos; datos históricos, generaciones y visor comparativo. Resultado preliminar de partículas individuales; la validación con SIMSOPT aún no pudo ejecutarse.</span>
 </div></section>
 <section><h2>Próximos objetivos</h2><ul class="muted">
 <li>Contrastar equilibrios con un solver independiente y casos publicados.</li>
+<li>Ejecutar la comparación del campo de bobinas con SIMSOPT en un entorno que cumpla sus dependencias.</li>
 <li>Ampliar la muestra de partículas y repetir con más semillas independientes.</li>
 <li>Contrastar trayectorias con otro integrador y medir sensibilidad a resolución.</li>
-<li>Incorporar equilibrio MHD con presión y análisis de estabilidad antes de evaluar conceptos de reactor.</li>
+<li>Verificar topología admisible e integrar un equilibrio MHD con presión mediante DESC u otro solver antes de evaluar estabilidad.</li>
 <li>Incorporar progresivamente física colectiva, colisiones y modelos MHD verificados.</li>
 </ul></section>
+<section><h2>Investigación evolutiva</h2><p>Una búsqueda preliminar evaluó 100 geometrías de filamentos externos. Explora la evolución, compara dos diseños y visualiza las bobinas, el campo calculado y órbitas de ejemplo. Ninguna de estas medidas prueba confinamiento colectivo ni construcción práctica.</p><a class="button" href="research/">Abrir la investigación evolutiva</a> <a href="research/archive.html">Historial descargable</a></section>
+<div class="notice"><b>Aviso sobre el experimento histórico siguiente:</b> la búsqueda favorecía arbitrariamente al campo uniforme y el integrador anterior tenía error de primer orden en campos variables. Sus resultados se conservan como antecedentes, no como una clasificación imparcial.</div>
 <!-- EXPERIMENTS_SECTION_START -->
 <section id="experimentos-cientificos"><h2>Experimentos científicos</h2>
 <p>Comparación reproducible del 2026-12-19: misma esfera de radio 1.0, campo RMS 1.0, energía y velocidad iniciales iguales, 72 partículas y horizonte 4.0.</p>

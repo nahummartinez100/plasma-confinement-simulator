@@ -1,4 +1,4 @@
-"""Small reproducible differential-evolution search for test-particle fields."""
+"""Legacy reproducible search across analytic test-particle field families."""
 
 from __future__ import annotations
 
@@ -142,7 +142,7 @@ def candidate_score(
     dt: float,
     max_steps: int,
 ) -> float:
-    """Score censored residence, retention, volume proxy and numeric drift."""
+    """Score residence and retention without arbitrary family penalties."""
     items = tuple(results)
     if not items:
         raise ValueError("at least one particle result is required")
@@ -160,18 +160,10 @@ def candidate_score(
         for item in items
     ) / len(items) / horizon
     retention = metrics.retained_fraction
-    energy_penalty = (candidate.radius / PARAMETER_BOUNDS["radius"][1]) ** 3
-    complexity = {
-        "uniform": 0.0,
-        "spheromak": 0.75,
-        "quadrupole": 0.35,
-    }[candidate.kind]
     numeric_penalty = min(metrics.maximum_relative_energy_drift, 0.25)
     score = (
         0.65 * retention
         + 0.25 * mean_residence_fraction
-        - 0.10 * energy_penalty
-        - 0.04 * complexity
         - 0.01 * numeric_penalty
     )
     return score
@@ -179,10 +171,9 @@ def candidate_score(
 
 def random_candidate(rng: random.Random) -> Candidate:
     kind = rng.choice(KIND_BOUNDS)
-    radius = rng.uniform(*PARAMETER_BOUNDS["radius"])
     return Candidate(
         kind=kind,
-        radius=radius,
+        radius=1.0,
         field_strength=1.0,
         gradient=1.0 if kind == "quadrupole" else 0.0,
     )
@@ -195,7 +186,7 @@ def differential_evolution(
     generations: int = 8,
     evaluator: Callable[[Candidate], CandidateResult] = evaluate_candidate,
 ) -> dict:
-    """Run a bounded differential-evolution search and record every evaluation."""
+    """Run the legacy categorical search at a fixed comparison radius."""
     if population_size < 4:
         raise ValueError("population_size must be at least 4")
     if generations < 1:
@@ -209,25 +200,10 @@ def differential_evolution(
     for generation in range(generations):
         next_evaluated = []
         for index, target in enumerate(evaluated):
-            choices = [item for item in range(population_size) if item != index]
-            a, b, c = rng.sample(choices, 3)
-            base = evaluated[a].candidate
-            parent_a = evaluated[b].candidate
-            parent_c = evaluated[c].candidate
-
             kind = target.candidate.kind
             if rng.random() < 0.25:
                 kind = rng.choice(KIND_BOUNDS)
-            radius = min(
-                PARAMETER_BOUNDS["radius"][1],
-                max(
-                    PARAMETER_BOUNDS["radius"][0],
-                    base.radius
-                    + 0.45
-                    * (parent_a.radius - parent_c.radius)
-                    + rng.uniform(-0.04, 0.04),
-                ),
-            )
+            radius = 1.0
             field_strength = 1.0
             gradient = 1.0 if kind == "quadrupole" else 0.0
             trial = Candidate(
@@ -268,12 +244,11 @@ def differential_evolution(
             "max_steps": 1000,
             "speed": 0.35,
             "charge_to_mass": 2.0,
-            "radius_bounds": list(PARAMETER_BOUNDS["radius"]),
+            "radius_bounds": [1.0, 1.0],
             "field_budget": "equal volume-averaged RMS |B| = 1",
             "objective": (
                 "0.65*retained_fraction + 0.25*censored_mean_residence_fraction "
-                "- 0.10*relative_magnetic_energy_proxy "
-                "- 0.04*complexity_penalty - 0.01*numeric_drift_penalty"
+                "- 0.01*numeric_drift_penalty"
             ),
         },
         "history": history,
@@ -298,7 +273,7 @@ def differential_evolution(
             "This search uses analytic fields and test particles only.",
             "The spheromak is a force-free benchmark, not a complete reactor equilibrium.",
             "The quadrupole is a local vacuum-field model, not a coil design or MHD equilibrium.",
-            "Search varies analytic field family and radius only; there are no continuous shape variables or coil-current variables.",
+            "Search varies analytic field family only at a fixed radius; there are no continuous shape variables or coil-current variables.",
             "The score normalizes only the declared particle protocol; it does not include reactor power, radiation, materials, stability, or coils.",
         ],
     }
