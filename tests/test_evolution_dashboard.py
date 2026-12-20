@@ -122,6 +122,12 @@ class EvolutionDashboardTests(unittest.TestCase):
                 shutil.copyfile(ROOT / "results" / name, results / name)
             old_bytes = b'{"historical":true}\n'
             old_artifact.write_bytes(old_bytes)
+            comparison_snapshot = research / "data" / "equal_budget_comparison.json"
+            optimization_snapshot = research / "data" / "optimization.json"
+            shutil.copyfile(results / "equal_budget_comparison.json", comparison_snapshot)
+            shutil.copyfile(results / "optimization.json", optimization_snapshot)
+            comparison_bytes = comparison_snapshot.read_bytes()
+            optimization_bytes = optimization_snapshot.read_bytes()
             previous = {
                 "id": "preserved-historical-run",
                 "date_utc": "2020-01-01T00:00:00+00:00",
@@ -139,14 +145,52 @@ class EvolutionDashboardTests(unittest.TestCase):
                     }
                 },
             }
+            comparison_result = json.loads(
+                (results / "equal_budget_comparison.json").read_text()
+            )
+            previous_comparison = {
+                "id": "equal-budget-analytic-fields-20261219",
+                "date_utc": comparison_result["date_utc"],
+                "simulator_version": "legacy",
+                "validation_status": "historical",
+                "parameters": comparison_result["protocol"],
+                "configurations": [],
+                "results": comparison_result["summary"],
+                "validation": comparison_result["field_equation_checks"],
+                "known_limitations": ["preserve"],
+                "artifacts": {
+                    "comparison": {
+                        "url": "data/equal_budget_comparison.json",
+                        "sha256": hashlib.sha256(comparison_snapshot.read_bytes()).hexdigest(),
+                    },
+                    "optimizer": {
+                        "url": "data/optimization.json",
+                        "sha256": hashlib.sha256(optimization_snapshot.read_bytes()).hexdigest(),
+                    },
+                },
+            }
             research.mkdir(parents=True, exist_ok=True)
             (research / "experiments.json").write_text(json.dumps({
                 "schema_version": 1,
-                "experiments": [previous],
+                "experiments": [previous, previous_comparison],
             }))
 
             first = build_research_archive(root)
             self.assertIn(previous, first["experiments"])
+            preserved_comparison = next(
+                item for item in first["experiments"]
+                if item["id"] == previous_comparison["id"]
+            )
+            self.assertEqual(preserved_comparison["simulator_version"], "desconocida (no registrada en los datos de la ejecución)")
+            self.assertEqual(
+                preserved_comparison["artifacts"]["comparison"]["url"],
+                "data/equal_budget_comparison.json",
+            )
+            self.assertEqual(
+                sum(item["id"].startswith("equal-budget-analytic-fields-")
+                    for item in first["experiments"]),
+                1,
+            )
             coil_first = next(
                 item for item in first["experiments"]
                 if item["id"].startswith("external-filament-evolution-")
@@ -169,15 +213,42 @@ class EvolutionDashboardTests(unittest.TestCase):
             coil_result = json.loads((results / "coil_search.json").read_text())
             coil_result["run_utc"] = "2026-12-20T01:00:00+00:00"
             (results / "coil_search.json").write_text(json.dumps(coil_result))
+            comparison_result["date_utc"] = "2026-12-20T01:01:00+00:00"
+            (results / "equal_budget_comparison.json").write_text(
+                json.dumps(comparison_result)
+            )
             second = build_research_archive(root)
             coil_runs = [
                 item for item in second["experiments"]
                 if item["id"].startswith("external-filament-evolution-")
             ]
             self.assertEqual(len(coil_runs), 2)
+            comparison_runs = [
+                item for item in second["experiments"]
+                if item["id"].startswith("equal-budget-analytic-fields-")
+            ]
+            self.assertEqual(len(comparison_runs), 2)
+            self.assertNotEqual(
+                comparison_runs[0]["artifacts"]["comparison"]["url"],
+                comparison_runs[1]["artifacts"]["comparison"]["url"],
+            )
             self.assertIn(previous, second["experiments"])
+            self.assertTrue(any(
+                item["id"] == previous_comparison["id"]
+                for item in second["experiments"]
+            ))
             self.assertEqual(coil_snapshot.read_bytes(), snapshot_bytes)
             self.assertEqual(old_artifact.read_bytes(), old_bytes)
+            self.assertEqual(comparison_snapshot.read_bytes(), comparison_bytes)
+            self.assertEqual(optimization_snapshot.read_bytes(), optimization_bytes)
+            added_comparison = next(
+                item for item in comparison_runs
+                if item["id"] != previous_comparison["id"]
+            )
+            added_artifact = research / added_comparison["artifacts"]["comparison"]["url"]
+            self.assertTrue(added_artifact.is_file())
+            third = build_research_archive(root)
+            self.assertEqual(len(third["experiments"]), len(second["experiments"]))
 
 
 if __name__ == "__main__":

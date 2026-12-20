@@ -30,26 +30,28 @@ def _snapshot(root: Path, experiment_id: str, source: Path) -> dict[str, str]:
     return {"url": relative.as_posix(), "sha256": digest(target)}
 
 
-def _run_id(prefix: str, run_utc: str, source: Path) -> str:
+def _run_id(prefix: str, run_utc: str, sources: dict[str, Path]) -> str:
     try:
         stamp = datetime.fromisoformat(run_utc.replace("Z", "+00:00")).strftime(
             "%Y%m%dT%H%M%SZ"
         )
     except ValueError:
         stamp = "unknown-date"
-    return f"{prefix}-{stamp}-{digest(source)[:10]}"
+    fingerprint = hashlib.sha256(
+        "".join(f"{name}:{digest(path)};" for name, path in sorted(sources.items())).encode()
+    ).hexdigest()[:10]
+    return f"{prefix}-{stamp}-{fingerprint}"
 
 
 def _already_archived(
-    experiments: list[dict], prefix: str, run_utc: str, source: Path
+    experiments: list[dict], prefix: str, run_utc: str, sources: dict[str, Path]
 ) -> bool:
-    source_digest = digest(source)
     return any(
         entry.get("id", "").startswith(prefix)
         and entry.get("date_utc") == run_utc
-        and any(
-            artifact.get("sha256") == source_digest
-            for artifact in entry.get("artifacts", {}).values()
+        and all(
+            entry.get("artifacts", {}).get(name, {}).get("sha256") == digest(path)
+            for name, path in sources.items()
         )
         for entry in experiments
     )
@@ -57,7 +59,7 @@ def _already_archived(
 
 def _coil_record(root: Path, data: dict, source: Path, prefix: str) -> dict:
     run_utc = data.get("run_utc") or "fecha no registrada"
-    experiment_id = _run_id(prefix, run_utc, source)
+    experiment_id = _run_id(prefix, run_utc, {"search": source})
     best = data["evaluations"][data["best_id"]]
     generations = max(
         (row.get("generation", -1) for row in data["history"]),
@@ -99,9 +101,42 @@ def _coil_record(root: Path, data: dict, source: Path, prefix: str) -> dict:
     }
 
 
+def _comparison_record(
+    root: Path,
+    comparison: dict,
+    comparison_source: Path,
+    optimization_source: Path,
+) -> dict:
+    sources = {
+        "comparison": comparison_source,
+        "optimizer": optimization_source,
+    }
+    run_utc = comparison.get("date_utc") or "fecha no registrada"
+    experiment_id = _run_id("equal-budget-analytic-fields", run_utc, sources)
+    return {
+        "id": experiment_id,
+        "date_utc": run_utc,
+        "simulator_version": UNKNOWN_VERSION,
+        "validation_status": "preliminar; historial de comparación de campos analíticos",
+        "parameters": comparison["protocol"],
+        "configurations": ["uniform", "spheromak", "quadrupole"],
+        "results": comparison["summary"],
+        "validation": comparison["field_equation_checks"],
+        "known_limitations": [
+            "Historical first-order field sampling; preserve as historical evidence only.",
+            "Only three paired seeds and test particles; no collective plasma.",
+            "Equal RMS is not equal external coil engineering cost.",
+        ],
+        "artifacts": {
+            name: _snapshot(root, experiment_id, source)
+            for name, source in sources.items()
+        },
+    }
+
+
 def _repair_unrecorded_versions(root: Path, experiments: list[dict]) -> None:
     for experiment in experiments:
-        if experiment.get("id") == "equal-budget-analytic-fields-20261219":
+        if experiment.get("id", "").startswith("equal-budget-analytic-fields-"):
             experiment["simulator_version"] = UNKNOWN_VERSION
         for artifact in experiment.get("artifacts", {}).values():
             path = root / "docs" / "research" / artifact.get("url", "")
@@ -139,40 +174,34 @@ def build(root: Path = ROOT) -> dict:
         experiments = []
         registry = {"schema_version": 1, "experiments": experiments}
 
-    if not any(entry.get("id") == "equal-budget-analytic-fields-20261219"
-               for entry in experiments):
-        experiments.append({
-            "id": "equal-budget-analytic-fields-20261219",
-            "date_utc": data["comparison"]["date_utc"],
-            "simulator_version": UNKNOWN_VERSION,
-            "validation_status": "preliminary; historical integrator and optimizer score limitations",
-            "parameters": data["comparison"]["protocol"],
-            "configurations": ["uniform", "spheromak", "quadrupole"],
-            "results": data["comparison"]["summary"],
-            "validation": data["comparison"]["field_equation_checks"],
-            "known_limitations": [
-                "Historical first-order field sampling; preserve as historical evidence only.",
-                "Only three paired seeds and test particles; no collective plasma.",
-                "Equal RMS is not equal external coil engineering cost.",
-            ],
-            "artifacts": {
-                "comparison": {
-                    "url": "data/equal_budget_comparison.json",
-                    "sha256": digest(sources["comparison"]),
-                },
-                "optimizer": {
-                    "url": "data/optimization.json",
-                    "sha256": digest(sources["optimization"]),
-                },
-            },
-        })
+    comparison_run_utc = data["comparison"].get("date_utc") or "fecha no registrada"
+    comparison_sources = {
+        "comparison": sources["comparison"],
+        "optimizer": sources["optimization"],
+    }
+    if not _already_archived(
+        experiments,
+        "equal-budget-analytic-fields-",
+        comparison_run_utc,
+        comparison_sources,
+    ):
+        experiments.append(
+            _comparison_record(
+                root,
+                data["comparison"],
+                sources["comparison"],
+                sources["optimization"],
+            )
+        )
 
     for key, prefix in (
         ("coil", "external-filament-evolution"),
         ("pilot", "external-filament-pilot"),
     ):
         run_utc = data[key].get("run_utc") or "fecha no registrada"
-        if not _already_archived(experiments, prefix, run_utc, sources[key]):
+        if not _already_archived(
+            experiments, prefix, run_utc, {"search": sources[key]}
+        ):
             experiments.append(_coil_record(root, data[key], sources[key], prefix))
 
     _repair_unrecorded_versions(root, experiments)
