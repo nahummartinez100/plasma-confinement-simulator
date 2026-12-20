@@ -7,7 +7,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from magconfine import __version__
 from magconfine.evolution_viewer_template import EVOLUTION_VIEWER
 
 
@@ -16,7 +15,6 @@ def main() -> None:
     if not source.exists():
         raise FileNotFoundError("Run scripts/run_coil_search.py first")
     data = json.loads(source.read_text(encoding="utf-8"))
-    data["simulator_version"] = __version__
     target = ROOT / "docs" / "research" / "index.html"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(

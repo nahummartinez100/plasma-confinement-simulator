@@ -88,6 +88,11 @@ optimiza directamente compacidad ni coste.
 
 ## Primera búsqueda y comprobación reservada
 
+Los JSON guardados de esta búsqueda y del piloto no registran una versión del
+simulador. Por ello, el historial y el visor indican **versión desconocida**;
+no atribuyen retrospectivamente la versión actual del código a una ejecución
+anterior.
+
 Se evaluaron **100 diseños distintos**: 10 iniciales y 10 generaciones de
 9 descendientes cada una. Ninguno falló los filtros implementados; los 90
 que no están en la población final no son necesariamente físicamente

@@ -1,13 +1,16 @@
+import hashlib
 import json
 import os
 import shutil
 import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
 from magconfine.evolution_viewer_template import EVOLUTION_VIEWER
 from magconfine.coils import Coil, CoilField
 from magconfine.particles import Particle, simulate_particle
+from scripts.build_research_archive import build as build_research_archive
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -68,12 +71,113 @@ class EvolutionDashboardTests(unittest.TestCase):
         if not manifest_path.exists():
             self.skipTest("Run scripts/build_research_archive.py first")
         manifest = json.loads(manifest_path.read_text())
-        self.assertEqual(len(manifest["experiments"]), 2)
+        self.assertGreaterEqual(len(manifest["experiments"]), 3)
+        pilot = next(
+            experiment for experiment in manifest["experiments"]
+            if experiment["id"].startswith("external-filament-pilot-")
+        )
+        unknown = "desconocida (no registrada en los datos de la ejecución)"
+        self.assertEqual(pilot["simulator_version"], unknown)
+        self.assertEqual(pilot["results"]["training_particles"], 8)
+        search = next(
+            experiment for experiment in manifest["experiments"]
+            if experiment["id"].startswith("external-filament-evolution-")
+        )
+        self.assertEqual(search["simulator_version"], unknown)
+        historical = next(
+            experiment for experiment in manifest["experiments"]
+            if experiment["id"] == "equal-budget-analytic-fields-20261219"
+        )
+        self.assertEqual(historical["simulator_version"], unknown)
         for experiment in manifest["experiments"]:
             self.assertIn("validation_status", experiment)
             self.assertTrue(experiment["known_limitations"])
             for artifact in experiment["artifacts"].values():
                 self.assertEqual(len(artifact["sha256"]), 64)
+                artifact_path = ROOT / "docs" / "research" / artifact["url"]
+                self.assertTrue(artifact_path.is_file())
+                self.assertEqual(
+                    hashlib.sha256(artifact_path.read_bytes()).hexdigest(),
+                    artifact["sha256"],
+                )
+        self.assertIn(
+            "versión no registrada",
+            (ROOT / "docs" / "research" / "index.html").read_text(),
+        )
+
+    def test_archive_preserves_prior_runs_and_does_not_overwrite_snapshots(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            results = root / "results"
+            research = root / "docs" / "research"
+            old_artifact = research / "data" / "legacy" / "result.json"
+            results.mkdir(parents=True)
+            old_artifact.parent.mkdir(parents=True)
+            for name in (
+                "coil_search.json",
+                "coil_search_pilot.json",
+                "equal_budget_comparison.json",
+                "optimization.json",
+            ):
+                shutil.copyfile(ROOT / "results" / name, results / name)
+            old_bytes = b'{"historical":true}\n'
+            old_artifact.write_bytes(old_bytes)
+            previous = {
+                "id": "preserved-historical-run",
+                "date_utc": "2020-01-01T00:00:00+00:00",
+                "simulator_version": "unknown",
+                "validation_status": "historical",
+                "parameters": {},
+                "configurations": [],
+                "results": {},
+                "validation": {},
+                "known_limitations": ["preserve"],
+                "artifacts": {
+                    "data": {
+                        "url": "data/legacy/result.json",
+                        "sha256": hashlib.sha256(old_bytes).hexdigest(),
+                    }
+                },
+            }
+            research.mkdir(parents=True, exist_ok=True)
+            (research / "experiments.json").write_text(json.dumps({
+                "schema_version": 1,
+                "experiments": [previous],
+            }))
+
+            first = build_research_archive(root)
+            self.assertIn(previous, first["experiments"])
+            coil_first = next(
+                item for item in first["experiments"]
+                if item["id"].startswith("external-filament-evolution-")
+            )
+            coil_snapshot = research / coil_first["artifacts"]["search"]["url"]
+            snapshot_bytes = coil_snapshot.read_bytes()
+            self.assertEqual(old_artifact.read_bytes(), old_bytes)
+            repeated = build_research_archive(root)
+            self.assertEqual(
+                sum(item["id"].startswith("external-filament-pilot-")
+                    for item in repeated["experiments"]),
+                1,
+            )
+            self.assertEqual(
+                sum(item["id"].startswith("external-filament-evolution-")
+                    for item in repeated["experiments"]),
+                1,
+            )
+
+            coil_result = json.loads((results / "coil_search.json").read_text())
+            coil_result["run_utc"] = "2026-12-20T01:00:00+00:00"
+            (results / "coil_search.json").write_text(json.dumps(coil_result))
+            second = build_research_archive(root)
+            coil_runs = [
+                item for item in second["experiments"]
+                if item["id"].startswith("external-filament-evolution-")
+            ]
+            self.assertEqual(len(coil_runs), 2)
+            self.assertIn(previous, second["experiments"])
+            self.assertEqual(coil_snapshot.read_bytes(), snapshot_bytes)
+            self.assertEqual(old_artifact.read_bytes(), old_bytes)
 
 
 if __name__ == "__main__":

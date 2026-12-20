@@ -4,7 +4,7 @@
     {
       "id": "equal-budget-analytic-fields-20261219",
       "date_utc": "2026-12-19T23:29:16+00:00",
-      "simulator_version": "unversioned historical snapshot",
+      "simulator_version": "desconocida (no registrada en los datos de la ejecución)",
       "validation_status": "preliminary; superseded integrator; optimizer family score biased",
       "parameters": {
         "charge_to_mass_magnitude": 2.0,
@@ -129,9 +129,71 @@
       }
     },
     {
+      "id": "external-filament-pilot-20261220T001935Z-ecebfd6d24",
+      "date_utc": "2026-12-20T00:19:35+00:00",
+      "simulator_version": "desconocida (no registrada en los datos de la ejecución)",
+      "validation_status": "piloto preliminar; población y muestra pequeñas; no valida generalización",
+      "parameters": {
+        "seed": 2027,
+        "population_size": 4,
+        "generations": 2,
+        "coils_per_design": 3,
+        "segments_training": 16,
+        "segments_validation": 32,
+        "domain_radius": 1.0,
+        "target_volume_rms": 1.0,
+        "training_seed": 2026,
+        "particles": 8,
+        "horizon": 2.0,
+        "dt": 0.02,
+        "validation_seeds": [
+          11,
+          22
+        ],
+        "validation_dt": [
+          0.02,
+          0.01
+        ]
+      },
+      "configurations": [
+        {
+          "kind": "three external planar circular filaments",
+          "best_id": 1
+        }
+      ],
+      "results": {
+        "evaluated_designs": 10,
+        "generations_including_initial": 3,
+        "best_design_id": 1,
+        "training_retained": 8,
+        "training_particles": 8,
+        "validation_rows": 8
+      },
+      "validation": {
+        "rms_16_segments_grid8": 1.0,
+        "rms_16_segments_grid12": 0.9934373450281815,
+        "rms_32_segments_grid8": 1.0000000000000002,
+        "rms_32_segments_grid12": 0.9935140096351724,
+        "sample_field_difference_16_vs_32": 0.006238612169518491
+      },
+      "known_limitations": [
+        "The pilot uses a small population and only eight training particles.",
+        "RMS normalization applies only inside the unit sphere; field energy outside is not modeled.",
+        "The score does not optimize coil size, total wire length, or engineering cost.",
+        "Test-particle retention is not collective-plasma energy confinement.",
+        "SIMSOPT is not installed in the execution environment."
+      ],
+      "artifacts": {
+        "search": {
+          "url": "data/external-filament-pilot-20261220T001935Z-ecebfd6d24/coil_search_pilot.json",
+          "sha256": "ecebfd6d2424e42e52d2764a06df9db78915cfdc6ccbb90966c135fad3dcf05c"
+        }
+      }
+    },
+    {
       "id": "external-filament-evolution-20261220",
       "date_utc": "2026-12-20T00:28:41+00:00",
-      "simulator_version": "0.2.0-dev",
+      "simulator_version": "desconocida (no registrada en los datos de la ejecución)",
       "validation_status": "preliminary; internal numerical checks; SIMSOPT not run",
       "parameters": {
         "seed": 2027,

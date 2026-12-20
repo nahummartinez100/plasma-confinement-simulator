@@ -1,100 +1,197 @@
-"""Build a static experiment registry and downloadable archival copies."""
+"""Build an append-only experiment registry and downloadable snapshots."""
 from __future__ import annotations
 
 import hashlib
 import json
 import shutil
 import sys
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from magconfine import __version__
+
+UNKNOWN_VERSION = "desconocida (no registrada en los datos de la ejecución)"
 
 
 def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def main() -> None:
-    destination = ROOT / "docs" / "research"
-    data_dir = destination / "data"
-    data_dir.mkdir(parents=True, exist_ok=True)
-    coil_path = ROOT / "results" / "coil_search.json"
-    comparison_path = ROOT / "results" / "equal_budget_comparison.json"
-    optimization_path = ROOT / "results" / "optimization.json"
-    coil = json.loads(coil_path.read_text(encoding="utf-8"))
-    comparison = json.loads(comparison_path.read_text(encoding="utf-8"))
-    optimization = json.loads(optimization_path.read_text(encoding="utf-8"))
-    artifacts = {}
-    for source in (coil_path, comparison_path, optimization_path):
-        target = data_dir / source.name
+def _snapshot(root: Path, experiment_id: str, source: Path) -> dict[str, str]:
+    relative = Path("data") / experiment_id / source.name
+    target = root / "docs" / "research" / relative
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if target.exists():
+        if digest(target) != digest(source):
+            raise FileExistsError(f"Refusing to overwrite archived artifact: {target}")
+    else:
         shutil.copyfile(source, target)
-        artifacts[source.name] = {"url": f"data/{source.name}", "sha256": digest(source)}
+    return {"url": relative.as_posix(), "sha256": digest(target)}
 
-    best = coil["evaluations"][coil["best_id"]]
-    candidates = ("uniform", "spheromak", "quadrupole")
-    registry = {
-        "schema_version": 1,
-        "experiments": [
-            {
-                "id": "equal-budget-analytic-fields-20261219",
-                "date_utc": comparison["date_utc"],
-                "simulator_version": "unversioned historical snapshot",
-                "validation_status": "preliminary; superseded integrator; optimizer family score biased",
-                "parameters": comparison["protocol"],
-                "configurations": list(candidates),
-                "results": comparison["summary"],
-                "validation": comparison["field_equation_checks"],
-                "known_limitations": [
-                    "Historical first-order field sampling; preserve as historical evidence only.",
-                    "Only three paired seeds and test particles; no collective plasma.",
-                    "Equal RMS is not equal external coil engineering cost.",
-                ],
-                "artifacts": {
-                    "comparison": artifacts["equal_budget_comparison.json"],
-                    "optimizer": artifacts["optimization.json"],
-                },
-            },
-            {
-                "id": "external-filament-evolution-20261220",
-                "date_utc": coil["run_utc"],
-                "simulator_version": coil.get("simulator_version", __version__),
-                "validation_status": "preliminary; internal numerical checks; SIMSOPT not run",
-                "parameters": coil["protocol"],
-                "configurations": [
-                    {"kind": "three external planar circular filaments", "best_id": coil["best_id"]},
-                    "uniform reference",
-                    "force-free spherical reference",
-                ],
-                "results": {
-                    "evaluated_designs": len(coil["evaluations"]),
-                    "generations_including_initial": len(coil["history"]),
-                    "best_design_id": best["id"],
-                    "training_retained": best["retained"],
-                    "training_particles": best["metrics"]["particle_count"],
-                    "independent_validation_rows": len(coil["validation"]),
-                },
-                "validation": coil["checks"],
-                "known_limitations": [
-                    "Three planar loops only; no free-space coil routes or coil engineering constraints.",
-                    "RMS normalization applies only inside the unit sphere; field energy outside is not modeled.",
-                    "The score does not optimize coil size, total wire length, or engineering cost.",
-                    "Validation seeds were used in earlier project studies and are not fully blind.",
-                    "Test-particle retention is not collective-plasma energy confinement.",
-                    "SIMSOPT is not installed in the execution environment.",
-                ],
-                "artifacts": {"search": artifacts["coil_search.json"]},
-            },
+
+def _run_id(prefix: str, run_utc: str, source: Path) -> str:
+    try:
+        stamp = datetime.fromisoformat(run_utc.replace("Z", "+00:00")).strftime(
+            "%Y%m%dT%H%M%SZ"
+        )
+    except ValueError:
+        stamp = "unknown-date"
+    return f"{prefix}-{stamp}-{digest(source)[:10]}"
+
+
+def _already_archived(
+    experiments: list[dict], prefix: str, run_utc: str, source: Path
+) -> bool:
+    source_digest = digest(source)
+    return any(
+        entry.get("id", "").startswith(prefix)
+        and entry.get("date_utc") == run_utc
+        and any(
+            artifact.get("sha256") == source_digest
+            for artifact in entry.get("artifacts", {}).values()
+        )
+        for entry in experiments
+    )
+
+
+def _coil_record(root: Path, data: dict, source: Path, prefix: str) -> dict:
+    run_utc = data.get("run_utc") or "fecha no registrada"
+    experiment_id = _run_id(prefix, run_utc, source)
+    best = data["evaluations"][data["best_id"]]
+    generations = max(
+        (row.get("generation", -1) for row in data["history"]),
+        default=-1,
+    ) + 1
+    return {
+        "id": experiment_id,
+        "date_utc": run_utc,
+        "simulator_version": data.get("simulator_version") or UNKNOWN_VERSION,
+        "validation_status": (
+            "piloto preliminar; población y muestra pequeñas; no valida "
+            "generalización"
+            if prefix.endswith("pilot")
+            else "preliminar; comprobaciones numéricas internas; SIMSOPT no ejecutado"
+        ),
+        "parameters": data["protocol"],
+        "configurations": [
+            {"kind": "three external planar circular filaments", "best_id": best["id"]}
         ],
+        "results": {
+            "evaluated_designs": len(data["evaluations"]),
+            "generations_including_initial": generations,
+            "best_design_id": best["id"],
+            "training_retained": best["retained"],
+            "training_particles": best["metrics"]["particle_count"],
+            "validation_rows": len(data.get("validation", [])),
+        },
+        "validation": data.get("checks", {}),
+        "known_limitations": [
+            "The pilot uses a small population and only eight training particles."
+            if prefix.endswith("pilot")
+            else "Three planar loops only; no free-space coil routes or coil engineering constraints.",
+            "RMS normalization applies only inside the unit sphere; field energy outside is not modeled.",
+            "The score does not optimize coil size, total wire length, or engineering cost.",
+            "Test-particle retention is not collective-plasma energy confinement.",
+            "SIMSOPT is not installed in the execution environment.",
+        ],
+        "artifacts": {"search": _snapshot(root, experiment_id, source)},
     }
+
+
+def _repair_unrecorded_versions(root: Path, experiments: list[dict]) -> None:
+    for experiment in experiments:
+        if experiment.get("id") == "equal-budget-analytic-fields-20261219":
+            experiment["simulator_version"] = UNKNOWN_VERSION
+        for artifact in experiment.get("artifacts", {}).values():
+            path = root / "docs" / "research" / artifact.get("url", "")
+            if path.is_file() and path.suffix == ".json":
+                try:
+                    saved_result = json.loads(path.read_text(encoding="utf-8"))
+                except (UnicodeDecodeError, json.JSONDecodeError):
+                    continue
+                if "evaluations" in saved_result and not saved_result.get(
+                    "simulator_version"
+                ):
+                    experiment["simulator_version"] = UNKNOWN_VERSION
+                    break
+
+
+def build(root: Path = ROOT) -> dict:
+    destination = root / "docs" / "research"
+    destination.mkdir(parents=True, exist_ok=True)
+    sources = {
+        "coil": root / "results" / "coil_search.json",
+        "pilot": root / "results" / "coil_search_pilot.json",
+        "comparison": root / "results" / "equal_budget_comparison.json",
+        "optimization": root / "results" / "optimization.json",
+    }
+    data = {
+        name: json.loads(path.read_text(encoding="utf-8"))
+        for name, path in sources.items()
+    }
+
+    manifest_path = destination / "experiments.json"
+    if manifest_path.exists():
+        registry = json.loads(manifest_path.read_text(encoding="utf-8"))
+        experiments = registry.setdefault("experiments", [])
+    else:
+        experiments = []
+        registry = {"schema_version": 1, "experiments": experiments}
+
+    if not any(entry.get("id") == "equal-budget-analytic-fields-20261219"
+               for entry in experiments):
+        experiments.append({
+            "id": "equal-budget-analytic-fields-20261219",
+            "date_utc": data["comparison"]["date_utc"],
+            "simulator_version": UNKNOWN_VERSION,
+            "validation_status": "preliminary; historical integrator and optimizer score limitations",
+            "parameters": data["comparison"]["protocol"],
+            "configurations": ["uniform", "spheromak", "quadrupole"],
+            "results": data["comparison"]["summary"],
+            "validation": data["comparison"]["field_equation_checks"],
+            "known_limitations": [
+                "Historical first-order field sampling; preserve as historical evidence only.",
+                "Only three paired seeds and test particles; no collective plasma.",
+                "Equal RMS is not equal external coil engineering cost.",
+            ],
+            "artifacts": {
+                "comparison": {
+                    "url": "data/equal_budget_comparison.json",
+                    "sha256": digest(sources["comparison"]),
+                },
+                "optimizer": {
+                    "url": "data/optimization.json",
+                    "sha256": digest(sources["optimization"]),
+                },
+            },
+        })
+
+    for key, prefix in (
+        ("coil", "external-filament-evolution"),
+        ("pilot", "external-filament-pilot"),
+    ):
+        run_utc = data[key].get("run_utc") or "fecha no registrada"
+        if not _already_archived(experiments, prefix, run_utc, sources[key]):
+            experiments.append(_coil_record(root, data[key], sources[key], prefix))
+
+    _repair_unrecorded_versions(root, experiments)
+    experiments.sort(key=lambda entry: (entry.get("date_utc", ""), entry.get("id", "")))
     serialized = json.dumps(registry, indent=2, ensure_ascii=False)
-    (destination / "experiments.json").write_text(serialized + "\n", encoding="utf-8")
-    archive = """<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Historial de investigación</title><style>*{box-sizing:border-box}body{font:16px system-ui;max-width:950px;margin:auto;padding:20px;background:#0b1728;color:#edf5ff}a{color:#74d8ef}article{padding:16px;margin:12px 0;background:#15263a;border-radius:8px}table{border-collapse:collapse;width:100%;table-layout:fixed}td,th{border-bottom:1px solid #526b86;padding:8px;text-align:left;overflow-wrap:anywhere;word-break:break-word}.notice{border-left:4px solid #ffbd69;padding:12px;background:#15263a}</style><main><p><a href=\"index.html\">Volver a Investigación evolutiva</a></p><h1>Historial de investigaciones</h1><p class=\"notice\">El historial conserva métodos y datos, incluso cuando un ensayo posterior descubre limitaciones en los anteriores. Los resultados históricos no se reescriben como si se hubieran calculado con versiones nuevas.</p><div id=\"records\"></div><p><a href=\"experiments.json\">Descargar manifiesto completo</a></p></main><script>const R=__REGISTRY__;for(const e of R.experiments){let a=document.createElement('article'),h=document.createElement('h2'),p=document.createElement('p'),table=document.createElement('table');h.textContent=e.id;p.textContent=`${e.date_utc} · simulador ${e.simulator_version} · ${e.validation_status}`;a.append(h,p);let rows=[['Parámetros',JSON.stringify(e.parameters)],['Configuraciones',JSON.stringify(e.configurations)],['Resultados',JSON.stringify(e.results)],['Validación',JSON.stringify(e.validation)],['Limitaciones',e.known_limitations.join('; ')]];for(const [k,v]of rows){let tr=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td');th.textContent=k;td.textContent=v;tr.append(th,td);table.append(tr)}a.append(table);for(const file of Object.values(e.artifacts)){let link=document.createElement('a');link.href=file.url;link.textContent='Descargar datos ('+file.sha256.slice(0,12)+'…)';link.style.marginRight='12px';a.append(link)}document.getElementById('records').append(a)}</script></html>"""
+    manifest_path.write_text(serialized + "\n", encoding="utf-8")
+    archive = """<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Historial de investigación</title><style>*{box-sizing:border-box}body{font:16px system-ui;max-width:950px;margin:auto;padding:20px;background:#0b1728;color:#edf5ff}a{color:#74d8ef}article{padding:16px;margin:12px 0;background:#15263a;border-radius:8px}table{border-collapse:collapse;width:100%;table-layout:fixed}td,th{border-bottom:1px solid #526b86;padding:8px;text-align:left;overflow-wrap:anywhere;word-break:break-word}.notice{border-left:4px solid #ffbd69;padding:12px;background:#15263a}</style><main><p><a href="index.html">Volver a Investigación evolutiva</a></p><h1>Historial de investigaciones</h1><p class="notice">El historial conserva métodos y datos, incluso cuando un ensayo posterior descubre limitaciones en los anteriores. Los resultados históricos no se reescriben como si se hubieran calculado con versiones nuevas.</p><div id="records"></div><p><a href="experiments.json">Descargar manifiesto completo</a></p></main><script>const R=__REGISTRY__;for(const e of R.experiments){let a=document.createElement('article'),h=document.createElement('h2'),p=document.createElement('p'),table=document.createElement('table');h.textContent=e.id;p.textContent=`${e.date_utc} · simulador ${e.simulator_version} · ${e.validation_status}`;a.append(h,p);let rows=[['Parámetros',JSON.stringify(e.parameters)],['Configuraciones',JSON.stringify(e.configurations)],['Resultados',JSON.stringify(e.results)],['Validación',JSON.stringify(e.validation)],['Limitaciones',e.known_limitations.join('; ')]];for(const [k,v]of rows){let tr=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td');th.textContent=k;td.textContent=v;tr.append(th,td);table.append(tr)}a.append(table);for(const file of Object.values(e.artifacts)){let link=document.createElement('a');link.href=file.url;link.textContent='Descargar datos ('+file.sha256.slice(0,12)+'…)';link.style.marginRight='12px';a.append(link)}document.getElementById('records').append(a)}</script></html>"""
     (destination / "archive.html").write_text(
-        archive.replace("__REGISTRY__", json.dumps(registry, separators=(",", ":"), ensure_ascii=False)),
+        archive.replace(
+            "__REGISTRY__",
+            json.dumps(registry, separators=(",", ":"), ensure_ascii=False),
+        ),
         encoding="utf-8",
     )
+    return registry
+
+
+def main() -> None:
+    registry = build()
     print(f"Archived {len(registry['experiments'])} experiments in docs/research")
 
 
