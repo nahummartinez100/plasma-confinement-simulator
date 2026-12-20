@@ -29,7 +29,7 @@ section{padding:36px 0;border-top:1px solid var(--line)}.grid{display:grid;grid-
 <article class="card"><h3>Reproducir y aprender</h3><p class="muted">El visor funciona sin herramientas externas. Las trayectorias son de partículas individuales, no movimiento colectivo de plasma.</p></article>
 </div></section>
 <section><h2>Modelo y límites científicos</h2><div class="notice"><b>Este modelo no demuestra que un reactor de fusión sea viable.</b> El campo es un benchmark analítico force-free dentro de una esfera. Las trayectorias corresponden a partículas individuales sometidas a la fuerza de Lorentz en un campo estático, con unidades normalizadas.</div>
-<p class="muted" style="margin-top:16px">No se modelan el plasma colectivo, colisiones, campos auto-consistentes, presión térmica, turbulencia, rotación diferencial, estabilidad MHD, transporte de energía, materiales ni economía del reactor. Una partícula de prueba confinada tampoco implica que el plasma como conjunto esté confinado.</p></section>
+<p class="muted" style="margin-top:16px">El simulador principal de partículas todavía no modela plasma colectivo, colisiones, campos auto-consistentes, presión térmica, turbulencia, rotación diferencial, estabilidad MHD, transporte de energía, materiales ni economía del reactor. Se añadió aparte un benchmark MHD estático 1D con presión y densidad; no representa confinamiento cerrado ni sustituye un modelo colectivo 3D. Una partícula de prueba confinada tampoco implica que el plasma como conjunto esté confinado.</p></section>
 <section><h2>Avances del proyecto</h2><div class="timeline">
 <strong>Fase inicial</strong><span>Revisión de solvers científicos abiertos y definición de una ruta de investigación gradual.</span>
 <strong>Modelo de campo</strong><span>Campo esférico force-free con comprobaciones de divergencia, rotacional y frontera de flujo.</span>
@@ -39,6 +39,7 @@ section{padding:36px 0;border-top:1px solid var(--line)}.grid{display:grid;grid-
 <strong>Comparador</strong><span>Configuraciones esférica force-free y uniforme, parámetros ajustables y métricas normalizadas de partículas de prueba.</span>
 <strong>Optimización inicial</strong><span>Evolución diferencial limitada sobre esférico, uniforme y cuadrupolo local; exportación reproducible de resultados.</span>
 <strong>Exploración evolutiva</strong><span>100 configuraciones de tres filamentos externos; datos históricos, generaciones y visor comparativo. Resultado preliminar de partículas individuales; la validación con SIMSOPT aún no pudo ejecutarse.</span>
+<strong>Primer equilibrio colectivo</strong><span>Benchmark estático 1D tipo Harris con presión, densidad y corriente; equilibrio de fuerzas verificado y perfiles descargables. No es dinámico ni una geometría de confinamiento.</span>
 </div></section>
 <section><h2>Próximos objetivos</h2><ul class="muted">
 <li>Contrastar equilibrios con un solver independiente y casos publicados.</li>
@@ -49,6 +50,7 @@ section{padding:36px 0;border-top:1px solid var(--line)}.grid{display:grid;grid-
 <li>Incorporar progresivamente física colectiva, colisiones y modelos MHD verificados.</li>
 </ul></section>
 <section><h2>Investigación evolutiva</h2><p>Una búsqueda preliminar evaluó 100 geometrías de filamentos externos. Explora la evolución, compara dos diseños y visualiza las bobinas, el campo calculado y órbitas de ejemplo. Ninguna de estas medidas prueba confinamiento colectivo ni construcción práctica.</p><a class="button" href="research/">Abrir la investigación evolutiva</a> <a href="research/archive.html">Historial descargable</a></section>
+<section><h2>Primer equilibrio colectivo</h2><p>Se añadió un benchmark MHD estático 1D de una lámina de corriente: calcula presión, densidad y campo magnético ligados por equilibrio de fuerzas. No es dinámico ni tiene una geometría cerrada; sirve para verificar las ecuaciones y preparar la integración de un solver de equilibrio.</p><a class="button" href="collective/">Explorar el equilibrio colectivo</a> <a href="collective/data/collective_harris_sheet.json">Descargar datos del benchmark</a></section>
 <div class="notice"><b>Aviso sobre el experimento histórico siguiente:</b> la búsqueda favorecía arbitrariamente al campo uniforme y el integrador anterior tenía error de primer orden en campos variables. Sus resultados se conservan como antecedentes, no como una clasificación imparcial.</div>
 <!-- EXPERIMENTS_SECTION_START -->
 <section id="experimentos-cientificos"><h2>Experimentos científicos</h2>

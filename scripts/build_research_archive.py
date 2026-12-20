@@ -134,6 +134,42 @@ def _comparison_record(
     }
 
 
+def _collective_record(root: Path, data: dict, source: Path) -> dict:
+    run_utc = data.get("run_utc") or "fecha no registrada"
+    experiment_id = _run_id("collective-harris-sheet", run_utc, {"result": source})
+    return {
+        "id": experiment_id,
+        "date_utc": run_utc,
+        "simulator_version": "desconocida (no se registra revisión del código)",
+        "validation_status": "benchmark analítico MHD estático validado matemáticamente; no es simulación dinámica",
+        "parameters": data["parameters"],
+        "configurations": ["planar Harris current sheet; 1D static isothermal equilibrium"],
+        "results": {
+            "samples": len(data["profile"]),
+            "max_analytic_force_balance_residual": data["validation"][
+                "max_analytic_force_balance_residual"
+            ],
+            "max_total_pressure_deviation": data["validation"][
+                "max_total_pressure_deviation"
+            ],
+            "finite_difference_force_residual_h": data["validation"][
+                "finite_difference_force_residual_h"
+            ],
+            "finite_difference_force_residual_h_over_2": data["validation"][
+                "finite_difference_force_residual_h_over_2"
+            ],
+        },
+        "validation": data["validation"],
+        "known_limitations": [
+            "One-dimensional planar equilibrium with translational symmetry; no closed 3D flux surfaces.",
+            "Static single-fluid MHD closure only; no dynamics, stability, transport, or fusion heating.",
+            "Analytical benchmark does not derive its field from external coils.",
+            "Normalized units are not a physical reactor or device operating point.",
+        ],
+        "artifacts": {"result": _snapshot(root, experiment_id, source)},
+    }
+
+
 def _repair_unrecorded_versions(root: Path, experiments: list[dict]) -> None:
     for experiment in experiments:
         if experiment.get("id", "").startswith("equal-budget-analytic-fields-"):
@@ -160,6 +196,7 @@ def build(root: Path = ROOT) -> dict:
         "pilot": root / "results" / "coil_search_pilot.json",
         "comparison": root / "results" / "equal_budget_comparison.json",
         "optimization": root / "results" / "optimization.json",
+        "collective": root / "results" / "collective_harris_sheet.json",
     }
     data = {
         name: json.loads(path.read_text(encoding="utf-8"))
@@ -203,6 +240,17 @@ def build(root: Path = ROOT) -> dict:
             experiments, prefix, run_utc, {"search": sources[key]}
         ):
             experiments.append(_coil_record(root, data[key], sources[key], prefix))
+
+    collective_run_utc = data["collective"].get("run_utc") or "fecha no registrada"
+    if not _already_archived(
+        experiments,
+        "collective-harris-sheet-",
+        collective_run_utc,
+        {"result": sources["collective"]},
+    ):
+        experiments.append(
+            _collective_record(root, data["collective"], sources["collective"])
+        )
 
     _repair_unrecorded_versions(root, experiments)
     experiments.sort(key=lambda entry: (entry.get("date_utc", ""), entry.get("id", "")))

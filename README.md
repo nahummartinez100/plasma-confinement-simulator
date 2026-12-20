@@ -272,5 +272,25 @@ python scripts/run_simsopt_comparison.py
 ```
 
 Si la importación falla, el comando informa el error y no sustituye el
-cálculo de SIMSOPT por el motor local. DESC no está integrado; sus usos y
-restricciones para equilibrio MHD se describen en `COIL_RESEARCH.md`.
+cálculo de SIMSOPT por el motor local. DESC no está integrado ni ejecutado;
+sus capacidades y restricciones están descritas en `COIL_RESEARCH.md` y
+`COLLECTIVE_PLASMA.md`.
+
+## Primer benchmark colectivo MHD
+
+El caso de Harris incorpora presión, densidad y corriente en equilibrio
+estático con un campo que invierte dirección en una lámina plana. Es un
+benchmark analítico, no una geometría cerrada ni una simulación dinámica.
+Consulte [COLLECTIVE_PLASMA.md](COLLECTIVE_PLASMA.md) para sus ecuaciones,
+validación, límites y estado de instalación de DESC/SIMSOPT.
+
+Para regenerar los perfiles y el visor autónomo:
+
+```sh
+python scripts/run_collective_benchmark.py
+python scripts/build_collective_viewer.py
+python -m unittest discover -s tests -v
+```
+
+Los datos están en `results/collective_harris_sheet.json` y
+`docs/collective/data/`; la visualización está en `docs/collective/`.

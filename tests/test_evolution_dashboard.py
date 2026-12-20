@@ -71,7 +71,7 @@ class EvolutionDashboardTests(unittest.TestCase):
         if not manifest_path.exists():
             self.skipTest("Run scripts/build_research_archive.py first")
         manifest = json.loads(manifest_path.read_text())
-        self.assertGreaterEqual(len(manifest["experiments"]), 3)
+        self.assertGreaterEqual(len(manifest["experiments"]), 4)
         pilot = next(
             experiment for experiment in manifest["experiments"]
             if experiment["id"].startswith("external-filament-pilot-")
@@ -89,6 +89,12 @@ class EvolutionDashboardTests(unittest.TestCase):
             if experiment["id"] == "equal-budget-analytic-fields-20261219"
         )
         self.assertEqual(historical["simulator_version"], unknown)
+        collective = next(
+            experiment for experiment in manifest["experiments"]
+            if experiment["id"].startswith("collective-harris-sheet-")
+        )
+        self.assertIn("estático", collective["validation_status"])
+        self.assertEqual(collective["results"]["samples"], 161)
         for experiment in manifest["experiments"]:
             self.assertIn("validation_status", experiment)
             self.assertTrue(experiment["known_limitations"])
@@ -118,6 +124,7 @@ class EvolutionDashboardTests(unittest.TestCase):
                 "coil_search_pilot.json",
                 "equal_budget_comparison.json",
                 "optimization.json",
+                "collective_harris_sheet.json",
             ):
                 shutil.copyfile(ROOT / "results" / name, results / name)
             old_bytes = b'{"historical":true}\n'
@@ -197,6 +204,12 @@ class EvolutionDashboardTests(unittest.TestCase):
             )
             coil_snapshot = research / coil_first["artifacts"]["search"]["url"]
             snapshot_bytes = coil_snapshot.read_bytes()
+            collective_first = next(
+                item for item in first["experiments"]
+                if item["id"].startswith("collective-harris-sheet-")
+            )
+            collective_snapshot = research / collective_first["artifacts"]["result"]["url"]
+            collective_bytes = collective_snapshot.read_bytes()
             self.assertEqual(old_artifact.read_bytes(), old_bytes)
             repeated = build_research_archive(root)
             self.assertEqual(
@@ -217,6 +230,13 @@ class EvolutionDashboardTests(unittest.TestCase):
             (results / "equal_budget_comparison.json").write_text(
                 json.dumps(comparison_result)
             )
+            collective_result = json.loads(
+                (results / "collective_harris_sheet.json").read_text()
+            )
+            collective_result["run_utc"] = "2026-12-20T01:02:00+00:00"
+            (results / "collective_harris_sheet.json").write_text(
+                json.dumps(collective_result)
+            )
             second = build_research_archive(root)
             coil_runs = [
                 item for item in second["experiments"]
@@ -228,6 +248,11 @@ class EvolutionDashboardTests(unittest.TestCase):
                 if item["id"].startswith("equal-budget-analytic-fields-")
             ]
             self.assertEqual(len(comparison_runs), 2)
+            collective_runs = [
+                item for item in second["experiments"]
+                if item["id"].startswith("collective-harris-sheet-")
+            ]
+            self.assertEqual(len(collective_runs), 2)
             self.assertNotEqual(
                 comparison_runs[0]["artifacts"]["comparison"]["url"],
                 comparison_runs[1]["artifacts"]["comparison"]["url"],
@@ -247,6 +272,14 @@ class EvolutionDashboardTests(unittest.TestCase):
             )
             added_artifact = research / added_comparison["artifacts"]["comparison"]["url"]
             self.assertTrue(added_artifact.is_file())
+            self.assertEqual(collective_snapshot.read_bytes(), collective_bytes)
+            added_collective = next(
+                item for item in collective_runs
+                if item["id"] != collective_first["id"]
+            )
+            self.assertTrue(
+                (research / added_collective["artifacts"]["result"]["url"]).is_file()
+            )
             third = build_research_archive(root)
             self.assertEqual(len(third["experiments"]), len(second["experiments"]))
 

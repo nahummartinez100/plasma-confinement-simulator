@@ -277,6 +277,53 @@
           "sha256": "b0499915e6d1f248c6df874f276699f589980a3ade92088b9c38cfe245e339a4"
         }
       }
+    },
+    {
+      "id": "collective-harris-sheet-20261220T015230Z-6d8404ba88",
+      "date_utc": "2026-12-20T01:52:30+00:00",
+      "simulator_version": "desconocida (no se registra revisión del código)",
+      "validation_status": "benchmark analítico MHD estático validado matemáticamente; no es simulación dinámica",
+      "parameters": {
+        "half_width": 1.0,
+        "field_scale": 1.0,
+        "mu0": 1.0,
+        "thermal_energy_kbt": 1.0,
+        "samples": 161,
+        "extent_half_widths": 4.0
+      },
+      "configurations": [
+        "planar Harris current sheet; 1D static isothermal equilibrium"
+      ],
+      "results": {
+        "samples": 161,
+        "max_analytic_force_balance_residual": 0.0,
+        "max_total_pressure_deviation": 1.1102230246251565e-16,
+        "finite_difference_force_residual_h": 3.3958192898198014e-05,
+        "finite_difference_force_residual_h_over_2": 8.489925156229816e-06
+      },
+      "validation": {
+        "max_analytic_force_balance_residual": 0.0,
+        "max_total_pressure_deviation": 1.1102230246251565e-16,
+        "maxwell_divergence_B": 0.0,
+        "max_analytic_ampere_residual": 0.0,
+        "finite_difference_force_residual_h": 3.3958192898198014e-05,
+        "finite_difference_force_residual_h_over_2": 8.489925156229816e-06,
+        "finite_difference_ampere_residual_h": 3.333200005395387e-05,
+        "finite_difference_ampere_residual_h_over_2": 8.333250000824854e-06,
+        "finite_difference_step_ratio": 2.0
+      },
+      "known_limitations": [
+        "One-dimensional planar equilibrium with translational symmetry; no closed 3D flux surfaces.",
+        "Static single-fluid MHD closure only; no dynamics, stability, transport, or fusion heating.",
+        "Analytical benchmark does not derive its field from external coils.",
+        "Normalized units are not a physical reactor or device operating point."
+      ],
+      "artifacts": {
+        "result": {
+          "url": "data/collective-harris-sheet-20261220T015230Z-6d8404ba88/collective_harris_sheet.json",
+          "sha256": "065ff5ba7112614db5b8b4c4b412f2133a48eebf9a321b5a7ae8fe84f174577d"
+        }
+      }
     }
   ]
 }
